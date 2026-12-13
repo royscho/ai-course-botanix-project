@@ -58,5 +58,5 @@ Pricing rules, schemas, retry policy, test sets and accuracy targets are in `doc
 
 - Decision status lives in two places: the table in `docs/README.md` and `docs/decisions.md`. Each option section in `docs/02` and `docs/03` also ends with a "We chose ___ because ___" line. Keep all three in sync.
 - Docs link to each other by heading anchor, so renaming a heading breaks links.
-- Label factual claims as `docs/README.md` defines: **Measured**, **From code / From docs**, or **Estimate**. Nobody has run the agent yet, so don't present token or accuracy figures as measured until a baseline exists.
+- Label factual claims as `docs/README.md` defines: **Measured**, **From code / From docs**, or **Estimate**. Measured runs of the original agent are in `docs/baseline.md`. Don't present any other token or accuracy figure as measured unless a recorded run supports it.
 - Match the existing style: plain, short sentences, with a concrete Botanix example for each option.

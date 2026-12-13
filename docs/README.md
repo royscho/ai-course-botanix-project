@@ -16,6 +16,17 @@ Botanix is a fictional plant company that cares about two things: low token cost
 
 Sources: the [project brief](<AI for Devs Final Project.md>), the instructor's messages and the [course repo](https://github.com/JonaCodes/ai-course-botanix-project). A third task (workflow) was dropped.
 
+## What we have
+
+| Piece | Where | What it is | Task |
+|---|---|---|---|
+| Agent | `agent/agents/` | The existing AI agent, built on Eve | 1 |
+| Supplier site | `agent/supplier-site/` | A small local website. Its offers live in `catalog.mjs`, which the agent must not read; only tests may | 1 |
+| Farm data | `agent/data/*.csv` | Plants, plantings and harvests, read by `read_table`. Must keep working | 1 |
+| Emails | `retrieval/data/emails.json` | 56 emails in one JSON file, with no code yet | 2 |
+
+There is no database today. Whether we need one is decision [R2](03-retrieval-options.md#r2-where-the-graph-lives).
+
 ## Reading order
 
 | Doc | Read it for | Who |
@@ -26,6 +37,7 @@ Sources: the [project brief](<AI for Devs Final Project.md>), the instructor's m
 | [04 Work plan](04-work-plan.md) | Roles, phases, dependencies | Everyone |
 | [05 Learn and present](05-learn-and-present.md) | Concepts, demo, likely questions | Everyone |
 | [06 Reliability and testing](06-reliability-and-testing.md) | Failure points, validation, retries, security, accuracy % | Everyone; B and E in depth |
+| [Baseline](baseline.md) | How the original agent performs, before our changes | Everyone; A and B in depth |
 | [Decisions](decisions.md) | Recording what we chose and why | Filled in together |
 
 ## Open decisions
@@ -52,4 +64,4 @@ Claims in these docs carry one of three labels:
 - **From code / from docs:** we read it in the source or in the library documentation.
 - **Estimate:** a guess to confirm with a baseline run.
 
-Nobody has run the agent yet. The 500K token figure comes from the brief.
+The brief says the agent uses over 500K tokens. Our first run used 560.8K and gave a wrong answer (measured). That is only one run; see [baseline](baseline.md).
