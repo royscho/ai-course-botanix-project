@@ -60,3 +60,49 @@ task 1
 
 task 2 - email graphs
 1. the graph - entities and relations is the heart of this task. 
+2. Dataset reality: emails.json has only 42 threads / 56 messages (~8K chars, a few thousand tokens), Jan–Apr 2020, 41 addresses across 35 domains. Every message has in_reply_to, so thread structure comes straight from the data. At this size, an LLM reading all emails directly would likely beat any graph; the graph earns its place at scale and for multi-hop questions (e.g. Selssen -> supplies X -> X sold to Buyfon).
+3. Decision: design for thousands of emails (as in the brief), not just the 56 we have. Extraction cost per email matters, so as much as possible should be done in code.
+4. Proving scale: measure extraction cost (tokens, time) per email and cost per question on the 56 emails, and extrapolate to thousands. Generating a larger synthetic dataset is an optional extra if time allows (caveat: LLM-generated emails may be easier than real ones).
+5. Question set (graph entities and relations are derived from these questions, not from "everything we can extract"):
+   - From the brief:
+     - Q1: Who is in charge of the Centella project for Shannel? — fact lookup (person -> in charge of -> project -> for -> customer)
+     - Q2: Why was the Sage delivery late? — cause (event -> caused by -> something)
+     - Q3: What do customers complain about most? — aggregation across many emails (customer -> complains about -> topic, then count)
+     - Q4: How would losing Selssen as a supplier affect our sales to Buyfon? — multi-hop impact (supplier -> supplies -> product -> sold to -> customer)
+   - Added (chosen after checking thread subjects; answers not checked yet):
+     - Q5: Which customers are still waiting for a reply from us? — status / open vs. closed; partly detectable in code via in_reply_to
+     - Q6: Which products did we fail to supply, and to whom? — aggregation + relations (several stockout threads)
+     - Q7: Who is our contact person for customer X? — fact lookup; checks the graph's basics (person -> handles -> customer)
+     - Q8: Which delivery problems recur, and what causes them? — aggregation + cause (late deliveries, damaged packaging, courier)
+     - Q9: Which billing disputes are open? — aggregation + status (double freight charge, invoice rate)
+     - Q10: If employee Y leaves, which customers and suppliers are affected? — multi-hop impact, on people instead of suppliers
+   - X and Y in Q7 and Q10 are chosen when we read the emails.
+   - Requirements these questions add: time on every relation ("latest", "still", "recurring"), and status on commitments/issues (open/closed).
+   - Recurring entity types: person, organization (supplier/customer/courier), product/plant, project, event (delay, complaint, decision, billing dispute), and email as evidence.
+   - Unlike task 1, there is no deterministic answer: we decide the correct answer and the supporting emails for each question by reading the emails.
+6. Graph schema (draft):
+   - Entities (code = extracted by code, LLM = needs the model):
+     - Email — code (already in the data)
+     - Person — code from addresses; LLM when mentioned only by name in the body
+     - Organization (supplier / customer / courier) — code from domain; LLM for its role and for organizations mentioned only by name
+     - Product — code from a closed list (7 plants), or LLM
+     - Project — LLM
+     - Event (delay, complaint, stockout, billing dispute, decision) — LLM; the expensive part
+   - Relations:
+     - Person -works_for-> Organization (Q7, Q10)
+     - Person -handles-> Organization / Project (Q1, Q7, Q10)
+     - Organization -supplies-> Product (Q4, Q6)
+     - Organization -buys-> Product (Q4, Q6)
+     - Event -about-> Product / Organization (Q2, Q3, Q6, Q8, Q9)
+     - Event -caused_by-> Event / Organization (Q2, Q8)
+     - Email -replies_to-> Email (Q5; code, from in_reply_to)
+     - Every relation -evidence-> Email (all questions; this is the proof Botanix requires)
+   - Principles:
+     - Proof is part of the structure: every relation points to the email(s) it came from, with a date. Answers come with an email chain, and conflicts (two emails disagreeing about the same relation) can be detected.
+     - Events are nodes, not edges: they need a date, status (open/closed), cause and source email.
+     - Whatever code can do, code does. The LLM reads each email once and extracts only what needs understanding of the text.
+   - Decision: event types come from a closed list with "other" (e.g. late delivery, damaged packaging, quality, stockout, billing, no response). Track how many events fall into "other"; if many, extend the list.
+   - Decision: entity resolution (same person/organization under different names — address vs. first name in the body, domain vs. name only, e.g. Shannel has no domain) is a combination: code rules first (e.g. match a first name to the sender/recipient addresses of that email), and the LLM only when the code isn't sure (e.g. two people with the same name, an organization mentioned only by name). Track how often the LLM is needed, since it drives the per-email cost.
+7. Answering questions — decision: approach C, an LLM with a few (4-6) high-level tools (e.g. "events by type/organization/status", "what is connected to X via relation Y"). Graph traversal happens in code; the LLM chooses which tools to call and in what order.
+   - Why: traversal in code is cheap, consistent, and can return missing or conflicting evidence explicitly. The LLM composing the steps handles new question types. The tool calls themselves are the "investigation steps" the README requires.
+   - Rejected: A (fixed query per question type) — fails on new question types and the investigation steps must be built separately. B (one subgraph + one LLM call) — limited to the retrieval radius, weak investigation trace. D (LLM with low-level tools) — the task 1 lesson: many generic tools waste tokens and wander.
