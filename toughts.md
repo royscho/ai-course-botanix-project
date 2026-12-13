@@ -23,7 +23,38 @@ task 1
    - Development vs. held-out questions: tuning on the same questions we test on "teaches the test". Keep some questions unseen until the final run.
    - Where results are stored: one consistent format, e.g. a file per run in the repo, used to build the presentation charts.
    - Roles and timeline: who owns each part, and the deadline.
-6. Open question: should the improved agent stay a general assistant (e.g. farm questions via read_table), or only search suppliers in the catalog?
+6. Decisions so far:
+   - Correct answer: full success only — total, suppliers and quantities must all be exact. No partial credit. Still log the stage where each failure happened (didn't find the site / read wrong offers / wrong calculation) for diagnosis.
+   - Real improvement: by default, a change that lowers accuracy is rejected, but the final call is made from data. The benchmark shows success rate, tokens and time side by side. Borderline cases (e.g. 5/5 -> 4/5) get an extra round of 15-20 runs on that change only before deciding.
+   - Baseline scope: a reduced baseline of 5 questions x 3 runs (~8.4M tokens at 560K per run). Expand once the agent is cheaper.
+   - Held-out questions (proposed): write 3 extra questions with answers now, but don't run them until the final run.
+   - Environment and results (proposed): commit, model, reasoning level and Eve version recorded automatically; results in results/, one file per version, one row per run.
+   - First improvement: trimming tools. Since the agent may still fail to reach the site after this step, measure its effect on fixed overhead ("hi" tokens) and tokens per step, not only total tokens.
+   - Improvement order (first make it work, then make it cheap, then tune):
+     1. Trim tools.
+     2. Focused instructions — should unlock accuracy (agent reaches the site).
+     3. Calculation in code — by then we know whether it reads offers correctly and only fails at math.
+     4. Cheaper site reading — likely the biggest token saving; easier once a working version exists.
+     5. Proof in the answer + runtime sanity checks — both answer Botanix's request to see where each number came from; cheap once the rest works.
+     6. Step limits — tune once we know how many steps a healthy run needs.
+     7. Model and reasoning level — last.
+   - Detecting wrong answers — both:
+     - In the benchmark (answer known) — part of the measurement tool, ready before improvement 1: compare the agent's answer to the expected total, suppliers and quantities, using a fixed final-answer format so it can be checked automatically. Use the agent's tool-call trace to find the failure stage (e.g. never opened 127.0.0.1:4173).
+     - At runtime (answer unknown) — part of improvement 5: sanity checks in code — every supplier exists in the catalog; quantities add up to the request; no supplier exceeds its stock; origin and form (dry) match; prices match what was read from the site and the total is their sum. These catch "completely wrong" answers (the baseline's ~€106 from François Nature fails the first check). They don't catch a valid but not-cheapest answer — that needs our own cheapest-combination calculation (improvement 3).
+   - Agent scope: suppliers only. The improved agent only searches suppliers in the Field & Petal catalog, so tool trimming (improvement 1) may also remove read_table and the farm lines in instructions.md. Basis: the brief and the repo README define the task as supplier exploration; farm questions appear only in the original instructions and read_table, with no explanation.
+7. Baseline question set (draft — plants and quantities still to be chosen from the site):
+   - Development questions (5):
+     - D1: "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?" — the brief's question, known answer $23.85.
+     - D2: a small quantity one supplier can cover alone (e.g. 300g of another plant) — does the agent overcomplicate when no combination is needed?
+     - D3: same plant and quantity as D1, without an origin — does it really apply the filter? The answer should differ from D1.
+     - D4: a quantity larger than all available stock (e.g. 20kg) — does it say "not enough" instead of inventing an answer?
+     - D5: an origin no supplier offers for that plant — a correct negative answer.
+   - Held-out questions (3), not run until the final run:
+     - H1: another plant that requires combining several suppliers — combining wasn't learned only on centella.
+     - H2: different phrasing — other units (grams instead of kg), informal wording or a typo — robustness to phrasing.
+     - H3: origin combined with a borderline quantity — a complex case combining several things.
+   - D4 and D5 matter most: an agent that invents an answer when there is none is more dangerous than one that fails openly.
+   - We compute the expected answers ourselves from the site (npm run dev, 127.0.0.1:4173). Two team members compute each answer independently and compare.
 
 
 
