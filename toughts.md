@@ -54,7 +54,7 @@ task 1
      - H2: different phrasing — other units (grams instead of kg), informal wording or a typo — robustness to phrasing.
      - H3: origin combined with a borderline quantity — a complex case combining several things.
    - D4 and D5 matter most: an agent that invents an answer when there is none is more dangerous than one that fails openly.
-   - We compute the expected answers ourselves from the site (npm run dev, 127.0.0.1:4173). Two team members compute each answer independently and compare.
+   - Finding the optimal supplier list is deterministic, so the benchmark runs against known answers: a small reference script, separate from the agent, computes the expected answer for each question. It must reproduce D1's $23.85, and its numbers must match what the site shows (npm run dev, 127.0.0.1:4173). The check is an exact match. Open: if two combinations cost exactly the same, does either count as correct?
 
 
 
