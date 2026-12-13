@@ -41,7 +41,7 @@ task 1
    - Detecting wrong answers — both:
      - In the benchmark (answer known) — part of the measurement tool, ready before improvement 1: compare the agent's answer to the expected total, suppliers and quantities, using a fixed final-answer format so it can be checked automatically. Use the agent's tool-call trace to find the failure stage (e.g. never opened 127.0.0.1:4173).
      - At runtime (answer unknown) — part of improvement 5: sanity checks in code — every supplier exists in the catalog; quantities add up to the request; no supplier exceeds its stock; origin and form (dry) match; prices match what was read from the site and the total is their sum. These catch "completely wrong" answers (the baseline's ~€106 from François Nature fails the first check). They don't catch a valid but not-cheapest answer — that needs our own cheapest-combination calculation (improvement 3).
-   - Agent scope: suppliers only. The improved agent only searches suppliers in the Field & Petal catalog, so tool trimming (improvement 1) may also remove read_table and the farm lines in instructions.md. Basis: the brief and the repo README define the task as supplier exploration; farm questions appear only in the original instructions and read_table, with no explanation.
+   - Agent scope: suppliers only. The improved agent only searches suppliers in the Field & Petal catalog, so tool trimming (improvement 1) may also remove read_table and the farm lines in instructions.md. Basis: the brief and the repo README define the task as supplier exploration; farm questions appear only in the original instructions and read_table, with no explanation. Confirmed: task 1 has no farm questions, only suppliers.
 7. Baseline question set (draft — plants and quantities still to be chosen from the site):
    - Development questions (5):
      - D1: "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?" — the brief's question, known answer $23.85.
@@ -106,3 +106,39 @@ task 2 - email graphs
 7. Answering questions — decision: approach C, an LLM with a few (4-6) high-level tools (e.g. "events by type/organization/status", "what is connected to X via relation Y"). Graph traversal happens in code; the LLM chooses which tools to call and in what order.
    - Why: traversal in code is cheap, consistent, and can return missing or conflicting evidence explicitly. The LLM composing the steps handles new question types. The tool calls themselves are the "investigation steps" the README requires.
    - Rejected: A (fixed query per question type) — fails on new question types and the investigation steps must be built separately. B (one subgraph + one LLM call) — limited to the retrieval radius, weak investigation trace. D (LLM with low-level tools) — the task 1 lesson: many generic tools waste tokens and wander.
+8. No answer: if there is no supporting evidence in the emails, the system answers that there is no answer, and does not guess. Add at least one question to the question set whose correct answer is "no answer", to test this (like D4/D5 in task 1).
+9. Correct answer: an answer counts as correct if and only if it brings proof — the supporting emails — and the path (the graph path / investigation steps that led from the question to the answer). A correct conclusion without proof and path is a failure. The conclusion itself must of course also match the expected answer.
+10. Conflicting evidence (two emails saying different things about the same thing) — decision: show both sides by default, ranked by three rules in code:
+    1. A reply in the same thread (in_reply_to) beats what it replies to — it is almost certainly a correction.
+    2. A first-hand source beats a guess (e.g. a supplier explaining its own delay beats a customer guessing why the delivery was late). Needs each organization's role in the graph (supplier / customer / employee).
+    3. If neither decides, the later email (sent_at) is marked "more recent", but the conflict is still shown.
+    - The answer states which side was chosen, by which rule, and cites both emails. This becomes part of the path required for a correct answer.
+    - Available metadata: message_id, in_reply_to, sent_at, sender, to; thread_id, subject. No importance, cc, labels or attachments. "to" is too weak to rank by.
+11. Language: TypeScript (same as the task 1 agent). networkx (Python) is out. Storage still open — an in-memory graph is enough even for thousands of emails; a graph database is likely unnecessary complexity. Proposal: in-memory graph saved to a JSON file (graphology or plain Maps).
+12. Open: build the answering system (approach C) on Eve, like the task 1 agent, or as a standalone script? Eve: the team knows it, tools use the same defineTool + zod, and it already shows tool calls and token counts. Standalone: task 2 doesn't need the browser or most of Eve, and is easier to test. Decide after checking Eve's capabilities (npm install in agent/, look in node_modules/eve: docs, built-in eval, running without the chat UI).
+
+
+
+open items (as of 2026-12-13)
+task 1 — decisions:
+- Two combinations with exactly the same price: does either count as a correct answer?
+- Combined improvements: at the end, remove each improvement separately to measure how much it contributed?
+- Still marked "proposed": held-out questions, and results/ with automatic environment recording.
+task 1 — work:
+- Choose real plants and quantities for D2–D5 and H1–H3 from the site.
+- Reference script that computes the expected answers; must reproduce D1's $23.85.
+- Check what Eve can do (npm install in agent/) — postponed.
+- Measurement tool and baseline run (5 questions x 3 runs).
+- The new agent: a separate folder or a branch?
+task 2 — decisions:
+- Eve or a standalone script (item 12) — depends on checking Eve.
+- Graph schema is still a draft.
+task 2 — work:
+- Read the emails and set, for each of Q1–Q10, the correct answer, the emails that must appear in the proof, and the path.
+- Choose X and Y for Q7 and Q10.
+- Add at least one "no answer" question, and preferably one with conflicting evidence.
+- Define the 4–6 tools: what each takes and returns.
+shared:
+- Roles and timeline.
+- Confirm with the facilitator that task 2 should be designed for thousands of emails.
+- Clean up toughts.md: "dry/fresh" in task 1 item 4 (not checked that a fresh form exists); task 1 item 5 is mostly closed by item 6.
