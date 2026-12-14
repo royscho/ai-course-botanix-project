@@ -25,6 +25,7 @@
 | 1 | Remove dead tools and skills; defer read_table, web_fetch | 4.6K |
 | 2 | Focused instructions (catalog only, answer format with proof, no-answer path) | 4.8K |
 | 3 | get_offers tool (catalog over HTTP, short JSON); browser as fallback | — |
+| 4 | cheapest_quote calculator (quote rules in code) | — |
 
 ## v2 runs (D1)
 | Change | Run | Input tokens | Model calls | Time | Correct | Failure stage |
@@ -38,3 +39,6 @@
 | 3 | 1 | 10.3K | 2 | 8 s | yes ($23.85) | — |
 | 3 | 2 | 10.3K | 2 | 13 s | yes ($23.85) | — |
 | 3 | 3 | 10.3K | 2 | 8 s | no ($33.45: Alder Creek $40/kg instead of Stone Mill $20/kg) | wrong calculation |
+| 4 | 1 | 10.6K | 2 | 5 s | yes ($23.85) | — |
+| 4 | 2 | 10.6K | 2 | 4 s | yes ($23.85) | — |
+| 4 | 3 | 10.6K | 2 | 4 s | yes ($23.85) | — |
