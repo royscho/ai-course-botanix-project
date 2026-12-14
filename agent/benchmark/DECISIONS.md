@@ -35,3 +35,6 @@
 | 2 | 1 | 276K | 23 | 94 s | yes ($23.85) | — |
 | 2 | 2 | 86K | 10 | 34 s | yes ($23.85) | — |
 | 2 | 3 | 112K | 13 | 41 s | no ($33.45: Alder Creek instead of Stone Mill) | wrong offers or calculation |
+| 3 | 1 | 10.3K | 2 | 8 s | yes ($23.85) | — |
+| 3 | 2 | 10.3K | 2 | 13 s | yes ($23.85) | — |
+| 3 | 3 | 10.3K | 2 | 8 s | no ($33.45: Alder Creek $40/kg instead of Stone Mill $20/kg) | wrong calculation |

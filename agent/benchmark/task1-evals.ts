@@ -48,6 +48,9 @@ function summarize(events: Event[]) {
     } else if (e.type === "call.requested") {
       tools.push(String(d.capability?.name ?? d.name ?? "?"));
       if (touchesSite(d.input)) reachedSite = true;
+    } else if (e.type === "call.settled") {
+      // Tools like get_offers take no URL as input; their output shows the catalog was read.
+      if (touchesSite(d.output)) reachedSite = true;
     }
   }
   return { inputTokens, outputTokens, cacheReadTokens, modelCalls, toolCalls: tools.length, tools, reachedSite };
