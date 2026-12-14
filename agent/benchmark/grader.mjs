@@ -28,12 +28,9 @@ export function gradeAnswer({ answer, expected, toolCalls }) {
     ({ status, input, output }) =>
       status === "completed" && siteAddress.test(JSON.stringify([input, output])),
   );
-  const mismatch = findMismatch(answer, expected);
-  return {
-    correct: mismatch === null,
-    failure: mismatch && !siteOpened ? "site_not_opened" : mismatch,
-    siteOpened,
-  };
+  // A correct answer without opening the site is a guess, so it fails too.
+  const failure = siteOpened ? findMismatch(answer, expected) : "site_not_opened";
+  return { correct: failure === null, failure, siteOpened };
 }
 
 function findMismatch(answer, expected) {

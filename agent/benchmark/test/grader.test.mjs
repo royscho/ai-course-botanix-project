@@ -92,10 +92,10 @@ test("a wrong answer without opening the site is blamed on that", () => {
   }
 });
 
-test("a lucky correct answer without opening the site still shows siteOpened false", () => {
+test("a lucky correct answer without opening the site fails", () => {
   assert.deepEqual(gradeAnswer({ answer: noOffer, expected: d5, toolCalls: [] }), {
-    correct: true,
-    failure: null,
+    correct: false,
+    failure: "site_not_opened",
     siteOpened: false,
   });
 });

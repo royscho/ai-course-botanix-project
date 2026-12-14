@@ -10,5 +10,5 @@
     "skipLibCheck": true,
     "noEmit": true
   },
-  "include": ["agents/botanix/**/*.ts"]
+  "include": ["agents/**/*.ts", "benchmark/test/fixture/agents/**/*.ts"]
 }
