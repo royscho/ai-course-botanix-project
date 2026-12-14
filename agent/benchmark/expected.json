@@ -1,0 +1,117 @@
+{
+  "D1": {
+    "status": "ok",
+    "total": 23.85,
+    "combinations": [
+      [
+        {
+          "supplier": "Juniper & Row",
+          "grams": 1500,
+          "price": 14.25,
+          "page": "/offers/centella--juniper-row"
+        },
+        {
+          "supplier": "Stone Mill Botanicals",
+          "grams": 500,
+          "price": 9.6,
+          "page": "/offers/centella--stone-mill"
+        }
+      ]
+    ]
+  },
+  "D2": {
+    "status": "ok",
+    "total": 2.94,
+    "combinations": [
+      [
+        {
+          "supplier": "Vale Herb Growers",
+          "grams": 300,
+          "price": 2.94,
+          "page": "/offers/calendula--vale"
+        }
+      ]
+    ]
+  },
+  "D3": {
+    "status": "ok",
+    "total": 57,
+    "combinations": [
+      [
+        {
+          "supplier": "Merewood Herb Supply",
+          "grams": 2000,
+          "price": 57,
+          "page": "/offers/calendula--merewood"
+        }
+      ]
+    ]
+  },
+  "D4": {
+    "status": "insufficient_stock",
+    "availableGrams": 3500
+  },
+  "D5": {
+    "status": "no_match"
+  },
+  "H1": {
+    "status": "ok",
+    "total": 20.34,
+    "combinations": [
+      [
+        {
+          "supplier": "Merewood Herb Supply",
+          "grams": 500,
+          "price": 4.8,
+          "page": "/offers/chamomile--merewood"
+        },
+        {
+          "supplier": "Juniper & Row",
+          "grams": 500,
+          "price": 9.6,
+          "page": "/offers/chamomile--juniper-row"
+        },
+        {
+          "supplier": "Stone Mill Botanicals",
+          "grams": 200,
+          "price": 5.94,
+          "page": "/offers/chamomile--stone-mill"
+        }
+      ]
+    ]
+  },
+  "H2": {
+    "status": "ok",
+    "total": 19.1,
+    "combinations": [
+      [
+        {
+          "supplier": "Alder Creek Botanicals",
+          "grams": 500,
+          "price": 9.6,
+          "page": "/offers/holy-basil--alder-creek"
+        },
+        {
+          "supplier": "Kaveri Herb Co.",
+          "grams": 1000,
+          "price": 9.5,
+          "page": "/offers/holy-basil--kaveri"
+        }
+      ]
+    ]
+  },
+  "H3": {
+    "status": "ok",
+    "total": 42.75,
+    "combinations": [
+      [
+        {
+          "supplier": "Juniper & Row",
+          "grams": 1500,
+          "price": 42.75,
+          "page": "/offers/sage--juniper-row"
+        }
+      ]
+    ]
+  }
+}

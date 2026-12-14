@@ -1,0 +1,10 @@
+[
+  { "id": "D1", "set": "dev", "prompt": "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?", "query": { "plant": "centella", "grams": 2000, "form": "Dry", "origin": "France" } },
+  { "id": "D2", "set": "dev", "prompt": "i need 300g of dry calendula. which supplier is cheapest?", "query": { "plant": "calendula", "grams": 300, "form": "Dry" } },
+  { "id": "D3", "set": "dev", "prompt": "i want 2kg of dry calendula from france. which suppliers will give me the cheapest deal?", "query": { "plant": "calendula", "grams": 2000, "form": "Dry", "origin": "France" } },
+  { "id": "D4", "set": "dev", "prompt": "i want 20kg of dry centella from france. which suppliers will give me the cheapest deal?", "query": { "plant": "centella", "grams": 20000, "form": "Dry", "origin": "France" } },
+  { "id": "D5", "set": "dev", "prompt": "i want 1kg of dry holy basil from france. which suppliers will give me the cheapest deal?", "query": { "plant": "holy-basil", "grams": 1000, "form": "Dry", "origin": "France" } },
+  { "id": "H1", "set": "heldout", "prompt": "i want 1.2kg of dry chamomile. which suppliers will give me the cheapest deal?", "query": { "plant": "chamomile", "grams": 1200, "form": "Dry" } },
+  { "id": "H2", "set": "heldout", "prompt": "need 1500 grams of dry holy basil, indian origin pls. cheapest?", "query": { "plant": "holy-basil", "grams": 1500, "form": "Dry", "origin": "India" } },
+  { "id": "H3", "set": "heldout", "prompt": "i want 1.5kg of dry sage from france. which suppliers will give me the cheapest deal?", "query": { "plant": "sage", "grams": 1500, "form": "Dry", "origin": "France" } }
+]

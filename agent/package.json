@@ -9,7 +9,8 @@
     "build": "cd agents/botanix && eve build",
     "dev": "node scripts/dev.mjs",
     "test": "node --test scripts/test/*.test.mjs supplier-site/test/*.test.mjs",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "bench": "node scripts/bench.mjs"
   },
   "dependencies": {
     "@agent-browser/eve": "0.41.0",

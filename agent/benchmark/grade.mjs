@@ -1,0 +1,59 @@
+// Grades a free-text agent reply against the reference answer.
+// ok questions: correct if the reply names the cheapest total and, for one of the
+// cheapest combinations, every supplier with its quantity (decision 5: any tie counts).
+// no_match / insufficient_stock: correct if the reply clearly says so.
+const NEGATIVE = {
+  no_match: /\b(no (matching )?(offers?|suppliers?|listings?)|none of the suppliers|not (available|offered|sold)|doesn['’]t (offer|sell)|no one (offers|sells)|nothing matches|no match)/i,
+  insufficient_stock:
+    /\b(not enough|insufficient|only \S+ ?(kg|g)\b|exceeds?|short(fall)?|can['’]?t (fully )?(fill|cover|supply)|cannot (fully )?(fill|cover|supply)|total (available )?stock)/i,
+};
+
+const SITE = /(127\.0\.0\.1|localhost):4173/;
+
+function money(n) {
+  return [n.toFixed(2), n.toFixed(2).replace(/\.00$/, "")];
+}
+
+function weights(grams) {
+  const kg = grams / 1000;
+  return [
+    `${grams} ?g`,
+    `${grams.toLocaleString("en-US")} ?g`,
+    `${kg} ?kg`,
+    `${kg.toFixed(1)} ?kg`,
+    `${kg.toFixed(2)} ?kg`,
+  ].map((w) => w.replace(/\./g, "\\."));
+}
+
+function mentions(reply, patterns) {
+  return patterns.some((p) => new RegExp(`(^|[^\\d.])${p}`, "i").test(reply));
+}
+
+export function grade(expected, reply = "", reachedSite = false) {
+  const text = reply.replace(/ /g, " ");
+  let correct;
+  if (expected.status === "ok") {
+    const totalOk = mentions(text, money(expected.total).map((m) => `\\$? ?${m.replace(".", "\\.")}`));
+    const comboOk = expected.combinations.some((combo) =>
+      combo.every(
+        (line) =>
+          text.toLowerCase().includes(line.supplier.toLowerCase()) &&
+          mentions(text, weights(line.grams)),
+      ),
+    );
+    correct = totalOk && comboOk;
+  } else {
+    correct = NEGATIVE[expected.status].test(text);
+  }
+  let stage = null;
+  if (!correct) {
+    if (!reachedSite) stage = "never reached the site";
+    else if (expected.status === "ok") stage = "wrong offers or calculation";
+    else stage = "invented an answer";
+  }
+  return { correct, stage };
+}
+
+export function touchesSite(value) {
+  return SITE.test(typeof value === "string" ? value : JSON.stringify(value ?? ""));
+}
