@@ -32,6 +32,7 @@ Steps are in [plan.md](plan.md).
 | 24 | Improvement a loads tools on demand (`deferred: true`) instead of deleting them. Only `browser__open` and `browser__read` are always sent | Same abilities as the original; the agent finds the rest with `eve__search`, and can still open a browser page or click when needed |
 | 25 | The model copies every offer and the discount rule from the page; code filters, converts units and finds the cheapest split (`find_cheapest`) | In the first D1 run the model took $4 / 100 g over $10 / 500 g |
 | 26 | While improving, each version gets few runs, shown as a trend only. The final claim compares 15 runs of the original with 15 of the final agent | Saves tokens; one run proves nothing on its own |
+| 27 | `browser__read` returns the page as short text with links, read fresh by address; an unreadable page is an error that points to `browser__open` | In the first D1 runs the agent spent two steps looking for links that the original tool leaves out |
 
 ## Proposed: confirm at the step shown
 
@@ -61,3 +62,4 @@ When a decision changes, add a row here; keep the old decision above.
 | 2026-12-14 | The form is sent with the question (15) | The form is a second message (20) | First baseline: 15 of 15 runs answered "no offer" without opening the site, and one tool search copied words from the form. Kept in `agent/benchmark/results/original-form-with-question.jsonl`, not used as the baseline |
 | 2026-12-14 | Broken runs are never retried (19) | Unchanged for anything the agent causes. One D1 run was set aside and run again | The Mac went to sleep during it (18:29). Row kept in `agent/benchmark/results/original-set-aside.jsonl`; the runner now keeps the Mac awake |
 | 2026-12-14 | Improvement a removes unneeded tools and skills | It loads them on demand (24) | Your choice. Cost: the search tools are sent every step, and the agent may still search for tools it does not need; watch this in the traces |
+| 2026-12-14 | `browser__open` is always sent (24) | It is loaded on demand too | Reading by address does not need an open tab; opening is only needed for pages that require JavaScript |

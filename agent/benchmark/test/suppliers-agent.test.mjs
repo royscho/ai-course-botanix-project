@@ -11,7 +11,6 @@ const files = async (agent, folder) =>
 test("the supplier agent sends only the tools of its job, and finds the rest with a search", { timeout: 120_000 }, async () => {
   const { tools } = await measurePrompt("botanix-suppliers");
   assert.deepEqual(tools, [
-    "browser__open",
     "browser__read",
     "eve__search",
     "eve__skill",
@@ -31,7 +30,7 @@ test("no tool or skill of the original was dropped", async () => {
 const search = (query) => ({ name: "eve__search", input: { query, limit: 50 } });
 
 test("tools that are not sent can still be found and called", { timeout: 120_000 }, async () => {
-  const wanted = ["browser__click", "web_fetch", "bash", "travel-search_flights", "read_table", "agent"];
+  const wanted = ["browser__open", "browser__click", "web_fetch", "bash", "travel-search_flights", "read_table", "agent"];
   const { results } = await measurePrompt("botanix-suppliers", [
     ...wanted.map(search),
     { name: "eve__tool", input: { name: "read_table", input: { table: "plants", limit: 1 } } },
