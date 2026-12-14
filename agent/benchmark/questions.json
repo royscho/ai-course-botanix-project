@@ -1,0 +1,27 @@
+[
+  {
+    "id": "D1",
+    "text": "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?",
+    "request": { "plant": "centella", "form": "Dry", "origin": "France", "grams": 2000 }
+  },
+  {
+    "id": "D2",
+    "text": "i want 300g of dry peppermint. which suppliers will give me the cheapest deal?",
+    "request": { "plant": "peppermint", "form": "Dry", "grams": 300 }
+  },
+  {
+    "id": "D3",
+    "text": "i want 1kg of dry calendula from france. which suppliers will give me the cheapest deal?",
+    "request": { "plant": "calendula", "form": "Dry", "origin": "France", "grams": 1000 }
+  },
+  {
+    "id": "D4",
+    "text": "i want 20kg of dry centella from france. which suppliers will give me the cheapest deal?",
+    "request": { "plant": "centella", "form": "Dry", "origin": "France", "grams": 20000 }
+  },
+  {
+    "id": "D5",
+    "text": "i want 500g of dry sage from india. which suppliers will give me the cheapest deal?",
+    "request": { "plant": "sage", "form": "Dry", "origin": "India", "grams": 500 }
+  }
+]

@@ -126,8 +126,7 @@ task 1 — decisions:
 - Combined improvements: at the end, remove each improvement separately to measure how much it contributed?
 - Still marked "proposed": held-out questions, and results/ with automatic environment recording.
 task 1 — work:
-- Choose real plants and quantities for D2, D4, D5 and H1–H3 from the site.
-- Reference script that computes the expected answers; must reproduce D1's $23.85.
+- Choose real plants and quantities for H1–H3 from the site.
 - Measurement tool and baseline run (5 questions x 3 runs).
 task 2 — decisions:
 - Graph schema is still a draft.

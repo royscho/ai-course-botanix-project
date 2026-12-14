@@ -17,6 +17,9 @@ Steps are in [plan.md](plan.md).
 | 9 | Task 2 answers via an LLM with 4-6 high-level graph tools | Cheap, traceable traversal in code |
 | 10 | Task 2 correct = right conclusion + supporting emails + path; no evidence means "no answer" | Brief requires proof |
 | 11 | Conflicts: show both sides, ranked reply > first-hand > later | `toughts.md`, task 2 item 10 |
+| 12 | D2 = "300 g of dry peppermint", expected $5.88 (Stone Mill) | Prices are shown per 100 g, 500 g or kg; picking the smallest number gives the wrong supplier |
+| 13 | D4 = "20 kg of dry centella from France"; the answer must also say 3.5 kg is available | Proves the agent read the stock |
+| 14 | D5 = "500 g of dry sage from India", expected "no supplier offers this" | Only suppliers on the site count |
 
 ## Proposed: confirm at the step shown
 
