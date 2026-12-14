@@ -27,13 +27,14 @@ Steps are in [plan.md](plan.md).
 | 19 | A run stops after 10 minutes and counts as failed; broken runs are never retried | Retrying would hide failures |
 | 20 | Two messages per run: the plain question, then the form. Tokens, time and site visits count for the question only; the form's tokens are saved separately | A form sent with the question can steer the agent |
 | 21 | The form also offers "unknown", graded as no answer | Giving up is not the same as "nobody sells it" |
+| 22 | Target: D1 under 50K input tokens, counting everything, cached tokens included | The strictest way to count, so it passes whatever the facilitator answers. Both numbers are still reported |
 
 ## Proposed: confirm at the step shown
 
 | Question | Proposal | Step |
 |---|---|---|
 | Stack improvements or test each alone? The notes say both | Stack in order, then remove each one once at the end to see its contribution | 1.5 |
-| May a tool read the site's public HTML, or must it use the browser? Do cached tokens count toward 50K? | Ask the facilitator; report both token numbers | 1.4 |
+| May a tool read the site's public HTML, or must it use the browser? | Ask the facilitator | 1.5 |
 | Held-out questions | Written before step 1.5, kept out of this public repo until the final run | 1.1 |
 | Graph storage | In-memory Maps saved to JSON | 2.5 |
 | Where task 2 lives | `retrieval/`, with its own `package.json` and the same pinned versions | 2.2 |
