@@ -25,6 +25,21 @@ test("ChatGPT stays the default even when Azure credentials are present", () => 
   );
 });
 
+test("Claude uses Sonnet 5.5 by default, medium reasoning, and honors ANTHROPIC_MODEL", () => {
+  const config = readModelConfig({ PROJECT_PROVIDER: "anthropic" });
+  assert.deepEqual(config, { provider: "anthropic", model: "claude-sonnet-5-5" });
+  const selection = createModelSelection(config);
+  assert.equal(selection.model.modelId, "claude-sonnet-5-5");
+  assert.equal(selection.reasoning, "medium");
+  assert.equal(
+    readModelConfig({
+      PROJECT_PROVIDER: "anthropic",
+      ANTHROPIC_MODEL: "claude-opus-5-5",
+    }).model,
+    "claude-opus-5-5",
+  );
+});
+
 test("Azure reports all missing settings without exposing credentials", () => {
   assert.throws(
     () =>
@@ -43,7 +58,7 @@ test("Azure reports all missing settings without exposing credentials", () => {
   );
   assert.throws(
     () => readModelConfig({ PROJECT_PROVIDER: "unknown" }),
-    /chatgpt or azure/,
+    /chatgpt, anthropic or azure/,
   );
   assert.throws(
     () => readModelConfig({ ...azureEnvironment, AZURE_OPENAI_API: "unknown" }),

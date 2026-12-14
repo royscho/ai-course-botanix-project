@@ -1,5 +1,6 @@
 import { createAzure } from "@ai-sdk/azure";
 import { chatgpt } from "eve/models/openai";
+import { anthropic } from "eve/models/anthropic";
 
 /** @param {import("./model-config.mjs").ModelConfig} config */
 export function createModelSelection(config) {
@@ -7,6 +8,12 @@ export function createModelSelection(config) {
     return {
       model: chatgpt("gpt-6-luna-fast"),
       reasoning: /** @type {"high"} */ ("high"),
+    };
+  }
+  if (config.provider === "anthropic") {
+    return {
+      model: anthropic(config.model),
+      reasoning: /** @type {"medium"} */ ("medium"),
     };
   }
   const azure = createAzure({ baseURL: config.baseURL, apiKey: config.apiKey });

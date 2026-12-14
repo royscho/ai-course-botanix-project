@@ -24,10 +24,12 @@ export async function configureSetup({
       await readFile(resolve(root, "project-defaults.json"), "utf8"),
     );
     const current = effective.PROJECT_PROVIDER || "chatgpt";
-    const provider = await choose(ask, "Provider (chatgpt / azure)", current, [
-      "chatgpt",
-      "azure",
-    ]);
+    const provider = await choose(
+      ask,
+      "Provider (chatgpt / anthropic / azure)",
+      current,
+      ["chatgpt", "anthropic", "azure"],
+    );
     const settings = { PROJECT_PROVIDER: provider };
     if (provider === "azure") {
       const configured = hasAzureSettings({

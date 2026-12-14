@@ -6,6 +6,7 @@ import { parseEnv } from "node:util";
 export const settingsRoot = fileURLToPath(new URL("./", import.meta.url));
 export const managedKeys = [
   "PROJECT_PROVIDER",
+  "ANTHROPIC_MODEL",
   "AZURE_OPENAI_ENDPOINT",
   "AZURE_OPENAI_DEPLOYMENT",
   "AZURE_OPENAI_CONTEXT_WINDOW",

@@ -1,0 +1,63 @@
+{
+  "note": "request = how the reference solver reads the question (plant id, grams, optional form and origin). status 'proposal' = chosen by the benchmark builder; the team still has to review it.",
+  "questions": [
+    {
+      "id": "D1",
+      "status": "agreed",
+      "question": "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?",
+      "request": { "plant": "centella", "grams": 2000, "form": "Dry", "origin": "France" }
+    },
+    {
+      "id": "D2",
+      "status": "proposal",
+      "purpose": "small quantity one supplier covers alone",
+      "question": "i want 300g of dry peppermint. which suppliers will give me the cheapest deal?",
+      "request": { "plant": "peppermint", "grams": 300, "form": "Dry" }
+    },
+    {
+      "id": "D3",
+      "status": "proposal",
+      "purpose": "no origin filter, answer differs from the France-only answer. At 2kg the answer equals D1, so this uses 3kg (3kg dry centella from France would be $52.45).",
+      "question": "i want 3kg of dry centella. which suppliers will give me the cheapest deal?",
+      "request": { "plant": "centella", "grams": 3000, "form": "Dry" }
+    },
+    {
+      "id": "D4",
+      "status": "proposal",
+      "purpose": "more than all matching stock: must say it is not possible",
+      "question": "i want 20kg of dry sage. which suppliers will give me the cheapest deal?",
+      "request": { "plant": "sage", "grams": 20000, "form": "Dry" }
+    },
+    {
+      "id": "D5",
+      "status": "proposal",
+      "purpose": "origin no supplier offers for this plant (France exists for other plants): must say it is not possible",
+      "question": "i want 1kg of dry holy basil from france. which suppliers will give me the cheapest deal?",
+      "request": { "plant": "holy-basil", "grams": 1000, "form": "Dry", "origin": "France" }
+    },
+    {
+      "id": "H1",
+      "status": "proposal",
+      "heldOut": true,
+      "purpose": "another plant that needs several suppliers",
+      "question": "i want 3kg of dry calendula from egypt. which suppliers will give me the cheapest deal?",
+      "request": { "plant": "calendula", "grams": 3000, "form": "Dry", "origin": "Egypt" }
+    },
+    {
+      "id": "H2",
+      "status": "proposal",
+      "heldOut": true,
+      "purpose": "different phrasing: grams, informal wording, typo",
+      "question": "hey, need 2500 grams of dried lemmon balm - who's cheapest?",
+      "request": { "plant": "lemon-balm", "grams": 2500, "form": "Dry" }
+    },
+    {
+      "id": "H3",
+      "status": "proposal",
+      "heldOut": true,
+      "purpose": "origin plus a quantity exactly equal to all matching stock (2.6kg would be not possible)",
+      "question": "i want 2.5kg of dry peppermint from germany. which suppliers will give me the cheapest deal?",
+      "request": { "plant": "peppermint", "grams": 2500, "form": "Dry", "origin": "Germany" }
+    }
+  ]
+}

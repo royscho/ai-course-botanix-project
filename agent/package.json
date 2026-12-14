@@ -8,7 +8,9 @@
     "doctor": "node scripts/doctor.mjs",
     "build": "cd agents/botanix && eve build",
     "dev": "node scripts/dev.mjs",
-    "test": "node --test scripts/test/*.test.mjs supplier-site/test/*.test.mjs",
+    "benchmark": "node benchmark/run.mjs",
+    "benchmark:expected": "node benchmark/solver.mjs",
+    "test": "node --test scripts/test/*.test.mjs supplier-site/test/*.test.mjs benchmark/test/*.test.mjs",
     "typecheck": "tsc"
   },
   "dependencies": {

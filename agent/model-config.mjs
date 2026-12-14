@@ -1,5 +1,5 @@
 /**
- * @typedef {{ provider: "chatgpt" } | {
+ * @typedef {{ provider: "chatgpt" } | { provider: "anthropic", model: string } | {
  *   provider: "azure", baseURL: string, deployment: string, apiKey: string,
  *   api: "responses" | "chat", contextWindow: number
  * }} ModelConfig
@@ -9,8 +9,14 @@
 export function readModelConfig(environment = process.env) {
   const provider = environment.PROJECT_PROVIDER?.trim() || "chatgpt";
   if (provider === "chatgpt") return { provider };
+  if (provider === "anthropic") {
+    return {
+      provider,
+      model: environment.ANTHROPIC_MODEL?.trim() || "claude-sonnet-5-5",
+    };
+  }
   if (provider !== "azure") {
-    throw new Error("Set PROJECT_PROVIDER to chatgpt or azure.");
+    throw new Error("Set PROJECT_PROVIDER to chatgpt, anthropic or azure.");
   }
 
   const required = [
@@ -103,6 +109,11 @@ export function printModelGuidance(config) {
   if (config.provider === "chatgpt") {
     console.log(
       "Model: ChatGPT subscription. In Eve, run /login and choose ChatGPT Subscription.",
+    );
+    console.log("To change provider, rerun npm run init-setup.");
+  } else if (config.provider === "anthropic") {
+    console.log(
+      `Model: Claude (${config.model}). In Eve, run /login and enter your Anthropic API key, or set ANTHROPIC_API_KEY.`,
     );
     console.log("To change provider, rerun npm run init-setup.");
   } else {
