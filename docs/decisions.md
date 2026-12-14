@@ -28,6 +28,7 @@ Steps are in [plan.md](plan.md).
 | 20 | Two messages per run: the plain question, then the form. Tokens, time and site visits count for the question only; the form's tokens are saved separately | A form sent with the question can steer the agent |
 | 21 | The form also offers "unknown", graded as no answer | Giving up is not the same as "nobody sells it" |
 | 22 | Target: D1 under 50K input tokens, counting everything, cached tokens included | The strictest way to count, so it passes whatever the facilitator answers. Both numbers are still reported |
+| 23 | The site can change, so the agent reads it fresh for every question and never stores plants, suppliers or prices in its code or instructions. A page it cannot read is an error, never "no offer" | Old or half-read data gives a confident wrong price |
 
 ## Proposed: confirm at the step shown
 
