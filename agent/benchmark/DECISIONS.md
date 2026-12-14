@@ -42,3 +42,14 @@
 | 4 | 1 | 10.6K | 2 | 5 s | yes ($23.85) | — |
 | 4 | 2 | 10.6K | 2 | 4 s | yes ($23.85) | — |
 | 4 | 3 | 10.6K | 2 | 4 s | yes ($23.85) | — |
+
+## v2 runs (D2-D5), after improvement 4
+| Q | Runs | Correct | Input tokens | Model calls | Time |
+|---|---|---|---|---|---|
+| D2 | 3 | 3/3 | 10.5K | 2 | 3-4 s |
+| D3 | 3 | 3/3 | 10.5K | 2 | 3-5 s |
+| D4 | 3 | 3/3 | 10.5K-16.1K | 2-3 | 3-7 s |
+| D5 | 3 | 3/3 | 10.5K | 2 | 3-5 s |
+| D5 (after no_match fix) | 3 | 3/3 | 10.5K | 2 | — |
+
+D5 before the fix said "dry holy basil from India and Nepal"; Nepal offers are Raw. Graded correct (no match), but the detail was wrong.
