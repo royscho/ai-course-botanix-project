@@ -7,6 +7,8 @@ import harvests from "../../../data/harvests.csv?raw";
 const tables = { plants, plantings, harvests };
 
 export default defineTool({
+  // Works, so kept, but deferred: Task 1 does not need farm records.
+  deferred: true,
   description:
     "Read a page of farm records as CSV. plants(plant_id, common_name, botanical_name, days_to_harvest) lists expected growing times. plantings(planting_id, plant_id, planted_date, bed) lists batches in planting-date order. harvests(harvest_id, planting_id, harvested_date) lists completed harvests. Match plant_id across plants and plantings, and planting_id across plantings and harvests. Dates are YYYY-MM-DD.",
   inputSchema: z.object({
