@@ -41,8 +41,8 @@ export default defineTool({
           ? {}
           : {
               status: "no_match",
-              available_forms: [...new Set(all.map((o) => o.form))],
-              available_origins: [...new Set(all.map((o) => o.origin))],
+              // Form and origin pairs that do exist, so the answer never mixes them up.
+              available: [...new Set(all.map((o) => `${o.form} from ${o.origin}`))],
             }),
       };
     } catch (error) {
