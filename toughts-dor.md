@@ -33,3 +33,23 @@ task 1 - implementation (branch dor_branch)
     - Both load in Eve with status ready. Browser tools, bash/read_file/write_file and web_fetch kept in both (browser trimming deferred to improvement 4).
 19. Baseline (botanix, Claude Sonnet 5.5, reasoning medium, 5 questions x 3 runs, 2026-12-14): 0/15 correct, median 166.5K tokens and 9.4s per run. Every run used web_search only and never opened the catalog.
     - Checker bug found and fixed: the first scoring gave 2/15, from D4 and D5 "not possible" answers built only on web search. A negative answer can be right by luck. Rule now: an answer is never correct if the trace shows the catalog was never opened (failure stage site_not_opened). Test added; baseline re-scored to 0/15.
+20. Variant results (Claude Sonnet 5.5, medium, 5 x 3 runs, vs. baseline 0/15, 166.5K tokens, 9.4s):
+    - botanix-trim-tools: 0/15, median 37.9K tokens (-77.2%), 9.3s (no change). Still only web_search (18 calls), never opened the catalog. Fixed overhead dropped as expected; accuracy unchanged.
+    - botanix-no-web-search: 0/15, median 249.5K tokens (+49.9%), 17.3s (+85%). Without web_search it browsed the public web instead (DuckDuckGo, Google, shop sites via browser__read and web_fetch) — more steps, more tokens, still never opened the catalog.
+    - Lesson: removing web_search alone doesn't send the agent to the catalog; it needs to be told where the catalog is (improvement 2, focused instructions).
+    - botanix-all (trim-tools + no web_search): 47 tools, 0 skills; benchmark running.
+21. Improvement 2 (focused instructions), as the team decided: the agent works only with the catalog. New variant botanix-instructions = copy of botanix with only instructions.md changed: it is the Field & Petal supplier explorer, the catalog at http://127.0.0.1:4173 is the only source, no web search / other sites / outside knowledge, and it says plainly when the catalog can't satisfy a request. The farm lines and read_table mention are gone from the text (the tools themselves are unchanged, per one-change-per-variant). botanix-all gets the same instructions after its current run.
+22. 2026-12-14: all earlier benchmark results deleted at the user's request (including the baseline and the trim-tools / no-web-search runs; their numbers are kept in items 19-20 above). botanix-all now = trim-tools + no web_search + catalog-only instructions. New round started: botanix (baseline), botanix-instructions, botanix-all, 5 questions x 3 runs each, Claude Sonnet 5.5, medium.
+23. Round 2 results (2026-12-14, Claude Sonnet 5.5, medium, 5 questions x 3 runs; report: agent/benchmark/results/2026-12-14T21-02-16-498Z-report.md):
+    | Variant | Scored | After manual review | Median tokens | Median time |
+    |---|---|---|---|---|
+    | botanix (baseline) | 0/15 | 0/15 | 166.3K | 8.6s |
+    | botanix-instructions | 8/15 | 12/15 (14/15 if D5 alternatives count) | 400.4K (+141%) | 13.0s (+52%) |
+    | botanix-all | 7/15 | 11/15 (13/15 if D5 alternatives count) | 67.2K (-60%) | 10.7s (+24%) |
+    - The checker under-counts: 7 failures are correct answers the free-text parser misread (it picks up quantities/suppliers mentioned in the "other options" part or in stock columns): instructions D1 x3, D3 x1; all D1 x1, D2 x3.
+    - Debatable (4): D5 answers say plainly there is no French holy basil, then offer the cheapest Indian option from the catalog. The checker fails them for "claiming 1 kg". Team to decide whether that is allowed.
+    - Real errors (3): totals without the volume discount ($50 instead of $47.65 on D3 twice; $25 instead of $23.85 on D1 once) -> improvement 3 (calculation in code).
+    - Catalog-only instructions unlock accuracy (0 -> 12/15), but with all 139 tools the agent now browses the catalog with a huge context: 2.4x the baseline tokens. Combined with trimmed tools and no web_search: 11-13/15 at 67K tokens, 6x cheaper than instructions alone.
+    - Not yet at the brief's target: <50K tokens consistently (median 67K, min 26.5K). Time is up vs. baseline because the baseline gave up after a quick web search.
+    - Next: a fixed final-answer format (improvement 5) or a better parser, so scoring is trustworthy; then improvement 3 for the discount math; then improvement 4 for cheaper site reading.
+24. Decision: a "not possible" answer that says so plainly and then offers an alternative from the catalog (e.g. no French holy basil -> cheapest Indian option) counts as correct. Checker updated (test added; negative phrasing "has no ... from X" now recognized). Round 2 re-scored: botanix 0/15, botanix-instructions 10/15, botanix-all 9/15 (D5 now 3/3 for both). The remaining gap to the manual review is the free-text parser (see item 23).

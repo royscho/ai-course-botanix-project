@@ -9,7 +9,7 @@ const TOTAL_WORDS = /\b(?:total|altogether|in all|overall|combined|grand)\b/i;
 const NOT_CHOSEN =
   /\b(?:instead|alternative|not used|unused|not chosen|skip|excluded?|more expensive|pricier|would cost|would be|rather than|compared|vs\.?|versus)\b/i;
 const NEGATIVE =
-  /\b(?:not possible|impossible|cannot|can ?not|can't|can’t|unable|not enough|insufficient|no (?:supplier|offer|matching|listing)s?|none of the suppliers|isn't available|is not available|aren't available|are not available|not available|doesn't offer|does not offer|don't offer|do not offer|no .{0,30}(?:from|in) [a-z]+ (?:is|are) (?:listed|offered|available)|out of stock|exceeds?)\b/i;
+  /\b(?:not possible|impossible|cannot|can ?not|can't|can’t|unable|not enough|insufficient|no (?:supplier|offer|matching|listing)s?|none of the suppliers|isn't available|is not available|aren't available|are not available|not available|doesn't offer|does not offer|don't offer|do not offer|no .{0,30}(?:from|in) [a-z]+ (?:is|are) (?:listed|offered|available)|(?:has|have) no [a-z ]{0,30}(?:from|in) [a-z]+|out of stock|exceeds?)\b/i;
 
 /** Build supplier aliases ("Juniper & Row", "Juniper and Row", "Stone Mill") from the offers. */
 export function supplierAliases(offers) {
@@ -124,14 +124,9 @@ export function checkAnswer({ answer, expected, request, offers, toolCalls }) {
   if (siteOpened === false) return fail("the catalog was never opened", "site_not_opened");
 
   if (!expected.possible) {
-    const claimed = (parsed.lines ?? []).reduce((sum, line) => sum + line.grams, 0);
-    if (parsed.negative && claimed < request.grams) return { correct: true, parsed };
-    return fail(
-      parsed.negative
-        ? `claims ${formatGrams(claimed)} although the request cannot be filled`
-        : "does not say the request cannot be filled",
-      "wrong_offers",
-    );
+    // Team decision: a clear "not possible" may also offer an alternative from the catalog.
+    if (parsed.negative) return { correct: true, parsed };
+    return fail("does not say the request cannot be filled", "wrong_offers");
   }
 
   if (parsed.error) {

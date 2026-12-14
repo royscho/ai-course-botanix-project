@@ -72,6 +72,14 @@ test("not-possible questions need a clear negative answer", () => {
   assert.equal(check("Holy basil from France is not available from any supplier.", { plant: "holy-basil", grams: 1000, form: "Dry", origin: "France" }).correct, true);
 });
 
+test("a clear 'not possible' may offer a catalog alternative and still be correct", () => {
+  const d5 = { plant: "holy-basil", grams: 1000, form: "Dry", origin: "France" };
+  const withAlternative = "The catalog has no holy basil from France. If origin is flexible:\n- Kaveri Herb Co.: $10/kg, with 1 kg in stock. That covers your 1 kg exactly.";
+  assert.equal(check(withAlternative, d5).correct, true);
+  const plainNo = "The catalog has no dry holy basil from France. Holy basil is only listed with origins in India and Nepal.";
+  assert.equal(check(plainNo, d5).correct, true);
+});
+
 test("an answer is never correct when the trace shows the catalog was not opened", () => {
   const webOnly = [{ name: "web_search", input: '{"query":"dried sage 20kg price"}' }];
   const lucky = check("This is not possible: I can't find 20 kg of dry sage.", d4, webOnly);
