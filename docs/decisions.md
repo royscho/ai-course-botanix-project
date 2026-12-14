@@ -54,3 +54,4 @@ When a decision changes, add a row here; keep the old decision above.
 | 2026-12-14 | Open: do two equal-price combinations both count? | Closed: the reference script throws on a tie | No ties in the 1,620 combinations checked |
 | 2026-12-14 | "The original is untouched" (1) | Its own files are untouched; `evals/` is added (18) | Eve needs it to run the benchmark |
 | 2026-12-14 | The form is sent with the question (15) | The form is a second message (20) | First baseline: 15 of 15 runs answered "no offer" without opening the site, and one tool search copied words from the form. Kept in `agent/benchmark/results/original-form-with-question.jsonl`, not used as the baseline |
+| 2026-12-14 | Broken runs are never retried (19) | Unchanged for anything the agent causes. One D1 run was set aside and run again | The Mac went to sleep during it (18:29). Row kept in `agent/benchmark/results/original-set-aside.jsonl`; the runner now keeps the Mac awake |
