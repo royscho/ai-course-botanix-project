@@ -68,3 +68,13 @@ D5 before the fix said "dry holy basil from India and Nepal"; Nepal offers are R
 | high | 8 | 15/15 | 10.5K / 16.3K | 3.5 s | — |
 
 Grader fixes during this test: 4 correct replies were first marked wrong ("I can't fulfill 20 kg…", "I couldn't find a matching offer…"). Phrases added; all runs re-graded with benchmark/regrade.mjs; baseline rows unchanged (all still wrong).
+
+## Held-out final test (defaults: low effort, 4 steps)
+| Q | Agent | Runs | Correct | Input tokens | Time |
+|---|---|---|---|---|---|
+| H1 1.2 kg dry chamomile ($20.34, 3 suppliers) | v2 | 3 | 3/3 | 10.6K | 4.0-4.5 s |
+| H2 1500 g dry holy basil, India, informal ($19.10) | v2 | 3 | 3/3 | 10.6K | 3.6-5.0 s |
+| H3 1.5 kg dry sage, France, all stock ($42.75) | v2 | 3 | 3/3 | 10.5K-16.1K | 3.7-6.8 s |
+| H1 | baseline | 1 | 0/1 (asked for a shipping country) | 186K | 18 s |
+| H2 | baseline | 1 | 0/1 (₹210, New Delhi web listing) | 226K | 31 s |
+| H3 | baseline | 1 | 0/1 (€31.85/kg, Thés Direct) | 628K | 94 s |
