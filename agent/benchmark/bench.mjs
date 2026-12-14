@@ -4,6 +4,7 @@ import { parseArgs } from "node:util";
 import { loadLocalEnvironment } from "../local-settings.mjs";
 import { readModelConfig } from "../model-config.mjs";
 import { checkBrowser } from "../scripts/browser-check.mjs";
+import { keepAwake } from "../scripts/keep-awake.mjs";
 import {
   agentRoot,
   checkDependencies,
@@ -45,6 +46,7 @@ await reportFailure(async () => {
     await checkLoginPrerequisites(provider);
     const env = await checkBrowser();
     const stopSite = await startSite();
+    const letSleep = await keepAwake();
     try {
       await runBenchmark({
         workspace: agentRoot,
@@ -58,6 +60,7 @@ await reportFailure(async () => {
         env,
       });
     } finally {
+      await letSleep();
       await stopSite();
     }
   }
