@@ -20,13 +20,14 @@ Steps are in [plan.md](plan.md).
 | 12 | D2 = "300 g of dry peppermint", expected $5.88 (Stone Mill) | Prices are shown per 100 g, 500 g or kg; picking the smallest number gives the wrong supplier |
 | 13 | D4 = "20 kg of dry centella from France"; the answer must also say 3.5 kg is available | Proves the agent read the stock |
 | 14 | D5 = "500 g of dry sage from India", expected "no supplier offers this" | Only suppliers on the site count |
+| 15 | Both agents fill in the same fixed form at the end (`answerSchema` in `agent/benchmark/grader.mjs`) | Exact checking by code. Weakness: the form names the "not enough stock" and "no offer" options, which may help on D4/D5; both agents get the same help |
+| 16 | A failure records the first thing that is wrong: site not opened, no answer, status, available stock, suppliers, quantities, total | Each can be read from the answer and trace without guessing why |
 
 ## Proposed: confirm at the step shown
 
 | Question | Proposal | Step |
 |---|---|---|
 | Stack improvements or test each alone? The notes say both | Stack in order, then remove each one once at the end to see its contribution | 1.5 |
-| How is the final answer made checkable? | Same `outputSchema` sent to both agents by the eval | 1.2 |
 | May a tool read the site's public HTML, or must it use the browser? Do cached tokens count toward 50K? | Ask the facilitator; report both token numbers | 1.4 |
 | Held-out questions | Written before step 1.5, kept out of this public repo until the final run | 1.1 |
 | Graph storage | In-memory Maps saved to JSON | 2.5 |
