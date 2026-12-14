@@ -12,7 +12,7 @@ Task 1 (supplier agent) first, then task 2 (email GraphRAG). All work is on bran
 - **Price rule on the site:** 100 g steps; each extra 100 g from a supplier takes 1% off that supplier's whole line, up to 5%. Prices are per 100 g, 500 g or 1 kg.
 - **Eve 0.88 already has** `eve eval`, `--repeat`, token usage including cached tokens, tool-call traces, structured output (`outputSchema`), custom reporters and `mockModel` (tests without tokens).
 - **The tools in `tools/` are not the whole overhead:** Eve adds its own defaults (bash, web fetch, web search), and the browser extension lists 28 tools on every turn.
-- **`npm test` today: 52 of 56 pass.** The 4 failures are in `setup.test.mjs`, on Node 25.9 and unrelated to our work. Cause not confirmed; check on Node 24 first.
+- **`npm test` passes 56 of 56** on Node 25.9, after a one-line fix in `agent/local-settings.mjs` (`parseEnv` returns a null-prototype object there).
 
 ## Task 1: supplier agent
 
@@ -56,7 +56,7 @@ Starts after 1.6. Everything up to 2.6 is plain TypeScript in `retrieval/`.
 
 ## Every step is done when
 
-- Its tests pass with `npm test` and `npm run typecheck`, with no new failures beyond the 4 known ones.
+- Its tests pass with `npm test` and `npm run typecheck`.
 - Runs against a real model have their results file committed.
 - Its decisions are recorded in `decisions.md`.
 

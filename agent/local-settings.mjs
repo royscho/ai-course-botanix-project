@@ -34,7 +34,8 @@ export async function loadLocalEnvironment(
 }
 
 export async function readSavedSettings(root = settingsRoot) {
-  return parseEnv(await readOptional(resolve(root, ".env.local")));
+  // Newer Node versions return a null-prototype object; callers expect a plain one.
+  return { ...parseEnv(await readOptional(resolve(root, ".env.local"))) };
 }
 
 export async function saveSettings(settings, root = settingsRoot) {
