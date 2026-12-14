@@ -1,0 +1,45 @@
+# Decisions
+
+Steps are in [plan.md](plan.md).
+
+## Decided
+
+| # | Decision | Why |
+|---|---|---|
+| 1 | Improved agent is a new folder, `agent/agents/botanix-suppliers`; the original is untouched | Both run from the same commit with the same evals |
+| 2 | All work for both tasks is on one branch, `solution-roy` | One commit per step keeps each change traceable |
+| 3 | D3 = "1 kg of dry calendula from France", expected $28.50 | An agent that ignores the origin answers $9.50 and fails |
+| 4 | Task 1 is suppliers only | Brief and README |
+| 5 | Correct = total, suppliers and quantities all exact; no partial credit | Mistakes are costly to Botanix |
+| 6 | Baseline = 5 questions x 3 runs; borderline changes get 15-20 extra runs | Budget: about 8.4M tokens |
+| 7 | Improvement order: tools, instructions, calculation, site reading, proof, limits, model/reasoning | Make it work, then cheap, then tune |
+| 8 | Task 2 = plain TypeScript core, with only the answering agent on Eve | Testable core; reuses task 1's eval setup |
+| 9 | Task 2 answers via an LLM with 4-6 high-level graph tools | Cheap, traceable traversal in code |
+| 10 | Task 2 correct = right conclusion + supporting emails + path; no evidence means "no answer" | Brief requires proof |
+| 11 | Conflicts: show both sides, ranked reply > first-hand > later | `toughts.md`, task 2 item 10 |
+
+## Proposed: confirm at the step shown
+
+| Question | Proposal | Step |
+|---|---|---|
+| Stack improvements or test each alone? The notes say both | Stack in order, then remove each one once at the end to see its contribution | 1.5 |
+| How is the final answer made checkable? | Same `outputSchema` sent to both agents by the eval | 1.2 |
+| May a tool read the site's public HTML, or must it use the browser? Do cached tokens count toward 50K? | Ask the facilitator; report both token numbers | 1.4 |
+| Held-out questions | Written before step 1.5, kept out of this public repo until the final run | 1.1 |
+| Graph storage | In-memory Maps saved to JSON | 2.5 |
+| Where task 2 lives | `retrieval/`, with its own `package.json` and the same pinned versions | 2.2 |
+| Compare the graph with "LLM reads all 56 emails"? | Yes; it is the honest baseline | 2.8 |
+
+## Still open
+
+- Roles and timeline.
+- Facilitator: confirm task 2 should be designed for thousands of emails.
+
+## Changes
+
+When a decision changes, add a row here; keep the old decision above.
+
+| Date | Changed from | Changed to | Why |
+|---|---|---|---|
+| 2026-12-14 | D3 = D1 without an origin | D3 = 1 kg dry calendula from France | Both gave $23.85 from the same suppliers, so D3 could not detect an ignored origin |
+| 2026-12-14 | Open: do two equal-price combinations both count? | Closed: the reference script throws on a tie | No ties in the 1,620 combinations checked |

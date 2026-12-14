@@ -1,3 +1,5 @@
+Settled decisions: [docs/decisions.md](docs/decisions.md). Steps and tests: [docs/plan.md](docs/plan.md).
+
 task 1
 1. Let's create a new agent and use the original one as base line.
 2. In the final presentation we will display the modifications and the improvemtns per each change.
@@ -11,7 +13,7 @@ task 1
    - Limits: a maximum number of steps, and stop once there is enough information.
    - Model and reasoning level: change these last, so each improvement can be attributed to a single change.
      - Research the optimal reasoning effort level: run the baseline question set at each level (low / medium / high) and compare accuracy, tokens and run time. Find the lowest level that keeps accuracy, and show the trade-off as a chart in the presentation.
-   - Baseline question set: several variations of the example question (quantity, origin, dry/fresh), each run several times, since results vary between runs.
+   - Baseline question set: several variations of the example question (quantity, origin, dry/raw), each run several times, since results vary between runs.
    - Each improvement gets its own benchmark: run the baseline question set with only that change applied and compare it to the baseline. Only improvements that actually help go into the final solution.
 5. Planning points still to decide:
    - What counts as a real improvement: a rule decided in advance. Can we trade some accuracy for token savings? What minimum gain counts, so we don't decide based on run-to-run noise?
@@ -46,7 +48,7 @@ task 1
    - Development questions (5):
      - D1: "i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?" — the brief's question, known answer $23.85.
      - D2: a small quantity one supplier can cover alone (e.g. 300g of another plant) — does the agent overcomplicate when no combination is needed?
-     - D3: same plant and quantity as D1, without an origin — does it really apply the filter? The answer should differ from D1.
+     - D3: "1 kg of dry calendula from France" — does it really apply the filter? Expected $28.50; ignoring the origin gives $9.50 (Egypt). Replaces "D1 without an origin", which has the same answer as D1.
      - D4: a quantity larger than all available stock (e.g. 20kg) — does it say "not enough" instead of inventing an answer?
      - D5: an origin no supplier offers for that plant — a correct negative answer.
    - Held-out questions (3), not run until the final run:
@@ -54,7 +56,7 @@ task 1
      - H2: different phrasing — other units (grams instead of kg), informal wording or a typo — robustness to phrasing.
      - H3: origin combined with a borderline quantity — a complex case combining several things.
    - D4 and D5 matter most: an agent that invents an answer when there is none is more dangerous than one that fails openly.
-   - Finding the optimal supplier list is deterministic, so the benchmark runs against known answers: a small reference script, separate from the agent, computes the expected answer for each question. It must reproduce D1's $23.85, and its numbers must match what the site shows (npm run dev, 127.0.0.1:4173). The check is an exact match. Open: if two combinations cost exactly the same, does either count as correct?
+   - Finding the optimal supplier list is deterministic, so the benchmark runs against known answers: a small reference script, separate from the agent, computes the expected answer for each question. It must reproduce D1's $23.85, and its numbers must match what the site shows (npm run dev, 127.0.0.1:4173). The check is an exact match. No ties exist in the 1,620 combinations checked; the script throws if one appears.
 
 
 
@@ -115,23 +117,19 @@ task 2 - email graphs
     - The answer states which side was chosen, by which rule, and cites both emails. This becomes part of the path required for a correct answer.
     - Available metadata: message_id, in_reply_to, sent_at, sender, to; thread_id, subject. No importance, cc, labels or attachments. "to" is too weak to rank by.
 11. Language: TypeScript (same as the task 1 agent). networkx (Python) is out. Storage still open — an in-memory graph is enough even for thousands of emails; a graph database is likely unnecessary complexity. Proposal: in-memory graph saved to a JSON file (graphology or plain Maps).
-12. Open: build the answering system (approach C) on Eve, like the task 1 agent, or as a standalone script? Eve: the team knows it, tools use the same defineTool + zod, and it already shows tool calls and token counts. Standalone: task 2 doesn't need the browser or most of Eve, and is easier to test. Decide after checking Eve's capabilities (npm install in agent/, look in node_modules/eve: docs, built-in eval, running without the chat UI).
+12. Decision: plain TypeScript core (loading, extraction, graph, tools), with only the answering agent (approach C) on Eve. Eve has evals with repeats, token usage, tool-call traces and a mock model, so task 1's eval setup is reused.
 
 
 
-open items (as of 2026-12-13)
+open items (as of 2026-12-14)
 task 1 — decisions:
-- Two combinations with exactly the same price: does either count as a correct answer?
 - Combined improvements: at the end, remove each improvement separately to measure how much it contributed?
 - Still marked "proposed": held-out questions, and results/ with automatic environment recording.
 task 1 — work:
-- Choose real plants and quantities for D2–D5 and H1–H3 from the site.
+- Choose real plants and quantities for D2, D4, D5 and H1–H3 from the site.
 - Reference script that computes the expected answers; must reproduce D1's $23.85.
-- Check what Eve can do (npm install in agent/) — postponed.
 - Measurement tool and baseline run (5 questions x 3 runs).
-- The new agent: a separate folder or a branch?
 task 2 — decisions:
-- Eve or a standalone script (item 12) — depends on checking Eve.
 - Graph schema is still a draft.
 task 2 — work:
 - Read the emails and set, for each of Q1–Q10, the correct answer, the emails that must appear in the proof, and the path.
@@ -141,4 +139,4 @@ task 2 — work:
 shared:
 - Roles and timeline.
 - Confirm with the facilitator that task 2 should be designed for thousands of emails.
-- Clean up toughts.md: "dry/fresh" in task 1 item 4 (not checked that a fresh form exists); task 1 item 5 is mostly closed by item 6.
+- Clean up toughts.md: task 1 item 5 is mostly closed by item 6.

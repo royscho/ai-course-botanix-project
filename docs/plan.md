@@ -1,0 +1,63 @@
+# Plan
+
+Task 1 (supplier agent) first, then task 2 (email GraphRAG). All work is on branch `solution-roy`.
+
+- Reasons and open choices: [decisions.md](decisions.md). Raw thinking: [toughts.md](../toughts.md).
+- One step at a time: settle **You decide**, write the tests, build, record the decision, commit.
+
+## Facts checked in the code
+
+- **No price ties** in 1,620 plant/form/origin/quantity combinations checked. The reference script will fail loudly if one ever appears.
+- **Forms are Dry and Raw**; there is no "fresh".
+- **Price rule on the site:** 100 g steps; each extra 100 g from a supplier takes 1% off that supplier's whole line, up to 5%. Prices are per 100 g, 500 g or 1 kg.
+- **Eve 0.88 already has** `eve eval`, `--repeat`, token usage including cached tokens, tool-call traces, structured output (`outputSchema`), custom reporters and `mockModel` (tests without tokens).
+- **The tools in `tools/` are not the whole overhead:** Eve adds its own defaults (bash, web fetch, web search), and the browser extension lists 28 tools on every turn.
+- **`npm test` today: 52 of 56 pass.** The 4 failures are in `setup.test.mjs`, on Node 25.9 and unrelated to our work. Cause not confirmed; check on Node 24 first.
+
+## Task 1: supplier agent
+
+Rule: the agent never imports `supplier-site/catalog.mjs` or its data. Only the reference script and tests may.
+
+| Step | Build | Tests | You decide |
+|---|---|---|---|
+| **1.1 Reference answers** | `agent/benchmark/reference.mjs`: tries every 100 g split over `loadCatalog()`; question file for D1-D5 | D1 = $23.85 (Juniper & Row 1.5 kg, Stone Mill 500 g); D3 = $28.50; D4 = not enough stock; D5 = no such offer; discount at 100 g / 600 g / above; never exceeds stock; offers match the rendered site pages; a tie throws | Exact D2, D4, D5 and held-out questions |
+| **1.2 Grader** | Pure function: answer + expected gives pass/fail and failure stage (site not opened / wrong offers / wrong calculation) | Fake answers: exact; right total with wrong supplier; wrong quantity; invented answer to D4/D5; correct "no"; missing or malformed answer | Answer format; stage definitions |
+| **1.3 Benchmark runner** | `npm run bench -- --agent <name>` around `eve eval`, reusing the site and browser start-up in `scripts/dev.mjs` (extract the shared part). One row per run in `results/<version>.jsonl`: correct, stage, input/cached/output tokens, steps, time, commit, model, reasoning, Eve version | Reporter row format; summary maths (success rate, median, spread); `mockModel` run end to end; failed runs are recorded as failures, never retried | Which summary numbers to present |
+| **1.4 Baseline** | One pilot run, then 5 x 3 on the original agent, one at a time; plus "hi" | Row count is 15; every row has usage; original agent folder has no diff | Go-ahead for ~8.4M tokens after the pilot |
+| **1.5 Improvements** | Copy the original to `botanix-suppliers` and confirm "hi" matches (~37.3K). Then one commit and one benchmark per improvement, below | Each row below, plus the full benchmark | Keep, reject or rerun, from the data |
+| **1.6 Final proof** | Full set + held-out questions on both agents; each improvement removed once; charts | Target: D1 correct in every run and under 50K tokens; held-out pass rate reported as is | What the final claim is |
+
+Improvements in step 1.5:
+
+| # | Change | Specific test |
+|---|---|---|
+| a | Trim tools and skills, including Eve defaults and unused browser tools | Tool list equals an allowlist; "hi" tokens drop |
+| b | Focused instructions | The trace opens `127.0.0.1:4173` and no other site |
+| c | Calculation in code, written separately from the reference script | Unit tests for units, discount, stock, no solution; agrees with the reference on all catalog combinations |
+| d | Cheaper site reading | Parsed offers equal the site for all 7 plants; a failed page read is an error, never "no offers" |
+| e | Proof and runtime checks | Every price has its page; checks reject unknown supplier, over-stock, wrong origin/form, wrong sum |
+| f | Step limit | A looping mock model stops cleanly with an explicit failure |
+| g | Model and reasoning (low / medium / high) | Same questions per level; pick the lowest level that keeps accuracy |
+
+## Task 2: email GraphRAG
+
+Starts after 1.6. Everything up to 2.6 is plain TypeScript in `retrieval/`.
+
+| Step | Build | Tests | You decide |
+|---|---|---|---|
+| **2.1 Expected answers** | You read the emails and write, for Q1-Q10, the answer, required emails and path; add one "no answer" question | Every cited email ID exists; every question has an answer or an explicit "no answer" | All answers; X and Y in Q7/Q10; whether "no reply in the data" means "not answered" |
+| **2.2 Loading** | Typed loader; people, organizations and reply links by code | 42 threads, 56 messages, 41 addresses, 35 domains; unique IDs; replies resolve; malformed input fails | Task 2 location |
+| **2.3 Schema on paper** | Walk each question's path through the draft schema before coding | Each 2.1 path can be expressed in the schema | Do threads that don't reply to each other connect? Which relations need a quantity or an identifier? |
+| **2.4 Extraction** | First a small spike: call the ChatGPT-subscription model from a script. Then one LLM call per email, schema-validated, cached by content and prompt version | Mock model: valid, invalid and failed output; each fact's quote must appear in its email; instructions inside an email are ignored; cache hit makes no call. Real run: precision/recall on ~10 hand-labelled emails, share of "other" events, tokens per email | Event type list; hand labels |
+| **2.5 Graph** | Merge names (code first, LLM if unsure); build and save the graph | Same-name people stay separate; Shannel resolves without a domain; every relation has an email and date; save/load round trip; same input gives the same graph | Storage; when the LLM is asked |
+| **2.6 Graph tools** | 4-6 read-only tools and the three conflict rules | Each tool against a small fixture graph: hit, empty, unknown name, multi-hop; each conflict rule on synthetic emails, showing both sides | What each tool takes and returns |
+| **2.7 Answering agent** | Eve agent with only those tools; returns conclusion, emails, path, conflicts, missing evidence | Mock model runs the loop; code rejects cited emails that don't exist or weren't returned by a tool; empty result gives "no answer" | Answer format |
+| **2.8 Evaluation** | All questions x 3, using the 1.3 runner; same questions with all emails in the prompt; cost projection to thousands of emails | Required emails and path checked in code; "no answer" question passes; tokens and time recorded for extraction and per question | How the conclusion is graded (exact facts or LLM judge); final claim |
+
+## Every step is done when
+
+- Its tests pass with `npm test` and `npm run typecheck`, with no new failures beyond the 4 known ones.
+- Runs against a real model have their results file committed.
+- Its decisions are recorded in `decisions.md`.
+
+Check early in 1.3 (not verified yet): where `eve eval --agent` looks for evals in this multi-agent layout, and that one set can serve both agents. `npm test` covers only two folders today, so step 1.1 must add the new ones.
