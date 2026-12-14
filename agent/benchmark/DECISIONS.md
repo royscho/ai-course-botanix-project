@@ -11,3 +11,18 @@
 | Q | Run | Input tokens | Output | Model calls | Time | Correct | Failure stage |
 |---|---|---|---|---|---|---|---|
 | D1 | 1 | 684.2K | 1.9K | 14 | 81 s | no (€106, François Nature) | never reached the site |
+| D1 | 2 | 752K | — | 16 | 85 s | no (€77.82, Naturitas) | never reached the site |
+| D1 | 3 | 713K | — | 13 | 130 s | no (€59.20, Pro Equi Garden) | never reached the site |
+
+## v2 changes
+| # | Change | "hi" input tokens |
+|---|---|---|
+| 0 | Baseline | 36.7K |
+| 1 | Remove dead tools and skills; defer read_table, web_fetch | 4.6K |
+
+## v2 runs (D1)
+| Change | Run | Input tokens | Model calls | Time | Correct | Failure stage |
+|---|---|---|---|---|---|---|
+| 1 | 1 | 610K | 19 | 103 s | no (€103.20, Epices.com) | never reached the site |
+| 1 | 2 | 82K | 7 | 39 s | no (€77.82, Naturitas) | never reached the site |
+| 1 | 3 | 370K | 17 | 122 s | no (€43.70, L’Île aux Épices) | never reached the site |
