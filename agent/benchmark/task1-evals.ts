@@ -36,7 +36,9 @@ function summarize(events: Event[]) {
   let modelCalls = 0;
   const tools: string[] = [];
   let reachedSite = false;
+  let cancelled = false;
   for (const e of events) {
+    if (e.type === "turn.settled" && e.data?.outcome === "cancelled") cancelled = true;
     const d = e.data ?? {};
     if (e.type === "usage.recorded") {
       const u = d.usage ?? d;
@@ -53,7 +55,7 @@ function summarize(events: Event[]) {
       if (touchesSite(d.output)) reachedSite = true;
     }
   }
-  return { inputTokens, outputTokens, cacheReadTokens, modelCalls, toolCalls: tools.length, tools, reachedSite };
+  return { inputTokens, outputTokens, cacheReadTokens, modelCalls, toolCalls: tools.length, tools, reachedSite, cancelled };
 }
 
 export default questions.map((q) =>
@@ -68,7 +70,9 @@ export default questions.map((q) =>
       const stats = summarize(events);
       const reply = turn.reply ?? "";
       const expected = expectedById[q.id];
-      const { correct, stage } = grade(expected, reply, stats.reachedSite);
+      const graded = grade(expected, reply, stats.reachedSite);
+      const correct = graded.correct;
+      const stage = !correct && stats.cancelled ? "stopped by step limit" : graded.stage;
 
       const row = {
         at: new Date().toISOString(),

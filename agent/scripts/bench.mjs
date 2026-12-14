@@ -51,8 +51,8 @@ await reportFailure(async () => {
     ...browserEnvironment,
     BENCH_AGENT: values.agent,
     BENCH_COMMIT: commit ?? "",
-    ...(values.reasoning ? { BENCH_REASONING: values.reasoning } : {}),
-    ...(values["max-steps"] ? { BENCH_MAX_STEPS: values["max-steps"] } : {}),
+    ...(values.reasoning ? { BENCH_REASONING: values.reasoning, AGENT_REASONING: values.reasoning } : {}),
+    ...(values["max-steps"] ? { BENCH_MAX_STEPS: values["max-steps"], AGENT_MAX_STEPS: values["max-steps"] } : {}),
   };
   const child = spawn(
     process.execPath,
