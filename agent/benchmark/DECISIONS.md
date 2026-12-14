@@ -53,3 +53,18 @@
 | D5 (after no_match fix) | 3 | 3/3 | 10.5K | 2 | — |
 
 D5 before the fix said "dry holy basil from India and Nepal"; Nepal offers are Raw. Graded correct (no match), but the detail was wrong.
+
+## Effort x step limit (v2 after improvement 4, D1-D5 x 3 per cell)
+| Effort | Max steps | Correct | Input tokens (median / max) | Time (median) | Failures |
+|---|---|---|---|---|---|
+| low | 2 | 14/15 | 10.5K / 10.6K | 3.4 s | D4 stopped by step limit |
+| low | 4 | 15/15 | 10.5K / 16.1K | 3.5 s | — |
+| low | 8 | 15/15 | 10.5K / 10.6K | 3.6 s | — |
+| medium | 2 | 12/15 | 10.5K / 10.7K | 3.5 s | D3, D4 x2 stopped by step limit |
+| medium | 4 | 15/15 | 10.5K / 10.6K | 3.5 s | — |
+| medium | 8 | 15/15 | 10.5K / 16.3K | 3.8 s | — |
+| high | 2 | 11/15 | 10.5K / 10.7K | 3.7 s | D3, D4 x3 stopped by step limit |
+| high | 4 | 15/15 | 10.5K / 16.2K | 3.7 s | — |
+| high | 8 | 15/15 | 10.5K / 16.3K | 3.5 s | — |
+
+Grader fixes during this test: 4 correct replies were first marked wrong ("I can't fulfill 20 kg…", "I couldn't find a matching offer…"). Phrases added; all runs re-graded with benchmark/regrade.mjs; baseline rows unchanged (all still wrong).

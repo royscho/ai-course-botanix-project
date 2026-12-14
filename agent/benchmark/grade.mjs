@@ -3,9 +3,9 @@
 // cheapest combinations, every supplier with its quantity (decision 5: any tie counts).
 // no_match / insufficient_stock: correct if the reply clearly says so.
 const NEGATIVE = {
-  no_match: /\b(no (matching )?(offers?|suppliers?|listings?)|none of the suppliers|not (available|offered|sold)|doesn['’]t (offer|sell)|no one (offers|sells)|nothing matches|no match)/i,
+  no_match: /\b(no (matching )?(offers?|suppliers?|listings?)|none of the suppliers|not (available|offered|sold)|doesn['’]t (offer|sell)|no one (offers|sells)|nothing matches|no match|(couldn['’]?t|could not|can['’]?t|cannot) find (a |any )?match|\bno (\w+ ){1,3}from)/i,
   insufficient_stock:
-    /\b(not enough|insufficient|only \S+ ?(kg|g)\b|exceeds?|short(fall)?|can['’]?t (fully )?(fill|cover|supply)|cannot (fully )?(fill|cover|supply)|total (available )?stock)/i,
+    /\b(not enough|insufficient|only \S+ ?(kg|g)\b|exceeds?|short(fall)?|(can['’]?t|cannot|can not|unable to) (fully )?(fill|fulfil|fulfill|cover|supply|meet)|no supplier can|isn['’]?t available|not available|total (available )?stock|\S+ ?(kg|g) total)/i,
 };
 
 const SITE = /(127\.0\.0\.1|localhost):4173/;
