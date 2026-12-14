@@ -16,6 +16,7 @@ test("the supplier agent sends only the tools of its job, and finds the rest wit
     "eve__search",
     "eve__skill",
     "eve__tool",
+    "find_cheapest",
   ]);
 });
 

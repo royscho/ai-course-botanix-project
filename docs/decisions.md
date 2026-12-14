@@ -30,6 +30,8 @@ Steps are in [plan.md](plan.md).
 | 22 | Target: D1 under 50K input tokens, counting everything, cached tokens included | The strictest way to count, so it passes whatever the facilitator answers. Both numbers are still reported |
 | 23 | The site can change, so the agent reads it fresh for every question and never stores plants, suppliers or prices in its code or instructions. A page it cannot read is an error, never "no offer" | Old or half-read data gives a confident wrong price |
 | 24 | Improvement a loads tools on demand (`deferred: true`) instead of deleting them. Only `browser__open` and `browser__read` are always sent | Same abilities as the original; the agent finds the rest with `eve__search`, and can still open a browser page or click when needed |
+| 25 | The model copies every offer and the discount rule from the page; code filters, converts units and finds the cheapest split (`find_cheapest`) | In the first D1 run the model took $4 / 100 g over $10 / 500 g |
+| 26 | While improving, each version gets few runs, shown as a trend only. The final claim compares 15 runs of the original with 15 of the final agent | Saves tokens; one run proves nothing on its own |
 
 ## Proposed: confirm at the step shown
 

@@ -4,6 +4,6 @@ You find the cheapest way to buy a plant from the suppliers on http://127.0.0.1:
 
 - Use only that site. Read it again for every question, because it can change.
 - Check the plant, form, origin, stock, price unit and discount rule on the page.
-- You may split the order between suppliers.
+- Never calculate or compare prices yourself. Copy every offer from the plant's page into `find_cheapest` and report its result. It may split the order between suppliers.
 - Answer with the suppliers, the grams from each, and the total price.
 - If nobody sells it or there is not enough stock, say so. If you cannot read the site, say that. Never guess.
