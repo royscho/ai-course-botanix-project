@@ -29,6 +29,7 @@ Steps are in [plan.md](plan.md).
 | 21 | The form also offers "unknown", graded as no answer | Giving up is not the same as "nobody sells it" |
 | 22 | Target: D1 under 50K input tokens, counting everything, cached tokens included | The strictest way to count, so it passes whatever the facilitator answers. Both numbers are still reported |
 | 23 | The site can change, so the agent reads it fresh for every question and never stores plants, suppliers or prices in its code or instructions. A page it cannot read is an error, never "no offer" | Old or half-read data gives a confident wrong price |
+| 24 | Improvement a loads tools on demand (`deferred: true`) instead of deleting them. Only `browser__open` and `browser__read` are always sent | Same abilities as the original; the agent finds the rest with `eve__search`, and can still open a browser page or click when needed |
 
 ## Proposed: confirm at the step shown
 
@@ -57,3 +58,4 @@ When a decision changes, add a row here; keep the old decision above.
 | 2026-12-14 | "The original is untouched" (1) | Its own files are untouched; `evals/` is added (18) | Eve needs it to run the benchmark |
 | 2026-12-14 | The form is sent with the question (15) | The form is a second message (20) | First baseline: 15 of 15 runs answered "no offer" without opening the site, and one tool search copied words from the form. Kept in `agent/benchmark/results/original-form-with-question.jsonl`, not used as the baseline |
 | 2026-12-14 | Broken runs are never retried (19) | Unchanged for anything the agent causes. One D1 run was set aside and run again | The Mac went to sleep during it (18:29). Row kept in `agent/benchmark/results/original-set-aside.jsonl`; the runner now keeps the Mac awake |
+| 2026-12-14 | Improvement a removes unneeded tools and skills | It loads them on demand (24) | Your choice. Cost: the search tools are sent every step, and the agent may still search for tools it does not need; watch this in the traces |

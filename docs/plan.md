@@ -31,7 +31,7 @@ Improvements in step 1.5:
 
 | # | Change | Specific test |
 |---|---|---|
-| a | Trim tools and skills, including Eve defaults and unused browser tools | Tool list equals an allowlist; "hi" tokens drop |
+| a (done) | Load tools and skills on demand; only open and read a page are always sent | `benchmark/test/suppliers-agent.test.mjs`: exact list of sent tools; no tool or skill dropped; hidden tools are found and called. Size without tokens: `node benchmark/prompt-size.mjs <agent>` |
 | b | Focused instructions | The trace opens `127.0.0.1:4173` and no other site |
 | c | Calculation in code, written separately from the reference script | Unit tests for units, discount, stock, no solution; agrees with the reference on all catalog combinations |
 | d | Cheaper site reading | Parsed offers equal the site for all 7 plants; a failed page read is an error, never "no offers"; a changed price, a new supplier and a removed supplier are picked up; a changed page layout gives an error or falls back to the browser |
