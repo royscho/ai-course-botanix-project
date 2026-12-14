@@ -19,6 +19,7 @@
 |---|---|---|
 | 0 | Baseline | 36.7K |
 | 1 | Remove dead tools and skills; defer read_table, web_fetch | 4.6K |
+| 2 | Focused instructions (catalog only, answer format with proof, no-answer path) | 4.8K |
 
 ## v2 runs (D1)
 | Change | Run | Input tokens | Model calls | Time | Correct | Failure stage |
@@ -26,3 +27,6 @@
 | 1 | 1 | 610K | 19 | 103 s | no (€103.20, Epices.com) | never reached the site |
 | 1 | 2 | 82K | 7 | 39 s | no (€77.82, Naturitas) | never reached the site |
 | 1 | 3 | 370K | 17 | 122 s | no (€43.70, L’Île aux Épices) | never reached the site |
+| 2 | 1 | 276K | 23 | 94 s | yes ($23.85) | — |
+| 2 | 2 | 86K | 10 | 34 s | yes ($23.85) | — |
+| 2 | 3 | 112K | 13 | 41 s | no ($33.45: Alder Creek instead of Stone Mill) | wrong offers or calculation |
