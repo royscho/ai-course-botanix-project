@@ -8,12 +8,18 @@ import { buildRow } from "./record.mjs";
 if (!process.env.BENCH_RUN) throw new Error("Run these evals with: npm run bench");
 const { file, questions, run } = JSON.parse(process.env.BENCH_RUN);
 
+// Sent second, so the form cannot influence how the agent answers the question.
+const formMessage =
+  "Fill in this form using only your previous answer. Do not look anything up and do not change your answer.";
+
 export const evals = questions.map(({ id, text }) =>
   defineEval({
     description: text,
     metadata: { question: id },
     async test(t) {
-      await t.send(text, { outputSchema: answerSchema });
+      const turn = await t.send(text);
+      if (turn.status === "failed") return;
+      await turn.session.send(formMessage, { outputSchema: answerSchema });
     },
   }),
 );

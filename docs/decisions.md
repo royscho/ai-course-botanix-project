@@ -25,6 +25,8 @@ Steps are in [plan.md](plan.md).
 | 17 | A correct answer without opening the supplier site fails | It is a guess; it has no evidence |
 | 18 | Each agent gets an `evals/` folder with two one-line files that point to `agent/benchmark/evals.mjs` | Eve only looks there, and ignores the folder when it builds the agent. This is the only addition to the original agent |
 | 19 | A run stops after 10 minutes and counts as failed; broken runs are never retried | Retrying would hide failures |
+| 20 | Two messages per run: the plain question, then the form. Tokens, time and site visits count for the question only; the form's tokens are saved separately | A form sent with the question can steer the agent |
+| 21 | The form also offers "unknown", graded as no answer | Giving up is not the same as "nobody sells it" |
 
 ## Proposed: confirm at the step shown
 
@@ -51,3 +53,4 @@ When a decision changes, add a row here; keep the old decision above.
 | 2026-12-14 | D3 = D1 without an origin | D3 = 1 kg dry calendula from France | Both gave $23.85 from the same suppliers, so D3 could not detect an ignored origin |
 | 2026-12-14 | Open: do two equal-price combinations both count? | Closed: the reference script throws on a tie | No ties in the 1,620 combinations checked |
 | 2026-12-14 | "The original is untouched" (1) | Its own files are untouched; `evals/` is added (18) | Eve needs it to run the benchmark |
+| 2026-12-14 | The form is sent with the question (15) | The form is a second message (20) | First baseline: 15 of 15 runs answered "no offer" without opening the site, and one tool search copied words from the form. Kept in `agent/benchmark/results/original-form-with-question.jsonl`, not used as the baseline |

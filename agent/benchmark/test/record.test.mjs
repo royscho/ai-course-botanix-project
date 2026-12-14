@@ -11,6 +11,25 @@ const openedSite = {
   output: null,
 };
 
+const used = (inputTokens, cacheReadTokens, outputTokens) => ({
+  type: "usage.recorded",
+  data: { usage: { inputTokens, cacheReadTokens, cacheWriteTokens: 0, outputTokens } },
+});
+// The question, answered in two model steps, then the form.
+const events = [
+  { type: "turn.started" },
+  { type: "model.settled" },
+  used(37_000, 0, 60),
+  { type: "model.settled" },
+  used(38_000, 37_000, 140),
+  { type: "content.completed", data: { kind: "text", phase: "reply", value: "Nobody sells it." } },
+  { type: "turn.settled" },
+  { type: "turn.started" },
+  { type: "model.settled" },
+  used(39_000, 38_000, 50),
+  { type: "turn.settled" },
+];
+
 function evalResult(overrides = {}) {
   return {
     attempt: 2,
@@ -21,13 +40,8 @@ function evalResult(overrides = {}) {
       data: noOffer,
       status: "completed",
       reply: undefined,
-      events: [{ type: "model.settled" }, { type: "usage.recorded" }, { type: "model.settled" }],
-      sessions: [{ clock: { sends: [{ startedAt: 1_000 }], receivedAt: [2_000, 96_500] } }],
-      derived: {
-        toolCalls: [openedSite],
-        models: ["gpt-6-luna-fast"],
-        usage: { inputTokens: 558_300, cacheReadTokens: 400_000, cacheWriteTokens: 0, outputTokens: 2_500 },
-      },
+      sessions: [{ events, clock: { sends: [{ startedAt: 1_000 }], receivedAt: events.map((_, i) => 6_500 + i * 10_000) } }],
+      derived: { toolCalls: [{ ...openedSite, turnIndex: 0 }], models: ["gpt-6-luna-fast"] },
       ...overrides.result,
     },
   };
@@ -36,7 +50,7 @@ function evalResult(overrides = {}) {
 const row = (overrides) =>
   buildRow({ evalResult: evalResult(overrides), question: "D5", expected: { status: "no_offer" }, run });
 
-test("a row holds the grade, tokens, steps, time and setup of one run", () => {
+test("a row holds the grade and setup, with tokens, steps and time of the question only", () => {
   assert.deepEqual(row(), {
     version: "original",
     agent: "botanix",
@@ -50,13 +64,16 @@ test("a row holds the grade, tokens, steps, time and setup of one run", () => {
     correct: true,
     failure: null,
     siteOpened: true,
-    inputTokens: 558_300,
-    cachedTokens: 400_000,
-    outputTokens: 2_500,
+    inputTokens: 75_000,
+    cachedTokens: 37_000,
+    outputTokens: 200,
     steps: 2,
     toolCalls: 1,
-    seconds: 95.5,
+    seconds: 65.5,
+    reply: "Nobody sells it.",
     answer: noOffer,
+    formInputTokens: 39_000,
+    formOutputTokens: 50,
     error: null,
   });
 });
@@ -82,7 +99,7 @@ test("a turn that failed is a run error and keeps its message", () => {
 });
 
 test("missing usage is null, never zero", () => {
-  const { inputTokens, cachedTokens, outputTokens } = row({ result: { derived: { toolCalls: [], models: [] } } });
+  const { inputTokens, cachedTokens, outputTokens } = row({ result: { sessions: [] } });
   assert.deepEqual({ inputTokens, cachedTokens, outputTokens }, { inputTokens: null, cachedTokens: null, outputTokens: null });
 });
 
@@ -92,4 +109,11 @@ test("a run that timed out counts the full waiting time, not only until its last
 
 test("time falls back to the eval's own clock when the session never answered", () => {
   assert.equal(row({ error: "connection refused", result: { sessions: [] } }).seconds, 100);
+});
+
+test("opening the site only while filling in the form does not count", () => {
+  const { failure } = row({
+    result: { derived: { toolCalls: [{ ...openedSite, turnIndex: 1 }], models: [] } },
+  });
+  assert.equal(failure, "site_not_opened");
 });

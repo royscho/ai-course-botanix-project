@@ -36,6 +36,8 @@ test("runs a fake agent end to end and saves one row per run", { timeout: 120_00
     [first.inputTokens, first.cachedTokens, first.outputTokens, first.steps, first.toolCalls],
     [200, 0, 20, 2, 1],
   );
+  assert.deepEqual([first.formInputTokens, first.formOutputTokens], [100, 10]);
+  assert.match(first.reply, /Juniper & Row/);
   assert.ok(first.seconds > 0);
   assert.deepEqual(
     [first.version, first.agent, first.commit, first.model, first.reasoning, first.eveVersion],

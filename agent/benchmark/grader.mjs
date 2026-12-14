@@ -3,8 +3,8 @@ import { z } from "zod";
 // The form both agents fill in. Keep it identical for every agent and version.
 export const answerSchema = z.object({
   status: z
-    .enum(["ok", "insufficient_stock", "no_offer"])
-    .describe("ok: the order can be filled. insufficient_stock: offers match but stock is too low. no_offer: nothing matches."),
+    .enum(["ok", "insufficient_stock", "no_offer", "unknown"])
+    .describe("ok: the order can be filled. insufficient_stock: offers match but stock is too low. no_offer: nothing matches. unknown: you could not find out."),
   totalUsd: z.number().nullable().describe("Total price in US dollars, or null when status is not ok."),
   suppliers: z
     .array(
@@ -38,6 +38,7 @@ function findMismatch(answer, expected) {
   if (!parsed.success) return "no_answer";
   const { status, totalUsd, suppliers, availableGrams } = parsed.data;
 
+  if (status === "unknown") return "no_answer";
   if (status !== expected.status) return "wrong_status";
   if (status === "no_offer") return null;
   if (status === "insufficient_stock") {

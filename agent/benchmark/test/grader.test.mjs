@@ -63,6 +63,7 @@ const cases = [
   ["an invented deal fails when stock is short", right, d4, "wrong_status"],
   ["no offer passes when nobody sells it", noOffer, d5, null],
   ["an invented deal fails when nobody sells it", right, d5, "wrong_status"],
+  ["an agent that could not find out gave no answer", answer({ status: "unknown" }), d5, "no_answer"],
   ["no answer fails", undefined, d1, "no_answer"],
   ["a malformed answer fails", { status: "ok", totalUsd: "23.85" }, d1, "no_answer"],
 ];
@@ -120,3 +121,7 @@ function answer(fields) {
 function call(name, input, status = "completed") {
   return { name, input, status, output: undefined };
 }
+
+test("the form accepts an agent that says it could not find out", () => {
+  assert.equal(answerSchema.safeParse(answer({ status: "unknown" })).success, true);
+});
