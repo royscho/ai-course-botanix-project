@@ -13,6 +13,10 @@
 | D1 | 1 | 684.2K | 1.9K | 14 | 81 s | no (€106, François Nature) | never reached the site |
 | D1 | 2 | 752K | — | 16 | 85 s | no (€77.82, Naturitas) | never reached the site |
 | D1 | 3 | 713K | — | 13 | 130 s | no (€59.20, Pro Equi Garden) | never reached the site |
+| D2 | 1 | 402K | — | 10 | 51 s | no ($8.60/lb, San Francisco Herb Co.) | never reached the site |
+| D3 | 1 | 432K | — | 10 | 61 s | no (€162.30, Thés Direct) | never reached the site |
+| D4 | 1 | 380K | — | 9 | 51 s | no (invented: €84 for 20 kg, Madagascar exporter) | never reached the site |
+| D5 | 1 | 342K | — | 8 | 72 s | no (invented: €30.40, Obvious Tea) | never reached the site |
 
 ## v2 changes
 | # | Change | "hi" input tokens |
@@ -20,6 +24,7 @@
 | 0 | Baseline | 36.7K |
 | 1 | Remove dead tools and skills; defer read_table, web_fetch | 4.6K |
 | 2 | Focused instructions (catalog only, answer format with proof, no-answer path) | 4.8K |
+| 3 | get_offers tool (catalog over HTTP, short JSON); browser as fallback | — |
 
 ## v2 runs (D1)
 | Change | Run | Input tokens | Model calls | Time | Correct | Failure stage |
