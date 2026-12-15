@@ -63,3 +63,5 @@ Starts after 1.6. Everything up to 2.6 is plain TypeScript in `retrieval/`.
 Checked in 1.3: `eve eval --agent <name>` reads `agents/<name>/evals/`, so each agent gets two one-line files that point to the shared evals.
 
 Baseline (1.4, 2026-12-14, `agent/benchmark/results/original.jsonl`): 0 of 15 correct, the supplier site was never opened, median 537K input tokens (73K-1.49M, mostly cached) and 111 s per question. Form tokens are not included.
+
+Final agent (1.6, 2026-12-15, `agent/benchmark/results/final.jsonl`): 15 of 15 correct, median 8.2K input tokens (8.1K-8.3K) and 12 s per question. Still open in 1.6: held-out questions on both agents, and taking out one improvement at a time.
