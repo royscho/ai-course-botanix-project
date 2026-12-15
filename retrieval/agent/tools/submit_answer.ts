@@ -7,9 +7,10 @@ export default defineTool({
   inputSchema: answerSchema,
   endsTurn: true,
   execute(answer) {
-    const problems = checkAnswer(answer, seen.get(), questioned.get());
-    if (answer.missing.length > 0 && checkAnswer(answer, seen.get(), true).length === 0) questioned.update(() => true);
+    const problems = checkAnswer(answer, seen.get(), questioned.get().length > 0);
+    if (answer.missing.length > 0 && checkAnswer(answer, seen.get(), true).length === 0) questioned.update((before) => (before.length > 0 ? before : answer.missing));
     if (problems.length > 0) throw new Error(problems.join("\n"));
-    return answer;
+    // Once questioned, the agent tends to drop what is missing. The reader should still see it.
+    return answer.missing.length > 0 ? answer : { ...answer, missing: questioned.get() };
   },
 });

@@ -126,3 +126,7 @@ With decisions 61 and 62 (commit 0999f8b, same check): 30 of 30 right, 10.8K tok
 The graph now becomes cheaper per question at about 80 emails (estimate: at 120 and 240 emails only earlier versions were measured).
 
 Results page: `docs/dashboard/task-2/`.
+
+**With the question about missing parts** (decision 64, commit 21f11cd, same check, `final-graph-5`): 30 of 30 right, 8.8K tokens in per question, 18 s. All conclusions were read by hand: no error in them. Q10 was `no_answer` 3 of 3 times. The agent was questioned 5 times (Q4 and Q9), kept its answer, but dropped the list of what is missing. Code now puts that list back (decision 65), tested without a model and not rerun: the model sees the same text. The meeting point with all emails in one call is now at about 90 emails (estimate).
+
+The whole graph as a page: `docs/dashboard/graph/`, built with `node ../docs/dashboard/graph/build.ts <output file>` from `retrieval/`.

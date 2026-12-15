@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Botanix email graph</title>
+<meta name="claude:search" content="An interactive network map of the facts in 56 Botanix emails: companies, people, plants, deliveries and complaints as dots, joined by lines. Pick a question to light up its path, or a dot to read its connections, the quotes that prove them and the original emails. Also known as a knowledge graph or node-link diagram, drawn on a deep green field.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1f18);--ink:light-dark(#10241c,#eef5ea);--soft:light-dark(#52655c,#a5b9ae);--rule:light-dark(#d5ddd6,#2b463a);--pick:light-dark(#e4f3c9,#2f4d24);--field:#123a2c;--plant:#b7e34b;--company:#fff;--person:#8fd0ff;--event:#ff8f6b;--project:#ffd84a;--reference:#d9b8ff}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+main{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100vh;height:100dvh;min-height:560px}
+#field{position:relative;background:var(--field);color:#fff;display:flex;flex-direction:column}
+header{padding:20px 24px 0}
+h1{font-size:clamp(26px,3vw,36px);line-height:1.08;margin:0 0 6px;font-weight:700}
+header p{margin:0;max-width:64ch;color:#cfe0d6}
+#kinds{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+button,input{font:inherit;color:inherit}
+#kinds button{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 14px;border:1px solid #ffffff3d;border-radius:22px;background:none;cursor:pointer;font-size:15px}
+#kinds button[aria-pressed=false]{opacity:.5;text-decoration:line-through}
+#kinds i{width:12px;height:12px;border-radius:50%}
+#map{flex:1;min-height:0;width:100%;display:block;cursor:grab;touch-action:none}
+#map text{fill:#fff;font-weight:600;paint-order:stroke;stroke:var(--field);stroke-width:3px;stroke-linejoin:round;pointer-events:none;text-anchor:middle}
+#map line{stroke:#fff;stroke-opacity:.2}
+#map line.quiet{stroke-opacity:0}
+#map line.hit{stroke:transparent;stroke-opacity:1;stroke-width:12;cursor:pointer}
+#map line.hit:hover{stroke:#ffffff40}
+#map.on line.hit{stroke-opacity:1}#map line.hit.off{display:none}
+#map text.says{display:none;fill:var(--project);font-weight:600}
+#map text.says.lit{display:inline}
+#tip{position:absolute;pointer-events:none;max-width:280px;padding:8px 12px;border-radius:8px;background:#fff;color:#10241c;font-size:14px;line-height:1.4;white-space:pre-line}
+dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:6px 0}dt{color:var(--soft)}dd{margin:0;overflow-wrap:anywhere}
+.proof+.proof{margin-top:12px;padding-top:8px;border-top:1px dashed var(--rule)}
+#map .node{cursor:pointer}
+#map .node text.more{display:none}
+#map.on line{stroke-opacity:.05}#map.on line.quiet{stroke-opacity:0}
+#map.on .node{opacity:.14}
+#map.on .node:not(.lit) text{display:none}#map.on .node.lit{opacity:1}#map.on .lit text{font-size:14px!important}#map.on .lit text.more{display:inline}
+#map.on line.lit{stroke:var(--project);stroke-opacity:.95}
+#map .node.main circle.dot{stroke:#fff;stroke-width:3}
+#zoom{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
+#zoom button{min-width:44px;height:44px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:var(--field);cursor:pointer}
+aside{overflow-y:auto;padding:20px 20px 32px;border-left:1px solid var(--rule)}
+h2{font-size:20px;line-height:1.2;margin:0 0 10px}
+aside p{margin:0 0 12px}
+.soft{color:var(--soft)}
+#find{width:100%;height:44px;padding:0 12px;border:1px solid var(--rule);border-radius:8px;background:none;margin-bottom:20px}
+.ask{display:block;width:100%;min-height:44px;padding:10px 0;border:0;border-top:1px solid var(--rule);background:none;text-align:start;cursor:pointer}
+.ask:hover{text-decoration:underline}
+.ask[aria-pressed=true]{background:var(--pick);padding-inline:10px;font-weight:600}
+#detail{border-bottom:1px solid var(--rule);margin-bottom:20px;padding-bottom:8px}
+ul{list-style:none;margin:0 0 12px;padding:0}
+li{padding:10px 0;border-top:1px solid var(--rule)}
+q{display:block;color:var(--soft);overflow-wrap:anywhere}
+.link{vertical-align:baseline;border:0;background:none;padding:6px 0;min-height:32px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600;margin-inline-end:8px;text-align:start}
+#mail{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pick);border-radius:8px;padding:14px;margin:0 0 14px}
+:focus-visible{outline:3px solid var(--project);outline-offset:2px}
+@media(max-width:860px){main{display:block;height:auto}#field{height:78vh;min-height:520px}aside{border:0;overflow:visible}header{padding:18px 16px 0}#kinds{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#kinds button{flex:none}}
+</style></head><body>
+<main>
+<section id="field">
+<header><h1>What 56 Botanix emails say, as one graph</h1><p>Every line comes from an email. Choose a question, or select a dot or a line to see its details and proof.</p><div id="kinds" role="group" aria-label="Show or hide"></div></header>
+<svg id="map" role="img" aria-label="Network of companies, people, plants, events and the project found in the emails"></svg>
+<div id="tip" hidden></div><div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="all">Show all</button></div>
+</section>
+<aside>
+<input id="find" list="names" placeholder="Find a company, plant or person" aria-label="Find a company, plant or person"><datalist id="names"></datalist>
+<div id="detail" aria-live="polite"></div>
+<h2>Follow a question</h2><div id="asks"></div>
+<p class="soft" style="margin-top:16px">The answers are the ones we checked by hand. The lit lines show where each answer is in the graph. They are not a recording of the agent's searches.</p>
+</aside>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
+<script>
+{
+const data = /*DATA*/null;
+const $ = (id) => document.getElementById(id);
+const kinds = [["organization", "Companies", "company"], ["product", "Plants", "plant"], ["event", "Events", "event"], ["person", "People", "person"], ["project", "Project", "project"], ["reference", "Booking numbers", "reference"]];
+const color = Object.fromEntries(kinds.map(([kind, , name]) => [kind, `var(--${name})`]));
+const says = { works_for: "works for", emailed: "emailed", about: "is about", involves: "involves", reported_by: "reported by", form_of: "is a form of", only_supplier_of: "is the only supplier of", supplies: "supplies", has_reference: "has number", grows_into: "grows into", buys: "buys", runs: "runs", project_for: "is for", project_delivers: "delivers" };
+const capital = (text) => text[0].toUpperCase() + text.slice(1);
+const nodes = data.nodes.map((n) => ({ ...n }));
+const byId = new Map(nodes.map((n) => [n.id, n]));
+const links = data.lines.map((l) => ({ ...l, source: l.from, target: l.to }));
+const mails = new Map(data.emails.map((m) => [m.id, m]));
+for (const n of nodes) {
+  n.links = links.filter((l) => l.from === n.id || l.to === n.id);
+  n.full = n.kind === "event" ? n.name : capital(n.name);
+  n.label = n.kind === "event" ? capital(n.type.replaceAll("_", " ")) : n.full.replace(/ project for .*/i, " project");
+  n.r = n.kind === "product" ? 9 + Math.sqrt(n.links.length) * 2.4 : n.kind === "organization" ? 7 + Math.min(6, n.links.length / 3) : n.kind === "project" ? 13 : 5;
+  n.always = ["organization", "product", "project", "reference"].includes(n.kind);
+}
+// Emails between people are left out of the picture until they are the point: there are 60 of them.
+const drawn = links.filter((l) => l.type !== "emailed");
+const sim = d3.forceSimulation(nodes)
+  .force("link", d3.forceLink(drawn).id((n) => n.id).distance((l) => (l.type === "works_for" ? 24 : 52)).strength(.5))
+  .force("charge", d3.forceManyBody().strength(-190).distanceMax(420))
+  .force("collide", d3.forceCollide((n) => n.r + (n.kind === "product" ? 34 : n.always ? 18 : 5)))
+  .force("x", d3.forceX().strength(.055)).force("y", d3.forceY().strength(.085)).stop();
+sim.tick(500);
+for (const l of links) { l.source = byId.get(l.from); l.target = byId.get(l.to); }
+
+const svg = d3.select("#map"), stage = svg.append("g");
+// Two things can have several connections: those run side by side. Each line stops at the edge of its dots.
+for (const same of d3.group(links.filter((l) => l.type !== "emailed"), (l) => [l.from, l.to].sort().join("|")).values()) same.forEach((l, i) => { l.shift = (i - (same.length - 1) / 2) * 9 * (l.from < l.to ? 1 : -1); });
+// Zooming in spreads the dots apart but does not enlarge them, so there is room for the words on the lines.
+function place(k) {
+  const size = 1 / Math.max(1, k);
+  for (const l of links) {
+    const { source: a, target: b } = l, shift = (l.shift ?? 0) * size, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy) || 1, ux = dx / d, uy = dy / d;
+    l.x1 = a.x + ux * a.r * size - uy * shift; l.y1 = a.y + uy * a.r * size + ux * shift;
+    l.x2 = b.x - ux * (b.r + 3) * size - uy * shift; l.y2 = b.y - uy * (b.r + 3) * size + ux * shift;
+    l.turn = (Math.atan2(dy, dx) * 180) / Math.PI; if (Math.abs(l.turn) > 90) l.turn += 180;
+  }
+  for (const some of [lines, hits]) some.attr("x1", (l) => l.x1).attr("y1", (l) => l.y1).attr("x2", (l) => l.x2).attr("y2", (l) => l.y2);
+  lines.attr("stroke-width", 1.6 * size); hits.style("stroke-width", 12 * size);
+  dots.attr("transform", (n) => `translate(${n.x},${n.y}) scale(${size})`);
+  words.style("font-size", `${13 / k}px`).style("stroke-width", `${4 / k}px`)
+    .attr("transform", (l) => `translate(${(l.x1 + l.x2) / 2},${(l.y1 + l.y2) / 2}) rotate(${l.turn}) translate(0,${((l.shift ?? 0) * (l.turn > 90 ? -1 : 1) > 0 ? 15 : -5) / k})`);
+}
+svg.append("defs").append("marker").attr("id", "arrow").attr("viewBox", "0 0 8 8").attr("refX", 7).attr("refY", 4).attr("markerWidth", 5).attr("markerHeight", 5).attr("orient", "auto")
+  .append("path").attr("d", "M0 0 8 4 0 8z").style("fill", "var(--project)");
+const day = (text) => new Date(`${text.slice(0, 10)}T12:00:00`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
+const much = ({ amount, period }) => (amount ? `${amount.value} ${amount.unit}` : "") + (amount && period ? (period === "month" ? " a month" : /^(per|for) /.test(period) ? ` ${period}` : `, ${period}`) : "");
+// The short text on a line: what it says, the first amount or date, and whether that is only a goal or an estimate.
+const brief = (l) => {
+  const best = l.proof.find((p) => p.amount) ?? l.proof.find((p) => p.date), sure = best && best.certainty !== "stated" && best.certainty;
+  return [says[l.type], best && (much(best) || day(best.date)), sure].filter(Boolean).join(" · ");
+};
+const lines = stage.append("g").selectAll("line").data(links).join("line").attr("class", (l) => (l.type === "emailed" ? "quiet" : null));
+const hits = stage.append("g").selectAll("line").data(links).join("line").attr("class", (l) => (l.type === "emailed" ? "hit off" : "hit"))
+  .on("click", (event, l) => { event.stopPropagation(); chooseLine(l); })
+  .on("pointermove", (event, l) => {
+    const tip = $("tip"), [x, y] = d3.pointer(event, $("field"));
+    tip.hidden = false; tip.textContent = `${l.source.label} ${brief(l)} → ${l.target.label}\n${[...new Set(l.proof.map((p) => p.email))].join(", ")}`;
+    tip.style.left = `${Math.min(x + 14, $("field").clientWidth - tip.offsetWidth - 8)}px`; tip.style.top = `${Math.min(y + 14, $("field").clientHeight - tip.offsetHeight - 8)}px`;
+  }).on("pointerleave", () => { $("tip").hidden = true; });
+const dots = stage.append("g").selectAll("g").data(nodes).join("g").attr("class", "node").on("click", (event, n) => { event.stopPropagation(); choose(n); });
+dots.append("circle").attr("r", (n) => Math.max(14, n.r)).attr("fill", "transparent");
+dots.append("circle").attr("class", "dot").attr("r", (n) => n.r).style("fill", (n) => color[n.kind]);
+dots.append("text").attr("class", (n) => (n.always ? null : "more")).attr("y", (n) => n.r + 13).style("font-size", (n) => (n.kind === "product" ? "15px" : "11.5px")).text((n) => n.label);
+const words = stage.append("g").selectAll("text").data(links).join("text").attr("class", "says").text(brief);
+dots.append("title").text((n) => n.full);
+
+const zoom = d3.zoom().scaleExtent([.2, 5]).on("zoom", ({ transform }) => { stage.attr("transform", transform); place(transform.k); });
+svg.call(zoom).on("click", reset).on("dblclick.zoom", null);
+const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let shown = nodes;
+function fit(list, move = true) {
+  shown = list;
+  const { clientWidth: w, clientHeight: h } = svg.node();
+  if (!w || !h || !list.length) return;
+  const [x0, x1] = d3.extent(list, (n) => n.x), [y0, y1] = d3.extent(list, (n) => n.y);
+  const k = Math.min(3.5, (w - 170) / Math.max(1, x1 - x0), (h - 110) / Math.max(1, y1 - y0));
+  const to = d3.zoomIdentity.translate(w / 2, h / 2).scale(k).translate(-(x0 + x1) / 2, -(y0 + y1) / 2);
+  (move && !calm ? svg.transition().duration(500) : svg).call(zoom.transform, to);
+}
+$("in").onclick = () => svg.call(zoom.scaleBy, 1.4);
+$("out").onclick = () => svg.call(zoom.scaleBy, 1 / 1.4);
+$("all").onclick = reset;
+
+const hidden = new Set();
+function filter() {
+  dots.style("display", (n) => (hidden.has(n.kind) ? "none" : null));
+  for (const some of [lines, hits, words]) some.style("display", (l) => (hidden.has(l.source.kind) || hidden.has(l.target.kind) ? "none" : null));
+}
+for (const [kind, name] of kinds) {
+  const b = document.createElement("button"), i = document.createElement("i");
+  i.style.background = color[kind];
+  b.append(i, `${name} ${nodes.filter((n) => n.kind === kind).length}`);
+  b.setAttribute("aria-pressed", "true");
+  b.onclick = () => { hidden.has(kind) ? hidden.delete(kind) : hidden.add(kind); b.setAttribute("aria-pressed", String(!hidden.has(kind))); filter(); };
+  $("kinds").append(b);
+}
+
+function light(litNodes, litLines, main) {
+  svg.classed("on", true);
+  dots.classed("lit", (n) => litNodes.has(n)).classed("main", (n) => n === main);
+  lines.classed("lit", (l) => litLines.has(l)).attr("marker-end", (l) => (litLines.has(l) ? "url(#arrow)" : null));
+  hits.classed("off", (l) => !litLines.has(l));
+  // Many lines at once would be a wall of words: then pointing at a line tells it.
+  words.classed("lit", (l) => litLines.has(l) && litLines.size <= 20);
+  for (const n of litNodes) hidden.delete(n.kind);
+  [...$("kinds").children].forEach((b, i) => b.setAttribute("aria-pressed", String(!hidden.has(kinds[i][0]))));
+  filter();
+  fit([...litNodes]);
+  document.querySelector("aside").scrollTop = 0;
+}
+const make = (tag, text, name) => { const e = document.createElement(tag); if (text) e.textContent = text; if (name) e.className = name; return e; };
+const press = (id) => { for (const b of $("asks").children) b.setAttribute("aria-pressed", String(b.dataset.id === id)); };
+function reset() {
+  svg.classed("on", false); dots.classed("lit main", false); lines.classed("lit", false).attr("marker-end", null); words.classed("lit", false); hits.classed("off", (l) => l.type === "emailed"); press();
+  $("detail").replaceChildren(make("h2", "Start here"), make("p", "The big green dots are plants. Around each one are the customers, deliveries and complaints about it."));
+  fit(nodes);
+}
+function showMail(id) {
+  const m = mails.get(id), old = $("mail");
+  old?.remove();
+  const box = make("div"); box.id = "mail";
+  box.append(make("strong", `${id}: ${m.subject}`), `\n${m.sentAt.slice(0, 10)}\n\n${m.body}`);
+  $("detail").prepend(box);
+  box.scrollIntoView({ block: "nearest", behavior: calm ? "auto" : "smooth" });
+}
+function mailLinks(ids) {
+  return [...new Set(ids)].map((id) => { const b = make("button", id, "link"); b.onclick = () => showMail(id); return b; });
+}
+function facts(rows) {
+  const list = make("dl");
+  for (const [name, value] of rows) if (value) list.append(make("dt", name), make("dd", value));
+  return list;
+}
+function proofs(l) {
+  return l.proof.map((p) => {
+    const box = make("div", "", "proof");
+    box.append(facts([
+      ["Amount", much(p)], ["Period", !p.amount && p.period], ["Date", p.date && day(p.date)],
+      ["Certainty", p.certainty && { stated: "Stated as a fact", goal: "A goal, not a promise", estimate: "An estimate" }[p.certainty]],
+      ["Written", day(p.sentAt)], ["Found by", p.source === "code" ? "Code, read directly from the email" : "Model, quote checked by code"],
+    ]));
+    if (p.quote) box.append(make("q", p.quote));
+    box.append(...mailLinks([p.email]));
+    return box;
+  });
+}
+function chooseLine(l) {
+  press();
+  light(new Set([l.source, l.target]), new Set([l]));
+  const ends = make("p"), jump = (n) => { const b = make("button", n.full, "link"); b.onclick = () => choose(n); return b; };
+  ends.append(jump(l.source), `${says[l.type]} `, jump(l.target));
+  const item = make("li"); item.append(...proofs(l));
+  const list = make("ul"); list.append(item);
+  $("detail").replaceChildren(make("h2", "Connection"), ends, make("p", `Proved ${l.proof.length === 1 ? "once" : `${l.proof.length} times`}`, "soft"), list);
+}
+function choose(n) {
+  press();
+  const own = n.links.filter((l) => l.type !== "emailed" || n.kind === "person");
+  light(new Set([n, ...own.flatMap((l) => [l.source, l.target])]), new Set(own), n);
+  const list = make("ul");
+  for (const l of own) {
+    const li = make("li"), other = l.source === n ? l.target : l.source;
+    const go = make("button", other.kind === "event" ? `${other.label}: ${other.full}` : other.full, "link"); go.onclick = () => choose(other);
+    li.append(l.source === n ? `${capital(says[l.type])} ` : "", go, l.source === n ? "" : `${says[l.type]} ${n.kind === "event" ? "this event" : n.label} `);
+    li.append(...proofs(l));
+    list.append(li);
+  }
+  const kind = { organization: "Company", product: "Plant", event: n.label, person: "Person", project: "Project", reference: "Booking number" }[n.kind];
+  $("detail").replaceChildren(make("h2", n.full), make("p", `${kind}, ${own.length} ${own.length === 1 ? "connection" : "connections"}`, "soft"),
+    ...(n.kind === "event" ? [facts([["Date", n.date && day(n.date)], ["Reported", day(n.sentAt)], ["Complaint", n.complaint ? "Yes" : "No"], ["Cause", n.cause]])] : []), list);
+}
+
+const has = (...parts) => (n) => parts.some((p) => n.id.includes(p));
+const among = (test, types) => links.filter((l) => test(l.source) && test(l.target) && (!types || types.includes(l.type)));
+const complaints = (type) => links.filter((l) => l.source.type === type && l.source.complaint && ["about", "reported_by"].includes(l.type));
+// Where the answer to each question is in the graph.
+const paths = {
+  Q1: () => links.filter((l) => ["runs", "project_for"].includes(l.type)),
+  Q2: () => among(has("PU-317", "product:sage", "alderhouse", "organization:courier", "person:michael@", "person:diego@", "event:MSG-066", "event:MSG-067", "event:MSG-068", "event:MSG-069", "event:MSG-070", "event:MSG-071", "event:MSG-072"), ["about", "has_reference", "involves"]),
+  Q3: () => complaints("late_delivery"),
+  Q4: () => links.filter((l) => l.type === "only_supplier_of" || l.type === "grows_into" || (l.type === "buys" && l.from === "organization:buyfon")),
+  Q5: () => complaints("no_stock"),
+  Q6: () => links.filter((l) => ["runs", "project_for", "project_delivers"].includes(l.type)),
+  Q7: () => links.filter((l) => l.type === "grows_into" || (l.type === "supplies" && l.from === "organization:selssen") || (l.type === "buys" && l.from === "organization:buyfon")),
+  Q8: () => links.filter((l) => l.source.complaint && n8.has(l.source)),
+  Q9: () => links.filter((l) => l.type === "emailed" && (l.from.startsWith("person:michael@") || l.to.startsWith("person:michael@"))),
+  Q10: () => links.filter((l) => l.from === "event:MSG-001-1" && l.type !== "involves"),
+};
+const n8 = new Set(links.filter((l) => l.type === "about" && l.to.startsWith("product:lemon balm")).map((l) => l.source));
+for (const { id, question, answer } of data.questions) {
+  const b = make("button", question, "ask"); b.dataset.id = id; b.setAttribute("aria-pressed", "false");
+  b.onclick = () => {
+    const path = paths[id]();
+    light(new Set(path.flatMap((l) => [l.source, l.target])), new Set(path));
+    press(id);
+    const proof = [...new Set(path.flatMap((l) => l.proof.map((p) => p.email)))].sort();
+    const row = make("p"); row.append("Emails on these lines: ", ...mailLinks(proof));
+    $("detail").replaceChildren(make("h2", question), make("p", answer), row);
+    if (innerWidth <= 860) $("field").scrollIntoView({ behavior: calm ? "auto" : "smooth" });
+  };
+  $("asks").append(b);
+}
+const named = nodes.filter((n) => n.kind !== "event");
+for (const n of named) { const o = document.createElement("option"); o.value = n.full; $("names").append(o); }
+$("find").oninput = ({ target }) => { const n = named.find((x) => x.full.toLowerCase() === target.value.trim().toLowerCase()); if (n) { choose(n); } };
+$("find").onkeydown = ({ key, target }) => { const text = target.value.trim().toLowerCase(); const n = key === "Enter" && text && named.find((x) => x.full.toLowerCase().includes(text)); if (n) choose(n); };
+reset(); fit(nodes, false);
+const resize = new ResizeObserver(() => fit(shown, false)); resize.observe(svg.node());
+}
+</script>
+</body></html>

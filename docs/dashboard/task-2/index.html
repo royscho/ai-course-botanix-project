@@ -83,7 +83,7 @@
       <thead><tr><th data-field="question">No.</th><th data-field="asked">Question</th><th data-field="answer">Correct answer</th><th class="bx-n" data-field="allCorrect">All emails</th><th class="bx-n" data-field="graphCorrect">Graph</th><th class="bx-n" data-field="allTokens">All emails tokens</th><th class="bx-n" data-field="graphTokens">Graph tokens</th></tr></thead>
       <tbody data-draw="questionRows"></tbody>
     </table></div>
-    <p class="bx-after">The graph's one miss is Q10. The answer itself is right: the emails do not say why the peppermint was late. But the agent marked it "answered" instead of "no answer". All emails in one call lost customers or contacts in Q5 and Q9, gave no count or a wrong one in Q3, and left one step of Q7 without an email.</p>
+    <p class="bx-after">The graph agent got every run right this time. Earlier versions with almost the same score missed one in 30, so expect a slip now and then. All emails in one call lost customers or contacts in Q5 and Q9, gave no count or a wrong one in Q3, and left one step of Q7 without an email.</p>
   </section>
 
   <section class="bx-card" id="versions" data-embeddable>
@@ -114,7 +114,7 @@
 <script>
 dash.calc('scale', {
   inputs: ['runs'], title: 'Cost as the emails grow', description: 'Average input tokens on Q1, Q2, Q3, Q4 and Q10 for each method and number of emails.',
-  fn: (runs) => [['graph', 'final-graph-4'], ['graph', 'cross-graph-120'], ['graph', 'cross-graph-240'], ['all-emails', 'final-all-emails'], ['all-emails', 'cross-all-120'], ['all-emails', 'cross-all-240']].map(([method, run]) => {
+  fn: (runs) => [['graph', 'final-graph-5'], ['graph', 'cross-graph-120'], ['graph', 'cross-graph-240'], ['all-emails', 'final-all-emails'], ['all-emails', 'cross-all-120'], ['all-emails', 'cross-all-240']].map(([method, run]) => {
     const rows = runs.filter((r) => r.run === run && ['Q1', 'Q2', 'Q3', 'Q4', 'Q10'].includes(r.question));
     return { method, emails: rows[0].emails, tokens: d3.mean(rows, (r) => r.inputTokens), runs: rows.length };
   }),
@@ -125,7 +125,7 @@ dash.calc('headline', {
     const of = (run) => runs.filter((r) => r.run === run);
     const right = (rows) => rows.filter((r) => r.correct).length;
     const mean = (rows, column) => d3.mean(rows, (r) => r[column]);
-    const graph = of('final-graph-4'), all = of('final-all-emails'), first = of('final-graph'), large = of('large-5600-first');
+    const graph = of('final-graph-5'), all = of('final-all-emails'), first = of('final-graph'), large = of('large-5600-first');
     const at = (method, emails) => scale.find((r) => r.method === method && r.emails === emails).tokens;
     const before = at('graph', 56) - at('all-emails', 56), after = at('all-emails', 120) - at('graph', 120);
     return [{
@@ -139,7 +139,7 @@ dash.calc('headline', {
 });
 dash.calc('versions', {
   inputs: ['runs'], title: 'Versions of the graph agent', description: 'Average input tokens and right answers of each version, 10 questions with 3 runs each.',
-  fn: (runs) => ['final-graph', 'improve-3-short-results', 'final-graph-2', 'final-graph-3', 'final-graph-4'].map((run) => {
+  fn: (runs) => ['final-graph', 'improve-3-short-results', 'final-graph-2', 'final-graph-3', 'final-graph-4', 'final-graph-5'].map((run) => {
     const rows = runs.filter((r) => r.run === run);
     return { run, change: rows[0].change, correct: rows.filter((r) => r.correct).length, runs: rows.length,
       tokens: d3.mean(rows, (r) => r.inputTokens), worst: d3.max(rows, (r) => r.inputTokens), seconds: d3.mean(rows, (r) => r.seconds) };
@@ -149,7 +149,7 @@ dash.calc('byQuestion', {
   inputs: ['runs'], title: 'Results per question', description: 'Both methods on Q1 to Q10, 56 emails.',
   fn: (runs) => ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10'].map((question) => {
     const of = (run) => runs.filter((r) => r.run === run && r.question === question);
-    const all = of('final-all-emails'), graph = of('final-graph-4');
+    const all = of('final-all-emails'), graph = of('final-graph-5');
     const score = (rows) => `${rows.filter((r) => r.correct).length}/${rows.length}`;
     return { question, asked: graph[0].asked, answer: graph[0].answer, allCorrect: score(all), graphCorrect: score(graph),
       allTokens: d3.mean(all, (r) => r.inputTokens), graphTokens: d3.mean(graph, (r) => r.inputTokens) };

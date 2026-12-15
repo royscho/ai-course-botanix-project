@@ -86,3 +86,12 @@ test("an answer with something missing comes back once, and is accepted when the
   assert.deepEqual(row.calls.map(({ name, failed }) => [name, failed]), [["connections", false], ["submit_answer", true], ["submit_answer", false]]);
   assert.deepEqual(row.answer, kept);
 });
+
+test("what is missing stays in the answer when the agent drops it after being questioned", async (t) => {
+  const { row } = await askFake(t, [
+    { name: "connections", input: { ids: ["project:centella project for shannel"] } },
+    { name: "submit_answer", input: { ...steph, missing: ["When Steph started."] } },
+    { name: "submit_answer", input: steph },
+  ]);
+  assert.deepEqual(row.answer, { ...steph, missing: ["When Steph started."] });
+});

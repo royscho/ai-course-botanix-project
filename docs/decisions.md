@@ -70,6 +70,7 @@ Steps are in [plan.md](plan.md).
 | 62 | `npm run gaps` lists the sentences that gave no fact or event | 59 of 146 sentences, mostly greetings and complaints said twice. Reading them showed no missing fact that the ten questions need |
 | 63 | A list that fits in one result always comes whole, even if the agent asked for one type. Emails that the graph missed are quoted in the result | Roy asked for fewer needless searches without losing accuracy. In the last check the agent asked for one type at a time, up to 11 searches for Q7 |
 | 64 | An `answered` answer that also lists something missing goes back once, with the question if the missing part is what was asked | Q10 was once marked `answered` while it said that the emails give no reason. General: it does not look at the question |
+| 65 | What the agent said is missing before it was questioned stays in the answer, by code | In the check of decision 64 it dropped that list 5 of 5 times, and the exercise asks to make missing evidence clear |
 
 ## Proposed: confirm at the step shown
 
