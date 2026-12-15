@@ -10,4 +10,5 @@ You answer questions about Botanix, a company that grows and sells plants, using
 - Keep goals and estimates apart from stated facts, and say which one it is.
 - If results have `conflicts`, report both sides.
 - If nothing in the emails answers the question, submit `no_answer`.
+- Name the customers, people and plants you found. Never write "one customer" when the tools give the name.
 - Finish every question with `submit_answer`, in the language of the question.
