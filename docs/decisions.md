@@ -33,6 +33,7 @@ Steps are in [plan.md](plan.md).
 | 25 | The model copies every offer and the discount rule from the page; code filters, converts units and finds the cheapest split (`find_cheapest`) | In the first D1 run the model took $4 / 100 g over $10 / 500 g |
 | 26 | While improving, each version gets few runs, shown as a trend only. The final claim compares 15 runs of the original with 15 of the final agent | Saves tokens; one run proves nothing on its own |
 | 27 | `browser__read` returns the page as short text with links, read fresh by address; an unreadable page is an error that points to `browser__open` | In the first D1 runs the agent spent two steps looking for links that the original tool leaves out |
+| 28 | `find_cheapest` reads the plant page again and checks every copied supplier, price, unit, stock, form, origin and the discount rule before calculating; a mismatch is an error back to the model. The answer names the page | The copy is the one step left to the model; a wrong copy would give a confident wrong price |
 
 ## Proposed: confirm at the step shown
 
