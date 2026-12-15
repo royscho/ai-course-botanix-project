@@ -1,0 +1,225 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bx{display:grid;gap:36px;max-width:1000px;color:var(--color-fg)}
+.bx>*,.bx-cards>*,.bx-notes>*{min-width:0}
+.bx h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,4.5vw,34px);line-height:1.15;margin:0 0 14px}
+.bx h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);line-height:1.3;margin:0 0 8px}
+.bx p{margin:0;line-height:1.5}
+.bx .bx-sub{color:var(--color-fg-muted);margin-bottom:14px}
+.bx-lead{font-size:var(--cds-font-size-heading);margin-bottom:10px!important}
+.bx-lead b{font-weight:inherit}
+.bx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.bx-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.bx-cards .bx-card{display:grid;gap:8px;align-content:start;color:var(--color-fg-muted)}
+.bx-cards h3{font-size:inherit;font-weight:400;margin:0}
+.bx-big{font-family:var(--font-anthropic-serif);font-size:32px;line-height:1.2;color:var(--color-fg);font-variant-numeric:tabular-nums}
+.bx-chart{position:relative;min-height:340px}
+.bx-row{padding:8px 0}
+.bx-track{position:relative;height:20px;margin-top:5px}
+.bx-fill{height:100%;min-width:3px;border-radius:3px}
+.bx-tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--cds-chart-muted)}
+.bx-limit{position:absolute;top:-5px;bottom:-5px;border-left:1px dashed var(--color-fg)}
+.bx-val{position:absolute;top:0;line-height:20px;white-space:nowrap;padding-left:10px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.bx-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.5;max-width:240px;z-index:2}
+.bx-ok{color:var(--color-ok)}.bx-bad{color:var(--color-bad)}
+.bx-scroll{overflow-x:auto}
+.bx table{border-collapse:collapse;width:100%;min-width:600px}
+.bx th,.bx td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--color-border-line);line-height:1.4}
+.bx th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.bx .bx-n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bx-after{margin-top:16px!important}
+.bx-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px 32px}
+.bx-notes h3{font-size:inherit;font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.bx-notes p{color:var(--color-fg-muted)}
+</style>
+<div class="bx">
+  <header id="top">
+    <h1>Botanix supplier agent: from <span data-draw="oldPercent" data-source="headline" data-field="oldPercent" data-row="0">—</span> to <span data-draw="newPercent" data-source="headline" data-field="newPercent" data-row="0">—</span> at <span data-draw="tokenShare" data-source="headline" data-field="tokenShare" data-row="0">—</span> of the tokens</h1>
+    <p class="bx-lead">The original agent answered <b data-draw="oldCorrect" data-source="headline" data-field="oldCorrect" data-row="0">—</b> of <b data-draw="oldRuns" data-source="headline" data-field="oldRuns" data-row="0">—</b> runs correctly at a median of <b data-draw="oldTokens" data-source="headline" data-field="oldTokens" data-row="0">—</b> input tokens. The new agent answers <b data-draw="newCorrect" data-source="headline" data-field="newCorrect" data-row="0">—</b> of <b data-draw="newRuns" data-source="headline" data-field="newRuns" data-row="0">—</b> at <b data-draw="newTokens" data-source="headline" data-field="newTokens" data-row="0">—</b>.</p>
+    <p class="bx-sub">Task 1 of "Modernizing Botanix with AI": find the cheapest supplier split in the Field &amp; Petal catalog. Both agents use gpt-6-luna-fast with high reasoning, 3 runs per question. Supplier, grams and total must all be exact.</p>
+  </header>
+
+  <section class="bx-cards" id="results" aria-label="Main results">
+    <div class="bx-card" id="card-correct" data-embeddable>
+      <h3>Accuracy, questions D1–D5</h3>
+      <div class="bx-big"><span data-draw="newCorrect" data-source="headline" data-field="newCorrect" data-row="0">—</span>/<span data-draw="newRuns" data-source="headline" data-field="newRuns" data-row="0">—</span></div>
+      <p>was <span data-draw="oldCorrect" data-source="headline" data-field="oldCorrect" data-row="0">—</span>/<span data-draw="oldRuns" data-source="headline" data-field="oldRuns" data-row="0">—</span> with the original agent</p>
+    </div>
+    <div class="bx-card" id="card-tokens" data-embeddable>
+      <h3>Median input tokens per question</h3>
+      <div class="bx-big"><span data-draw="newTokens" data-source="headline" data-field="newTokens" data-row="0">—</span></div>
+      <p><span class="bx-ok" data-draw="tokenChange" data-source="headline" data-field="tokenChange" data-row="0">—</span> vs <span data-draw="oldTokens" data-source="headline" data-field="oldTokens" data-row="0">—</span> · worst run <span data-draw="newWorst" data-source="headline" data-field="newWorst" data-row="0">—</span>. Cached tokens included.</p>
+    </div>
+    <div class="bx-card" id="card-time" data-embeddable>
+      <h3>Median time per question</h3>
+      <div class="bx-big"><span data-draw="newSeconds" data-source="headline" data-field="newSeconds" data-row="0">—</span></div>
+      <p><span class="bx-ok" data-draw="timeChange" data-source="headline" data-field="timeChange" data-row="0">—</span> vs <span data-draw="oldSeconds" data-source="headline" data-field="oldSeconds" data-row="0">—</span></p>
+    </div>
+    <div class="bx-card" id="card-secret" data-embeddable>
+      <h3>Secret questions S1–S6</h3>
+      <div class="bx-big"><span data-draw="secretCorrect" data-source="headline" data-field="secretCorrect" data-row="0">—</span>/<span data-draw="secretRuns" data-source="headline" data-field="secretRuns" data-row="0">—</span></div>
+      <p>never used while building; new agent only</p>
+    </div>
+  </section>
+
+  <section class="bx-card" id="trend" data-embeddable>
+    <h2>Input tokens for question D1 at each step</h2>
+    <p class="bx-sub">D1 is 2 kg of dry centella from France. Bar = median, tick = worst run, dashed line = the 50K target, blue = every run correct. The original has 3 runs and each step only 1, so read this as a trend.</p>
+    <div class="bx-chart dash-skeleton" data-draw="trendChart" data-source="trend"></div>
+  </section>
+
+  <section class="bx-card" id="questions">
+    <h2>Questions D1–D5, three runs each</h2>
+    <p class="bx-sub">Tokens are the median of the three runs.</p>
+    <div class="bx-scroll"><table data-source="byQuestion" data-row-key="question">
+      <thead><tr><th data-field="question">No.</th><th data-field="asked">Question</th><th data-field="answer">Correct answer</th><th class="bx-n" data-field="oldCorrect">Original</th><th class="bx-n" data-field="newCorrect">New</th><th class="bx-n" data-field="oldTokens">Original tokens</th><th class="bx-n" data-field="newTokens">New tokens</th></tr></thead>
+      <tbody data-draw="questionRows"></tbody>
+    </table></div>
+  </section>
+
+  <section class="bx-card" id="secret">
+    <h2>Secret questions: does it work on new ones?</h2>
+    <p class="bx-sub">Written after the agent was finished, three runs each, new agent only.</p>
+    <div class="bx-scroll"><table data-source="bySecret" data-row-key="question">
+      <thead><tr><th data-field="question">No.</th><th data-field="asked">Question</th><th data-field="answer">Correct answer</th><th class="bx-n" data-field="correct">Correct</th><th class="bx-n" data-field="tokens">Tokens</th></tr></thead>
+      <tbody data-draw="secretRows"></tbody>
+    </table></div>
+    <p class="bx-after">The turmeric question showed a weakness: when a plant was not on the site, the agent kept searching. We added one line to its instructions. After that it was right in <span data-draw="fixCorrect" data-source="headline" data-field="fixCorrect" data-row="0">—</span> of <span data-draw="fixRuns" data-source="headline" data-field="fixRuns" data-row="0">—</span> runs, at <span data-draw="fixTokens" data-source="headline" data-field="fixTokens" data-row="0">—</span> tokens. This is not counted in the secret score, because we had already seen the question.</p>
+  </section>
+
+  <section id="how">
+    <h2>How the new agent works</h2>
+    <div class="bx-notes">
+      <div><h3>Tools on demand</h3><p>The original sends every tool with every step. The new agent sends only what it needs and finds the rest when required.</p></div>
+      <div><h3>Reads the site fresh</h3><p>Prices and stock can change, so it stores nothing. It reads each page as short text.</p></div>
+      <div><h3>Code does the maths</h3><p>The model copies the offers. Code converts units, applies the discount and finds the cheapest split.</p></div>
+      <div><h3>Checks before answering</h3><p>Code reads the page again and compares every copied price. A mistake becomes an error, not a wrong price.</p></div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>What to keep in mind</h2>
+    <div class="bx-notes">
+      <div><h3>The original did not know our site</h3><p>It never opened the supplier site. Giving the new agent the address is a big part of the jump in accuracy.</p></div>
+      <div><h3>We built it on D1–D5</h3><p>That is why we tested secret questions too. Roy generated them, using rules written by Claude.</p></div>
+      <div><h3>The turmeric fix came last</h3><p>The main result was measured before it. Afterwards each of the five questions was checked once more, and <span data-draw="recheckCorrect" data-source="headline" data-field="recheckCorrect" data-row="0">—</span> of <span data-draw="recheckRuns" data-source="headline" data-field="recheckRuns" data-row="0">—</span> were right.</p></div>
+    </div>
+  </section>
+</div>
+<script>
+dash.calc('headline', {
+  inputs: ['runs'], title: 'Before and after', description: 'Scores and medians for the original agent, the final runs, the secret questions and the runs after the turmeric fix.',
+  fn: (runs) => {
+    const of = (version) => runs.filter((r) => r.version === version);
+    const right = (rows) => rows.filter((r) => r.correct).length;
+    const mid = (rows, column) => d3.median(rows, (r) => r[column]);
+    const before = of('original'), after = of('final'), secret = of('held-out');
+    const fix = of('unlisted-plant').filter((r) => r.question === 'S6');
+    const recheck = of('unlisted-plant').filter((r) => r.question !== 'S6');
+    return [{
+      oldCorrect: right(before), oldRuns: before.length, newCorrect: right(after), newRuns: after.length,
+      oldPercent: right(before) / before.length, newPercent: right(after) / after.length,
+      oldTokens: mid(before, 'inputTokens'), newTokens: mid(after, 'inputTokens'), newWorst: d3.max(after, (r) => r.inputTokens),
+      tokenShare: mid(after, 'inputTokens') / mid(before, 'inputTokens'),
+      tokenChange: mid(after, 'inputTokens') / mid(before, 'inputTokens') - 1,
+      oldSeconds: mid(before, 'seconds'), newSeconds: mid(after, 'seconds'),
+      timeChange: mid(after, 'seconds') / mid(before, 'seconds') - 1,
+      secretCorrect: right(secret), secretRuns: secret.length,
+      fixCorrect: right(fix), fixRuns: fix.length, fixTokens: mid(fix, 'inputTokens'),
+      recheckCorrect: right(recheck), recheckRuns: recheck.length,
+    }];
+  },
+});
+dash.calc('trend', {
+  inputs: ['runs'], title: 'Cost of question D1 at each step', description: 'Median and worst input tokens, steps and seconds for D1 in each version.',
+  fn: (runs) => ['original', 'b-instructions', 'c-calculation', 'd-reading', 'e-checks', 'f-limit'].map((version) => {
+    const rows = runs.filter((r) => r.version === version && r.question === 'D1');
+    return { version, change: rows[0].change, runs: rows.length, correct: rows.filter((r) => r.correct).length,
+      tokens: d3.median(rows, (r) => r.inputTokens), worst: d3.max(rows, (r) => r.inputTokens),
+      steps: d3.median(rows, (r) => r.steps), seconds: d3.median(rows, (r) => r.seconds) };
+  }),
+});
+dash.calc('byQuestion', {
+  inputs: ['runs'], title: 'Results per question', description: 'Original agent and final runs on D1 to D5.',
+  fn: (runs) => ['D1', 'D2', 'D3', 'D4', 'D5'].map((question) => {
+    const before = runs.filter((r) => r.version === 'original' && r.question === question);
+    const after = runs.filter((r) => r.version === 'final' && r.question === question);
+    const score = (rows) => `${rows.filter((r) => r.correct).length}/${rows.length}`;
+    return { question, asked: after[0].asked, answer: after[0].answer, oldCorrect: score(before), newCorrect: score(after),
+      oldTokens: d3.median(before, (r) => r.inputTokens), newTokens: d3.median(after, (r) => r.inputTokens) };
+  }),
+});
+dash.calc('bySecret', {
+  inputs: ['runs'], title: 'Results per secret question', description: 'New agent on S1 to S6, before the turmeric fix.',
+  fn: (runs) => ['S1', 'S2', 'S3', 'S4', 'S5', 'S6'].map((question) => {
+    const rows = runs.filter((r) => r.version === 'held-out' && r.question === question);
+    return { question, asked: rows[0].asked, answer: rows[0].answer,
+      correct: `${rows.filter((r) => r.correct).length}/${rows.length}`, tokens: d3.median(rows, (r) => r.inputTokens) };
+  }),
+});
+
+const short = (n) => (n >= 1e6 ? `${(n / 1e6).toFixed(2)}M` : n >= 1e5 ? `${Math.round(n / 1e3)}K` : `${(n / 1e3).toFixed(1)}K`);
+const percent = d3.format('.0%');
+const seconds = (n) => `${Math.round(n)} s`;
+const formats = { oldPercent: percent, newPercent: percent, tokenShare: percent, tokenChange: percent, timeChange: percent,
+  oldTokens: short, newTokens: short, newWorst: short, fixTokens: short, oldSeconds: seconds, newSeconds: seconds };
+for (const name of ['newCorrect', 'newRuns', 'oldCorrect', 'oldRuns', 'oldPercent', 'newPercent', 'tokenShare', 'tokenChange', 'timeChange', 'oldTokens', 'newTokens', 'newWorst', 'oldSeconds', 'newSeconds', 'secretCorrect', 'secretRuns', 'fixCorrect', 'fixRuns', 'fixTokens', 'recheckCorrect', 'recheckRuns']) {
+  dash.draw(name, (el) => {
+    const { status, data } = dash.data('headline');
+    el.textContent = status === 'ok' && data?.[0] ? (formats[name] ?? String)(data[0][name]) : '—';
+  });
+}
+
+const target = 50000;
+dash.draw('trendChart', (el) => {
+  const { status, data } = dash.data('trend');
+  if (status === 'loading') return;
+  el.classList.remove('dash-skeleton');
+  const box = d3.select(el);
+  box.selectAll('*').remove();
+  if (status !== 'ok' || !data?.length) {
+    if (status === 'error') box.append('p').text('This chart could not load its data.');
+    return;
+  }
+  // Leaves room on the right for the longest label.
+  const x = d3.scaleLinear([0, d3.max(data, (d) => d.worst)], [0, Math.max(60, el.clientWidth - 110)]);
+  const px = (n) => `${x(n)}px`;
+  const rows = box.selectAll('.bx-row').data(data).join('div').attr('class', 'bx-row');
+  rows.append('div').text((d, i) => (i ? `+ ${d.change}` : d.change));
+  const track = rows.append('div').attr('class', 'bx-track').attr('role', 'img')
+    .attr('aria-label', (d) => `${d.change}: median ${short(d.tokens)} input tokens, correct in ${d.correct} of ${d.runs}`);
+  track.append('div').attr('class', 'bx-fill').style('width', (d) => px(d.tokens))
+    .style('background', (d) => (d.correct === d.runs ? dash.colors[0] : 'var(--cds-chart-muted)'));
+  track.filter((d) => d.worst > d.tokens).append('div').attr('class', 'bx-tick').style('left', (d) => px(d.worst));
+  track.append('div').attr('class', 'bx-limit').style('left', px(target));
+  track.append('div').attr('class', 'bx-val').style('left', (d) => px(Math.max(d.worst, target)))
+    .text((d) => `${short(d.tokens)} · ${d.correct}/${d.runs}`);
+  const tip = box.append('div').attr('class', 'bx-tip').style('display', 'none');
+  rows.on('pointerenter pointermove', function (event, d) {
+    tip.style('display', 'block').text(`Median ${d3.format(',')(d.tokens)} tokens, worst ${d3.format(',')(d.worst)}. ${d.steps} steps, ${seconds(d.seconds)}. Correct in ${d.correct} of ${d.runs}.`);
+    const [left, top] = d3.pointer(event, el);
+    const node = tip.node();
+    tip.style('left', `${Math.max(0, Math.min(left + 12, el.clientWidth - node.offsetWidth))}px`)
+      .style('top', `${Math.max(0, Math.min(top + 14, el.clientHeight - node.offsetHeight))}px`);
+  }).on('pointerleave', () => tip.style('display', 'none'));
+});
+
+function table(name, source, columns) {
+  dash.draw(name, (el) => {
+    const { status, data } = dash.data(source);
+    const body = d3.select(el);
+    body.selectAll('tr').remove();
+    if (status === 'error') body.append('tr').append('td').attr('colspan', columns.length).text('This table could not load its data.');
+    if (status !== 'ok') return;
+    const lines = body.selectAll('tr').data(data).join('tr').attr('data-key', (d) => d.question);
+    for (const [column, show, style] of columns) {
+      lines.append('td').attr('class', (d) => (style ? style(d[column]) : null)).text((d) => (show ? show(d[column]) : d[column]));
+    }
+  });
+}
+const number = () => 'bx-n';
+const score = (text) => `bx-n ${text.split('/')[0] === text.split('/')[1] ? 'bx-ok' : 'bx-bad'}`;
+table('questionRows', 'byQuestion', [['question'], ['asked'], ['answer'], ['oldCorrect', null, score], ['newCorrect', null, score], ['oldTokens', short, number], ['newTokens', short, number]]);
+table('secretRows', 'bySecret', [['question'], ['asked'], ['answer'], ['correct', null, score], ['tokens', short, number]]);
+</script>
