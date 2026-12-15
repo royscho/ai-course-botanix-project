@@ -117,7 +117,7 @@ From how many emails is the graph cheaper per question? Same five questions, mad
 
 - Wrong once: Q7 gave the right 2 kg, but proved the 600 seeds with one delivery (MSG-036) and said the emails do not show it is monthly. MSG-002 does.
 - The code missed one slip: an answer to Q9 says "20 contacts" and then correctly lists 19.
-- Not tested: questions the agent was not tuned on.
+- Not tested: questions the agent was not tuned on (done later, see "New questions" below).
 
 With decisions 61 and 62 (commit 0999f8b, same check): 30 of 30 right, 10.8K tokens in per question, 23 s. All conclusions were read by hand: no material error, one clumsy sentence (Q10: "after the promised time, before its Friday morning trial"). One answer more than before is within the noise. It costs 24% more, mostly Q7 and Q4: the agent asks for one type of connection at a time and then looks up what was left out.
 
@@ -128,5 +128,11 @@ The graph now becomes cheaper per question at about 80 emails (estimate: at 120 
 Results page: `docs/dashboard/task-2/`.
 
 **With the question about missing parts** (decision 64, commit 21f11cd, same check, `final-graph-5`): 30 of 30 right, 8.8K tokens in per question, 18 s. All conclusions were read by hand: no error in them. Q10 was `no_answer` 3 of 3 times. The agent was questioned 5 times (Q4 and Q9), kept its answer, but dropped the list of what is missing. Code now puts that list back (decision 65), tested without a model and not rerun: the model sees the same text. The meeting point with all emails in one call is now at about 90 emails (estimate).
+
+**New questions** (2026-12-15, commit f3b890e, agent not changed, 3 questions written by Roy, x 3): 9 of 9 right, 11.3K tokens in per question on average. Questions: `retrieval/evaluation/new-questions.json`, results: `new-questions.jsonl`.
+
+- N2 (count January's late deliveries) and N3 (which bed, no answer) are new: 6 of 6. N1 is almost the same question as Q2, so it proves nothing new. It was also the most expensive (14K to 19K).
+- Small errors, read by hand, that do not change a conclusion: N1 twice gives 10:20 as the arrival time, but that is when Jo's email was sent. N3 twice calls Steph "she"; MSG-061 says "he".
+- Only two really new questions, so this is a good sign and not a proof.
 
 The whole graph as a page: `docs/dashboard/graph/`, built with `node ../docs/dashboard/graph/build.ts <output file>` from `retrieval/`.
