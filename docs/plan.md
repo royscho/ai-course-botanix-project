@@ -24,7 +24,7 @@ Rule: the agent never imports `supplier-site/catalog.mjs` or its data. Only the 
 | **1.2 Grader** (done) | Pure function: answer + expected gives pass/fail and the first thing that is wrong (site not opened, no answer, status, available stock, suppliers, quantities, total) | Fake answers: exact; right total with wrong supplier; wrong quantity; invented answer to D4/D5; correct "no"; missing or malformed answer | Answer format: settled |
 | **1.3 Benchmark runner** (done) | `npm run bench -- --agent <name>` around `eve eval`, reusing the site and browser start-up in `scripts/dev.mjs` (extract the shared part). One row per run in `agent/benchmark/results/<version>.jsonl`: correct, failure, input/cached/output tokens, steps, time, commit, model, reasoning, Eve version | Reporter row format; summary maths (success rate, median, spread); `mockModel` run end to end; failed runs are recorded as failures, never retried | Which summary numbers to present |
 | **1.4 Baseline** (done) | One pilot run, then 5 x 3 on the original agent, one at a time; plus "hi" | Row count is 15; every row has usage; original agent folder has no diff | Go-ahead for ~8.4M tokens after the pilot |
-| **1.5 Improvements** | Copy the original to `botanix-suppliers` and confirm "hi" matches (~37.3K). Then one commit and one benchmark per improvement, below | Each row below, plus the full benchmark | Keep, reject or rerun, from the data |
+| **1.5 Improvements** (done) | Copy the original to `botanix-suppliers` and confirm "hi" matches (~37.3K). Then one commit and one benchmark per improvement, below | Each row below, plus the full benchmark | Keep, reject or rerun, from the data |
 | **1.6 Final proof** | Full set + held-out questions on both agents; each improvement removed once; charts | Target: D1 correct in every run and under 50K tokens; held-out pass rate reported as is | What the final claim is |
 
 Improvements in step 1.5:
@@ -37,7 +37,7 @@ Improvements in step 1.5:
 | d (done) | Cheaper site reading | Parsed offers equal the site for all 7 plants; a failed page read is an error, never "no offers"; a changed price, a new supplier and a removed supplier are picked up; a changed page layout gives an error or falls back to the browser |
 | e (done) | Proof and runtime checks | Every price has its page; checks reject unknown supplier, over-stock, wrong origin/form, wrong sum |
 | f (done) | Token limit | A looping mock model stops cleanly with an explicit failure |
-| g | Model and reasoning (low / medium / high) | Same questions per level; pick the lowest level that keeps accuracy |
+| g (done) | Model and reasoning (low / medium / high) | Same questions per level; pick the lowest level that keeps accuracy |
 
 ## Task 2: email GraphRAG
 
