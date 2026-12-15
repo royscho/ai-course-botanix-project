@@ -18,7 +18,8 @@ export const evals = questions.map(({ id, text }) =>
     metadata: { question: id },
     async test(t) {
       const turn = await t.send(text);
-      if (turn.status === "failed") return;
+      // A paused agent waits for an answer and would never get to the form.
+      if (turn.status !== "completed") return;
       await turn.session.send(formMessage, { outputSchema: answerSchema });
     },
   }),

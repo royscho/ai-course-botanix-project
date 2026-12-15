@@ -34,6 +34,7 @@ Steps are in [plan.md](plan.md).
 | 26 | While improving, each version gets few runs, shown as a trend only. The final claim compares 15 runs of the original with 15 of the final agent | Saves tokens; one run proves nothing on its own |
 | 27 | `browser__read` returns the page as short text with links, read fresh by address; an unreadable page is an error that points to `browser__open` | In the first D1 runs the agent spent two steps looking for links that the original tool leaves out |
 | 28 | `find_cheapest` reads the plant page again and checks every copied supplier, price, unit, stock, form, origin and the discount rule before calculating; a mismatch is an error back to the model. The answer names the page | The copy is the one step left to the model; a wrong copy would give a confident wrong price |
+| 29 | The agent pauses after 40K input tokens, cached included, and asks the user to continue or stop. In the benchmark this is the failure `stopped_by_limit` | Eve has a token limit, not a step limit. A normal question uses 8K, and a stuck one stays under 50K. In a long chat the question also appears after about 5 questions |
 
 ## Proposed: confirm at the step shown
 
@@ -64,3 +65,4 @@ When a decision changes, add a row here; keep the old decision above.
 | 2026-12-14 | Broken runs are never retried (19) | Unchanged for anything the agent causes. One D1 run was set aside and run again | The Mac went to sleep during it (18:29). Row kept in `agent/benchmark/results/original-set-aside.jsonl`; the runner now keeps the Mac awake |
 | 2026-12-14 | Improvement a removes unneeded tools and skills | It loads them on demand (24) | Your choice. Cost: the search tools are sent every step, and the agent may still search for tools it does not need; watch this in the traces |
 | 2026-12-14 | `browser__open` is always sent (24) | It is loaded on demand too | Reading by address does not need an open tab; opening is only needed for pages that require JavaScript |
+| 2026-12-15 | Improvement f is a step limit | It is a token limit (29) | Eve supports it directly, and tokens are what we want to cap |

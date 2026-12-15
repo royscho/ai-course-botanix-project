@@ -68,3 +68,10 @@ test("says so when the evals did not run", { timeout: 60_000 }, async (t) => {
     /missing/,
   );
 });
+
+test("an agent that never finishes is stopped by the token limit and fails", { timeout: 60_000 }, async (t) => {
+  const file = await resultsFile(t);
+  const [row] = await runBenchmark({ ...options, agent: "looping", file, questions: ["D1"], repeat: 1 });
+  assert.deepEqual([row.correct, row.failure, row.steps], [false, "stopped_by_limit", 7]);
+  assert.ok(row.inputTokens < 50_000, `used ${row.inputTokens}`);
+});

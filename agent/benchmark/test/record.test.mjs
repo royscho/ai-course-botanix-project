@@ -117,3 +117,14 @@ test("opening the site only while filling in the form does not count", () => {
   });
   assert.equal(failure, "site_not_opened");
 });
+
+test("a run paused by the token limit says so", () => {
+  const { correct, failure } = row({
+    result: {
+      data: undefined,
+      status: "awaiting-input",
+      derived: { toolCalls: [openedSite], models: [], interactions: [{ request: { kind: "budget" } }] },
+    },
+  });
+  assert.deepEqual({ correct, failure }, { correct: false, failure: "stopped_by_limit" });
+});

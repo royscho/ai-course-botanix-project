@@ -36,7 +36,7 @@ Improvements in step 1.5:
 | c (done) | Calculation in code, written separately from the reference script | Unit tests for units, discount, stock, no solution; agrees with the reference on all catalog combinations |
 | d (done) | Cheaper site reading | Parsed offers equal the site for all 7 plants; a failed page read is an error, never "no offers"; a changed price, a new supplier and a removed supplier are picked up; a changed page layout gives an error or falls back to the browser |
 | e (done) | Proof and runtime checks | Every price has its page; checks reject unknown supplier, over-stock, wrong origin/form, wrong sum |
-| f | Step limit | A looping mock model stops cleanly with an explicit failure |
+| f (done) | Token limit | A looping mock model stops cleanly with an explicit failure |
 | g | Model and reasoning (low / medium / high) | Same questions per level; pick the lowest level that keeps accuracy |
 
 ## Task 2: email GraphRAG

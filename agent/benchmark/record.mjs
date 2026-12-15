@@ -15,14 +15,17 @@ export function buildRow({ evalResult, question, expected, run }) {
   const grade = gradeAnswer({ answer: result.data, expected, toolCalls });
   const error = evalResult.error ?? (result.status === "failed" ? (result.error?.message ?? "turn failed") : null);
 
+  const overLimit = result.derived.interactions?.some(({ request }) => request?.kind === "budget");
+  const failure = error !== null ? "run_error" : overLimit ? "stopped_by_limit" : grade.failure;
+
   return {
     ...run,
     model: models.join(", ") || null,
     question,
     attempt: evalResult.attempt ?? 1,
     startedAt: evalResult.startedAt,
-    correct: error === null && grade.correct,
-    failure: error === null ? grade.failure : "run_error",
+    correct: failure === null,
+    failure,
     siteOpened: grade.siteOpened,
     // inputTokens already includes cachedTokens.
     inputTokens: usage?.inputTokens ?? null,
