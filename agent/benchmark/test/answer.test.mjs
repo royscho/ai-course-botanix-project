@@ -87,3 +87,20 @@ test("an answer is never correct when the trace shows the catalog was not opened
   const rightNumbers = check("Juniper & Row: 1.5 kg $14.25\nStone Mill Botanicals: 500 g $9.60\nTotal: $23.85", d1, webOnly);
   assert.deepEqual([rightNumbers.correct, rightNumbers.stage], [false, "site_not_opened"]);
 });
+
+test("a FINAL ANSWER block is the only part that is scored", () => {
+  const answer = [
+    "| Supplier | Price | Stock |",
+    "|---|---|---|",
+    "| Juniper & Row | $10 / kg | 1.5 kg |",
+    "| Stone Mill Botanicals | $10 / 500 g | 1 kg |",
+    "",
+    "FINAL ANSWER",
+    "Juniper & Row: 1500 g = $14.25",
+    "Stone Mill Botanicals: 500 g = $9.60",
+    "Total: $23.85",
+  ].join("\n");
+  assert.equal(check(answer).correct, true);
+  const notPossible = "Sage stock is 5 kg.\n\nFINAL ANSWER\nNot possible: only 5000 g of dry sage in stock.";
+  assert.equal(check(notPossible, d4).correct, true);
+});

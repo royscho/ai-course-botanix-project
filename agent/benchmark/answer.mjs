@@ -56,6 +56,9 @@ export function parseQuantitiesGrams(text) {
  */
 export function parseAnswer(text, aliases) {
   if (typeof text !== "string" || !text.trim()) return { error: "empty answer" };
+  // An agent that ends with a FINAL ANSWER block is scored on that block only.
+  const marker = text.toUpperCase().lastIndexOf("FINAL ANSWER");
+  if (marker >= 0) text = text.slice(marker + "FINAL ANSWER".length);
   const rows = text
     .replace(/\*\*|__|`/g, "")
     .split(/\r?\n|(?<=[.;])\s+(?=[A-Z])/)

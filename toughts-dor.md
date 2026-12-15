@@ -53,3 +53,28 @@ task 1 - implementation (branch dor_branch)
     - Not yet at the brief's target: <50K tokens consistently (median 67K, min 26.5K). Time is up vs. baseline because the baseline gave up after a quick web search.
     - Next: a fixed final-answer format (improvement 5) or a better parser, so scoring is trustworthy; then improvement 3 for the discount math; then improvement 4 for cheaper site reading.
 24. Decision: a "not possible" answer that says so plainly and then offers an alternative from the catalog (e.g. no French holy basil -> cheapest Indian option) counts as correct. Checker updated (test added; negative phrasing "has no ... from X" now recognized). Round 2 re-scored: botanix 0/15, botanix-instructions 10/15, botanix-all 9/15 (D5 now 3/3 for both). The remaining gap to the manual review is the free-text parser (see item 23).
+25. Toward 100% (2026-12-14). The remaining gaps in round 2: 7 correct answers misread by the free-text checker, and 3 real errors (prices without the volume discount). Team decision for improvement 3: the model reads, the code calculates.
+    - Improvement 3: cheapest_combination tool (agents/botanix-all/tools/cheapest_combination.ts + lib/cheapest.ts). The model passes the matching offers it read (supplier, priceUsd, perGrams, stockGrams) and the requested grams; the tool applies the catalog's quote rule (100 g steps, 1% off per extra 100 g up to 5%, rounded per line, as in supplier-site/public/quote.js) and finds the cheapest exact split, or says not possible. Written separately from the benchmark solver; tests check $23.85 (D1) and $47.65 (D3).
+    - Improvement 5 (part): fixed final answer. Instructions end every answer with a "FINAL ANSWER" block (one "Supplier: grams g = $price" line each, then "Total: $amount", or "Not possible: reason"). The checker scores only that block when present. Tests added (30 benchmark tests pass).
+    - New variant botanix-format = previous botanix-all (trim + no web_search + catalog-only) + answer format. botanix-all = botanix-format + cheapest_combination. Round 3 benchmark started against the round 2 baseline.
+26. Round 3 results (2026-12-14; report agent/benchmark/results/2026-12-14T21-20-01-735Z-report.md), vs. baseline 0/15, 166.3K tokens, 8.6s:
+    | Variant | Correct | Median tokens | Max tokens | Median time |
+    |---|---|---|---|---|
+    | botanix-format (trim + no web_search + catalog-only + answer format) | 15/15 | 79.5K (-52%) | 178.1K | 10.4s (+21%) |
+    | botanix-all (+ cheapest_combination) | 15/15 | 85.3K (-49%) | 98.8K | 8.0s (-7%) |
+    - 100% on all five questions for both. Every answer ended with a FINAL ANSWER block, so the checker no longer misreads answers.
+    - botanix-format got the discounts right without the tool: it clicked the catalog's quote builder (20 browser__click calls), which applies the discount itself.
+    - botanix-all called cheapest_combination in 9 of 15 runs (the "possible" questions D1-D3); fewer clicks, more stable cost (max 98.8K vs 178.1K) and faster (8.0s vs 10.4s, now faster than the baseline).
+    - Still above the brief's <50K token target (min 40.7K / 57.6K). Next lever: improvement 4 (cheaper site reading) and 6 (step limits).
+    - Held-out questions H1-H3 not run yet: they are the real check that 15/15 isn't tuned to D1-D5.
+27. Round 4: improvement 4 (cheaper site reading) -> under 50K (2026-12-15; reports agent/benchmark/results/2026-12-15T09-25-44-376Z-report.md and 2026-12-15T09-27-28-060Z-report.md).
+    - Finding: every model step re-sent ~14K tokens of fixed context (instructions + 47 tool schemas, mostly the browser's), and a run took 5-8 steps. Page content itself was small. So the cost was tool count x step count, not the pages.
+    - New variant botanix-lean = botanix-all without the browser extension, sandbox and default tools (`defaultTools: false`). Two tools only: catalog_page (fetches a catalog path from http://127.0.0.1:4173 and returns it as compact text, ~700 chars: links as "(href)", no scripts/styles/quote-builder buttons; lib/page-text.ts, tested) and cheapest_combination. Instructions: start from / to find the botanical's page.
+    - Trade-off: the agent reads the catalog's HTML over HTTP instead of driving a browser. Fine for this server-rendered catalog; would need the browser back for pages that only render in JavaScript.
+    | Variant | Correct | Median tokens | Max tokens | Median time |
+    |---|---|---|---|---|
+    | botanix (baseline) | 0/15 | 166.3K | 167.4K | 8.6s |
+    | botanix-all (round 3) | 15/15 | 85.3K (-49%) | 98.8K | 8.0s (-7%) |
+    | botanix-lean, D1-D5 | 15/15 | 16.2K (-90%) | 16.5K | 6.3s (-27%) |
+    | botanix-lean, held-out H1-H3 | 9/9 | 16.2K | 16.3K | 6.0s |
+    - Brief's target met: every run under 17K tokens (target <50K), 100% on dev and held-out questions. Improvement 6 (step limits) not needed.
