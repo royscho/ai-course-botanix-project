@@ -73,3 +73,5 @@ Extraction (2.4, 2026-12-15, `retrieval/extractions/`): all 56 emails read, 18 o
 Answering agent (2.7, 2026-12-15): `npm run ask -- "question"`. One trial question (Q1) with the real model: right, 5.4K tokens in, 0.2K out, 10 s.
 
 First round (2026-12-15, each question once, read against the draft answers by hand): 9 right, Q2 partial: it left out that Diego's board still said 3 pm. About 14.5K tokens in per question. After one general rule in the agent's instructions (explain the whole chain when something went wrong) Q2 was right 3 of 3 times. The other nine have not been rerun with that rule.
+
+Evaluation (2.8, built, not run yet with the real model): `npm run evaluate -- --name <name>` with `--method graph|all-emails`, `--size 560|5600`, `--repeat 3`, `--only Q1,Q2`, `--questions <file>`. Results go to `retrieval/evaluation/results/`. Without a model, the slowest lookup takes under 0.1 s at 56,000 emails.

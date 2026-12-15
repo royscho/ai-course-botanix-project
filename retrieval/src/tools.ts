@@ -3,6 +3,16 @@ import type { Dataset } from "./emails.ts";
 import type { Graph, Node, Relation } from "./graph.ts";
 import { organizationKey, plantName } from "./names.ts";
 
+// What a thing is or does comes before who wrote about it, so a cut list keeps the facts.
+const order = [
+  "runs", "project_for", "project_delivers", "only_supplier_of", "supplies", "buys", "grows_into", "form_of", "works_for",
+  "has_reference", "reported_by", "about", "involves", "emailed", "mentions", "answers",
+];
+
+/** How many emails are named behind one line. The counts always cover all of them. */
+const shownEmails = 12;
+const isBotanix = (name: string) => name.endsWith("(Botanix)");
+
 type EventFilter = { type?: string; complaint?: boolean; about?: string; limit?: number };
 
 /** The read-only tools of the answering agent. Everything they return names the emails that prove it. */
@@ -11,7 +21,11 @@ export function graphTools(graph: Graph, dataset: Dataset) {
   const emails = new Map(dataset.emails.map((email) => [email.id, email]));
   const touching = new Map<string, Relation[]>();
   for (const relation of graph.relations) {
-    for (const id of new Set([relation.from, relation.to])) touching.set(id, [...(touching.get(id) ?? []), relation]);
+    for (const id of new Set([relation.from, relation.to])) {
+      const known = touching.get(id);
+      if (known) known.push(relation);
+      else touching.set(id, [relation]);
+    }
   }
   const of = (id: string) => touching.get(id) ?? [];
   const employer = (id: string) => of(id).find(({ type, from }) => type === "works_for" && from === id)?.to;
@@ -24,15 +38,23 @@ export function graphTools(graph: Graph, dataset: Dataset) {
 
   function find({ name }: { name: string }) {
     const key = organizationKey(name);
+    const words = name.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
     const plant = plantName(name);
-    const matches = graph.nodes
+    const found = graph.nodes
       .filter(({ kind }) => kind !== "email" && kind !== "event")
-      .filter((node) => key !== "" && (organizationKey(node.name).includes(key) || (node.kind === "product" && node.name.startsWith(plant))))
-      .map(({ id, kind, role }) => ({ ...label(id), kind, ...(role && { role }) }));
-    return { matches };
+      .map((node) => ({ node, written: label(node.id).name }))
+      .filter(({ node, written }) => {
+        if (key === "") return false;
+        const text = written.toLowerCase();
+        return organizationKey(node.name).includes(key) || words.every((word) => text.includes(word)) || (node.kind === "product" && node.name.startsWith(plant));
+      })
+      // Its own name before its employer's, then the closest name, then the people of Botanix.
+      .sort((a, b) => Number(organizationKey(b.node.name).includes(key)) - Number(organizationKey(a.node.name).includes(key)) || a.node.name.length - b.node.name.length || Number(isBotanix(b.written)) - Number(isBotanix(a.written)));
+    const matches = found.slice(0, 20).map(({ node: { id, kind, role } }) => ({ ...label(id), kind, ...(role && { role }) }));
+    return { total: found.length, shown: matches.length, matches };
   }
 
-  function connections({ id, type }: { id: string; type?: string }) {
+  function connections({ id, type, limit = 30 }: { id: string; type?: string; limit?: number }) {
     if (!nodes.has(id)) return unknownId(id);
     const related = of(id).filter((relation) => !type || relation.type === type);
     const lines = new Map<string, ReturnType<typeof line>>();
@@ -43,7 +65,20 @@ export function graphTools(graph: Graph, dataset: Dataset) {
       if (!known) lines.set(key, line(relation));
       else if (!known.emails.includes(relation.email)) known.emails.push(relation.email);
     }
-    return { status: "ok" as const, connections: [...lines.values()], conflicts: findConflicts(related, emails) };
+    const sorted = [...lines.values()].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
+    const byType: Record<string, number> = {};
+    for (const { type } of sorted) byType[type] = (byType[type] ?? 0) + 1;
+    const conflicts = findConflicts(related, emails);
+    const shown = sorted.slice(0, limit).map((line) => ({ ...line, emails: line.emails.slice(0, shownEmails) }));
+    return {
+      status: "ok" as const,
+      total: sorted.length,
+      shown: shown.length,
+      byType,
+      connections: shown,
+      totalConflicts: conflicts.length,
+      conflicts: conflicts.slice(0, 5),
+    };
   }
 
   const line = ({ type, from, to, email, quote, amount, period, date, certainty }: Relation) => ({
@@ -95,14 +130,18 @@ export function graphTools(graph: Graph, dataset: Dataset) {
     for (const event of found) {
       const names =
         by === "type" ? [event.type!] : targets(event, "about").map((id) => nodes.get(id)!).filter(({ kind }) => kind === by).map(({ name }) => name);
-      for (const name of names) groups.set(name, [...(groups.get(name) ?? []), emailOf(event)]);
+      for (const name of names) {
+        const ids = groups.get(name);
+        if (ids) ids.push(emailOf(event));
+        else groups.set(name, [emailOf(event)]);
+      }
     }
+    const sorted = [...groups].sort(([a, x], [b, y]) => y.length - x.length || (a < b ? -1 : 1));
     return {
       status: "ok" as const,
       total: found.length,
-      groups: [...groups]
-        .map(([name, ids]) => ({ name, count: ids.length, emails: ids }))
-        .sort((a, b) => b.count - a.count || (a.name < b.name ? -1 : 1)),
+      totalGroups: sorted.length,
+      groups: sorted.slice(0, 20).map(([name, ids]) => ({ name, count: ids.length, emails: ids.slice(0, shownEmails) })),
     };
   }
 

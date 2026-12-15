@@ -57,6 +57,12 @@ Steps are in [plan.md](plan.md).
 | 49 | The answering agent (`retrieval/agent/`) has only the five graph tools and `submit_answer`; all Eve default tools are off. Model and reasoning as in task 1 | It cannot open files or the web, so it cannot see the expected answers |
 | 50 | An answer is accepted only by `submit_answer`, after code checks that every step names an email and that a tool returned that email in this conversation | A made-up source is sent back. The checks do not prove the conclusion is right; that is step 2.8 |
 | 51 | The path shown is the list of tool calls that really happened, not what the agent says it did | It cannot be invented |
+| 52 | Answers are graded by code: status, words a right answer must contain, emails it must cite (`mustSay`, `mustCite`). Failed answers are also read by hand | On the first ten real answers it gave the same grades as reading them. It does not prove that every sentence is exact |
+| 53 | The graph is compared with the simple way: all emails in one call, same model, reasoning, rules and checks | With 56 emails the simple way may well be cheaper |
+| 54 | The large test adds made-up emails whose facts the code already knows, up to 560 and 5,600. They confuse on purpose: same first names, other Centella projects, other late sage | Reading 5,600 emails with the model costs about 10M tokens. So this tests searching and answering, not reading |
+| 55 | Proposed before any large run: 14 of 15 right at 5,600 emails, at most twice the tokens per question, every lookup under a second | A goal set after seeing the results proves nothing |
+| 56 | The customer is part of a project's name | In the large test all Centella projects became one, with a 36M character result |
+| 57 | Every tool result is cut (20 names, 30 connections or events, 12 emails per line) and says how many there are | Keeps a result under about 4K tokens at any size |
 
 ## Proposed: confirm at the step shown
 

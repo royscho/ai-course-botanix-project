@@ -63,6 +63,7 @@ export function buildGraph(dataset: Dataset, extractions: Map<string, Extraction
   }
   const known = new Set<string>();
   const references = referencesByThread(dataset.emails);
+  const projectName = projectNames(dataset.emails, extractions);
 
   for (const email of dataset.emails) {
     const extraction = extractions.get(email.id);
@@ -82,7 +83,7 @@ export function buildGraph(dataset: Dataset, extractions: Map<string, Extraction
       if (item.kind === "product") return product(item);
       if (item.kind === "organization") return organization(item.name);
       if (item.kind === "person") return person(item.name, email);
-      const name = item.name.trim();
+      const name = projectName(item.name, email.threadId);
       return add({ id: `project:${name.toLowerCase()}`, kind: "project", name });
     };
 
@@ -149,6 +150,26 @@ function referencesByThread(emails: Email[]) {
     found.set(email.threadId, inThread);
   }
   return found;
+}
+
+/** Two customers can both have a "Centella project", so the customer named in the conversation is part of the name. */
+function projectNames(emails: Email[], extractions: Map<string, Extraction>) {
+  const customers = new Map<string, string>();
+  const everywhere = new Map<string, Set<string>>();
+  for (const { id, threadId } of emails) {
+    for (const { type, subject, object } of extractions.get(id)?.facts ?? []) {
+      if (type !== "project_for") continue;
+      const name = subject.name.trim().toLowerCase();
+      customers.set(`${threadId} ${name}`, object.name);
+      everywhere.set(name, (everywhere.get(name) ?? new Set()).add(object.name));
+    }
+  }
+  return (written: string, threadId: string) => {
+    const name = written.trim();
+    const all = [...(everywhere.get(name.toLowerCase()) ?? [])];
+    const customer = customers.get(`${threadId} ${name.toLowerCase()}`) ?? (all.length === 1 ? all[0] : undefined);
+    return customer ? `${name} for ${customer}` : name;
+  };
 }
 
 function bestSpelling(names: string[]) {

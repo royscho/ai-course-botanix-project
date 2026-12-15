@@ -4,7 +4,7 @@ import { eventTypes } from "../../src/event-types.ts";
 import { remember, tools } from "../lib/graph.ts";
 
 export default defineTool({
-  description: "Counts events per type, product or organization, most first, with the emails behind each count. Use it instead of counting yourself.",
+  description: "Counts events per type, product or organization, most first, with some of the emails behind each count. Use it instead of counting yourself.",
   inputSchema: z.object({
     by: z.enum(["type", "product", "organization"]),
     type: z.enum(eventTypes).optional(),

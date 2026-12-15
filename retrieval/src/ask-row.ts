@@ -6,7 +6,7 @@ export type Row = {
   /** Null when the agent did not submit an answer that passed the checks. */
   answer: Answer | null;
   /** Every tool call in order: the path the agent really took. */
-  calls: { name: string; input: unknown; failed: boolean }[];
+  calls: { name: string; input: unknown; failed: boolean; output?: unknown }[];
   /** Includes the cached tokens. */
   inputTokens: number;
   cachedTokens: number;
@@ -25,7 +25,7 @@ export function buildRow(question: string, { result, error, startedAt, completed
   return {
     question,
     answer: (submitted?.output as Answer | undefined) ?? null,
-    calls: toolCalls.map(({ name, input, status }) => ({ name, input, failed: status !== "completed" })),
+    calls: toolCalls.map(({ name, input, status, output }) => ({ name, input, failed: status !== "completed", output })),
     inputTokens: sum("inputTokens"),
     cachedTokens: sum("cacheReadTokens"),
     outputTokens: sum("outputTokens"),

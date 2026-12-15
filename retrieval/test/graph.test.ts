@@ -125,8 +125,8 @@ test("every relation has an email, its date and existing ends; those from the mo
 });
 
 test("the facts behind Q1, Q4, Q6 and Q7 are connected", () => {
-  assert.deepEqual(links(graph, "runs"), ["person:steph@botanix.example > project:centella project"]);
-  assert.deepEqual(links(graph, "project_for"), ["project:centella project > organization:shannel"]);
+  assert.deepEqual(links(graph, "runs"), ["person:steph@botanix.example > project:centella project for shannel"]);
+  assert.deepEqual(links(graph, "project_for"), ["project:centella project for shannel > organization:shannel"]);
   assert.deepEqual(links(graph, "only_supplier_of"), ["organization:selssen > product:lemon balm seeds"]);
   assert.deepEqual(links(graph, "grows_into"), ["product:lemon balm seeds > product:lemon balm fresh"]);
   const standing = graph.relations.find(({ type, email }) => type === "buys" && email === "MSG-031");

@@ -13,6 +13,7 @@ export default defineTool({
   inputSchema: z.object({
     id: z.string().describe("An ID from find or from another result."),
     type: z.enum(types).optional().describe("Only this kind of connection."),
+    limit: z.number().int().positive().max(100).optional().describe("Default 30. total and byType always cover everything; if shown is smaller, ask for one type."),
   }),
   execute: (input) => remember(tools.connections(input)),
 });

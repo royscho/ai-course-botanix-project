@@ -8,6 +8,7 @@
     "check-labels": "node src/labels-cli.ts",
     "graph": "node src/graph-cli.ts",
     "ask": "node src/ask-cli.ts",
+    "evaluate": "node src/evaluate-cli.ts",
     "test": "node --test test/*.test.ts",
     "pretypecheck": "npm run graph --silent",
     "typecheck": "tsc"

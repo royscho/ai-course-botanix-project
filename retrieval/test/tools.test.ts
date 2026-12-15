@@ -37,6 +37,7 @@ const conflicts = (tools: ReturnType<typeof graphTools>, id: string) => {
 test("find: matches part of a name in any spelling, with its kind and role", () => {
   assert.deepEqual(real.find({ name: "alder house" }).matches, [
     { id: "organization:alderhouse", kind: "organization", name: "Alder House", role: "customer" },
+    { id: "person:jo@alderhouse.example", kind: "person", name: "Jo (Alder House)" },
   ]);
   assert.deepEqual(real.find({ name: "Steph" }).matches.map(({ id, name }) => [id, name]), [["person:steph@botanix.example", "Steph (Botanix)"]]);
   assert.deepEqual(real.find({ name: "pu-317" }).matches.map(({ id }) => id), ["reference:PU-317"]);
@@ -192,7 +193,7 @@ test("a goal next to a stated amount, or another unit, is not a conflict", () =>
 });
 
 test("the real emails have no conflicts", () => {
-  for (const id of ["organization:selssen", "organization:buyfon", "project:centella project", "product:lemon balm fresh", "product:lemon balm seeds"]) {
+  for (const id of ["organization:selssen", "organization:buyfon", "project:centella project for shannel", "product:lemon balm fresh", "product:lemon balm seeds"]) {
     assert.deepEqual(conflicts(real, id), [], id);
   }
 });
@@ -202,12 +203,12 @@ const at = (id: string, type?: string) => real.connections({ id, type });
 const about = (id: string, complaint?: boolean) => real.events({ about: id, complaint });
 const supplyChain = () => [at("organization:selssen"), at("product:lemon balm seeds"), at("product:lemon balm fresh")];
 const walks: Record<string, () => unknown[]> = {
-  Q1: () => [at("organization:shannel"), at("project:centella project")],
+  Q1: () => [at("organization:shannel"), at("project:centella project for shannel")],
   Q2: () => [at("organization:alderhouse"), about("organization:alderhouse"), about("reference:PU-317")],
   Q3: () => [real.countEvents({ by: "type", complaint: true })],
   Q4: supplyChain,
   Q5: () => [real.events({ type: "no_stock" })],
-  Q6: () => [at("organization:shannel"), at("project:centella project")],
+  Q6: () => [at("organization:shannel"), at("project:centella project for shannel")],
   Q7: supplyChain,
   Q8: () => [about("product:lemon balm", true)],
   Q9: () => [at("person:michael@botanix.example", "emailed")],

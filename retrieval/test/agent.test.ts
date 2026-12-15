@@ -1,19 +1,16 @@
 import assert from "node:assert/strict";
-import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { readFile, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { test, type TestContext } from "node:test";
-import { fileURLToPath } from "node:url";
-import { ask } from "../src/ask.ts";
+import { ask, copyAgent } from "../src/ask.ts";
+import { loadInput, type Input } from "../src/large.ts";
 
-const root = fileURLToPath(new URL("..", import.meta.url));
 type Call = { name: string; input: object };
 
 /** Runs a copy of the real agent on a fake model that makes these calls, so no tokens are used. */
-async function askFake(t: TestContext, calls: Call[], question = "Who runs it?") {
-  await mkdir(join(root, ".eve"), { recursive: true });
-  const copy = await mkdtemp(join(root, ".eve/test-"));
+async function askFake(t: TestContext, calls: Call[], question = "Who runs it?", input?: Input) {
+  const copy = await copyAgent(input ?? (await loadInput()));
   t.after(() => rm(copy, { recursive: true, force: true }));
-  for (const part of ["agent", "evals", "src", "data", "extractions", "package.json"]) await cp(join(root, part), join(copy, part), { recursive: true });
   const seen = join(copy, "request.json");
   await writeFile(
     join(copy, "agent/agent.ts"),
@@ -46,7 +43,7 @@ const steph = {
 test("the agent looks things up, and its checked answer, calls and tokens are recorded", async (t) => {
   const { row, request } = await askFake(t, [
     { name: "find", input: { name: "Shannel" } },
-    { name: "connections", input: { id: "project:centella project" } },
+    { name: "connections", input: { id: "project:centella project for shannel" } },
     { name: "submit_answer", input: steph },
   ]);
   assert.equal(row.error, null);
@@ -64,4 +61,10 @@ test("an answer that cites an email no tool returned is sent back", async (t) =>
   assert.equal(row.answer, null);
   assert.match(row.error!, /no checked answer/i);
   assert.deepEqual(row.calls.map(({ failed }) => failed), [true, false]);
+});
+
+test("the agent searches the graph it was given, not only the real emails", async (t) => {
+  const { row } = await askFake(t, [{ name: "events", input: { limit: 1 } }], "How many?", await loadInput(5600));
+  const { total } = row.calls[0].output as { total: number };
+  assert.ok(total > 1000, String(total));
 });

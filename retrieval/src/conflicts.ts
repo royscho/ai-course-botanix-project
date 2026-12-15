@@ -10,14 +10,17 @@ export type Conflict = {
 /** Finds pairs of facts that cannot both be true, and marks the side to prefer. Both sides always stay visible. */
 export function findConflicts(relations: Relation[], emails: Map<string, Email>): Conflict[] {
   const conflicts: Conflict[] = [];
-  relations.forEach((first, index) => {
-    for (const second of relations.slice(index + 1)) {
-      if (!disagree(first, second) && !disagree(second, first)) continue;
-      const [older, newer] = Date.parse(first.sentAt) <= Date.parse(second.sentAt) ? [first, second] : [second, first];
-      const { rule, preferred } = choose(older, newer, emails);
-      conflicts.push({ rule, sides: [older, newer].map((side) => ({ ...side, preferred: side === preferred })) });
-    }
-  });
+  // Facts can only contradict each other when they are about the same thing.
+  for (const group of Map.groupBy(relations.filter(({ certainty }) => certainty), ({ to }) => to).values()) {
+    group.forEach((first, index) => {
+      for (const second of group.slice(index + 1)) {
+        if (!disagree(first, second) && !disagree(second, first)) continue;
+        const [older, newer] = Date.parse(first.sentAt) <= Date.parse(second.sentAt) ? [first, second] : [second, first];
+        const { rule, preferred } = choose(older, newer, emails);
+        conflicts.push({ rule, sides: [older, newer].map((side) => ({ ...side, preferred: side === preferred })) });
+      }
+    });
+  }
   return conflicts;
 }
 

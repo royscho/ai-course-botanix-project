@@ -1,0 +1,1200 @@
+[
+ {
+  "question": "Who is in charge of the Centella project for Shannel?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "Steph (Botanix) is in charge of the Centella project for Shannel.",
+   "steps": [
+    {
+     "finding": "Adam says Steph is running the Centella project for Shannel.",
+     "emails": [
+      "MSG-061"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": []
+  },
+  "calls": [
+   {
+    "name": "find",
+    "input": {
+     "name": "Centella"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "project:centella project"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-061"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "Steph (Botanix) is in charge of the Centella project for Shannel.",
+     "steps": [
+      {
+       "finding": "Adam says Steph is running the Centella project for Shannel.",
+       "emails": [
+        "MSG-061"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": []
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 5159,
+  "cachedTokens": 3580,
+  "outputTokens": 133,
+  "seconds": 8.786,
+  "error": null
+ },
+ {
+  "question": "Why was the Sage delivery late?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "The courier changed the Tuesday pickup from 3 p.m. to noon because the driver needed the van back at the depot earlier. The sage was not packed until 1:30 p.m., after the van had left at noon, so it was left behind and arrived at Alder House Wednesday.",
+   "steps": [
+    {
+     "finding": "The courier requested that booking PU-317 move from 3 p.m. to noon, and Botanix agreed.",
+     "emails": [
+      "MSG-068",
+      "MSG-069"
+     ]
+    },
+    {
+     "finding": "The sage was packed and on the loading bench at 1:30 p.m.; by then the courier van had left at noon, so the box remained at Botanix.",
+     "emails": [
+      "MSG-070",
+      "MSG-071"
+     ]
+    },
+    {
+     "finding": "Alder House confirmed that the sage arrived the following morning, Wednesday.",
+     "emails": [
+      "MSG-072"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": []
+  },
+  "calls": [
+   {
+    "name": "find",
+    "input": {
+     "name": "Sage"
+    },
+    "failed": false
+   },
+   {
+    "name": "events",
+    "input": {
+     "type": "late_delivery",
+     "about": "product:sage",
+     "limit": 100
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "product:sage"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-066",
+      "MSG-067",
+      "MSG-071",
+      "MSG-072"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "find",
+    "input": {
+     "name": "PU-317"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "reference:PU-317",
+     "type": "has_reference"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-068",
+      "MSG-069",
+      "MSG-070"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "The courier changed the Tuesday pickup from 3 p.m. to noon because the driver needed the van back at the depot earlier. The sage was not packed until 1:30 p.m., after the van had left at noon, so it was left behind and arrived at Alder House Wednesday.",
+     "steps": [
+      {
+       "finding": "The courier requested that booking PU-317 move from 3 p.m. to noon, and Botanix agreed.",
+       "emails": [
+        "MSG-068",
+        "MSG-069"
+       ]
+      },
+      {
+       "finding": "The sage was packed and on the loading bench at 1:30 p.m.; by then the courier van had left at noon, so the box remained at Botanix.",
+       "emails": [
+        "MSG-070",
+        "MSG-071"
+       ]
+      },
+      {
+       "finding": "Alder House confirmed that the sage arrived the following morning, Wednesday.",
+       "emails": [
+        "MSG-072"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": []
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 14912,
+  "cachedTokens": 11881,
+  "outputTokens": 531,
+  "seconds": 34.22,
+  "error": null
+ },
+ {
+  "question": "What do customers complain about most?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "Customers complain most about late deliveries (11 complaints), followed by products being out of stock (8).",
+   "steps": [
+    {
+     "finding": "The complaint count by type ranks late delivery first, with 11 complaints; no stock is next, with 8.",
+     "emails": [
+      "MSG-001",
+      "MSG-013",
+      "MSG-020",
+      "MSG-029",
+      "MSG-034",
+      "MSG-039",
+      "MSG-042",
+      "MSG-045",
+      "MSG-050",
+      "MSG-054",
+      "MSG-059",
+      "MSG-006",
+      "MSG-016",
+      "MSG-022",
+      "MSG-030",
+      "MSG-038",
+      "MSG-041",
+      "MSG-044",
+      "MSG-056"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": []
+  },
+  "calls": [
+   {
+    "name": "count_events",
+    "input": {
+     "by": "type",
+     "complaint": true
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "Customers complain most about late deliveries (11 complaints), followed by products being out of stock (8).",
+     "steps": [
+      {
+       "finding": "The complaint count by type ranks late delivery first, with 11 complaints; no stock is next, with 8.",
+       "emails": [
+        "MSG-001",
+        "MSG-013",
+        "MSG-020",
+        "MSG-029",
+        "MSG-034",
+        "MSG-039",
+        "MSG-042",
+        "MSG-045",
+        "MSG-050",
+        "MSG-054",
+        "MSG-059",
+        "MSG-006",
+        "MSG-016",
+        "MSG-022",
+        "MSG-030",
+        "MSG-038",
+        "MSG-041",
+        "MSG-044",
+        "MSG-056"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": []
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 2329,
+  "cachedTokens": 1040,
+  "outputTokens": 181,
+  "seconds": 5.705,
+  "error": null
+ },
+ {
+  "question": "How would losing Selssen as a supplier affect our sales to Buyfon?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "Selssen is Botanix’s only supplier of lemon balm seeds, and its 600-seed monthly delivery is estimated to yield about 6 kg of saleable fresh lemon balm. Buyfon’s standing order is 4 kg monthly, so losing Selssen would put that supply—and therefore the ability to continue those sales—at risk, though the emails do not establish an immediate shortfall or when one might occur.",
+   "steps": [
+    {
+     "finding": "Botanix states Selssen is its only lemon balm seed supplier and requests 600 seeds each month; Selssen confirms a 600-seed delivery and the same quantity booked for the following month.",
+     "emails": [
+      "MSG-002",
+      "MSG-005"
+     ]
+    },
+    {
+     "finding": "Botanix’s planning estimate is 1 kg of saleable fresh lemon balm per 100 seeds, so 600 seeds correspond to an estimated 6 kg.",
+     "emails": [
+      "MSG-018",
+      "MSG-005"
+     ]
+    },
+    {
+     "finding": "Buyfon has a standing monthly order for 4 kg of fresh lemon balm and confirmed receipt of 4 kg while asking Botanix to continue the standing order.",
+     "emails": [
+      "MSG-031",
+      "MSG-058"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": [
+    "The emails do not say how much seed or harvested lemon balm Botanix would have in inventory if Selssen were lost, or how soon Buyfon’s deliveries would be affected."
+   ]
+  },
+  "calls": [
+   {
+    "name": "find",
+    "input": {
+     "name": "Selssen"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "organization:selssen"
+    },
+    "failed": false
+   },
+   {
+    "name": "find",
+    "input": {
+     "name": "Buyfon"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "organization:buyfon"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "product:lemon balm seeds"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "product:lemon balm fresh"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-002",
+      "MSG-018",
+      "MSG-031",
+      "MSG-058",
+      "MSG-005"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "Selssen is Botanix’s only supplier of lemon balm seeds, and its 600-seed monthly delivery is estimated to yield about 6 kg of saleable fresh lemon balm. Buyfon’s standing order is 4 kg monthly, so losing Selssen would put that supply—and therefore the ability to continue those sales—at risk, though the emails do not establish an immediate shortfall or when one might occur.",
+     "steps": [
+      {
+       "finding": "Botanix states Selssen is its only lemon balm seed supplier and requests 600 seeds each month; Selssen confirms a 600-seed delivery and the same quantity booked for the following month.",
+       "emails": [
+        "MSG-002",
+        "MSG-005"
+       ]
+      },
+      {
+       "finding": "Botanix’s planning estimate is 1 kg of saleable fresh lemon balm per 100 seeds, so 600 seeds correspond to an estimated 6 kg.",
+       "emails": [
+        "MSG-018",
+        "MSG-005"
+       ]
+      },
+      {
+       "finding": "Buyfon has a standing monthly order for 4 kg of fresh lemon balm and confirmed receipt of 4 kg while asking Botanix to continue the standing order.",
+       "emails": [
+        "MSG-031",
+        "MSG-058"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": [
+      "The emails do not say how much seed or harvested lemon balm Botanix would have in inventory if Selssen were lost, or how soon Buyfon’s deliveries would be affected."
+     ]
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 24977,
+  "cachedTokens": 19202,
+  "outputTokens": 677,
+  "seconds": 23.18,
+  "error": null
+ },
+ {
+  "question": "Which plants did we run out of, and who couldn't buy them?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "Botanix ran out of chamomile (Rivermillblends and Roanwren), peppermint (Copperfinch and Greenflint), calendula (Dunefield), common sage (Cairnstudio), lemon balm (Hazelcourt), and holy basil (Birchloom).",
+   "steps": [
+    {
+     "finding": "Rivermillblends could not buy chamomile because Botanix had none left.",
+     "emails": [
+      "MSG-006"
+     ]
+    },
+    {
+     "finding": "Copperfinch could not place its regular peppermint order because it was sold out.",
+     "emails": [
+      "MSG-016"
+     ]
+    },
+    {
+     "finding": "Dunefield could not get calendula; every bag was spoken for.",
+     "emails": [
+      "MSG-022"
+     ]
+    },
+    {
+     "finding": "Cairnstudio could not order common sage because it was out of stock.",
+     "emails": [
+      "MSG-030"
+     ]
+    },
+    {
+     "finding": "Hazelcourt could not buy lemon balm and dropped it from its blend.",
+     "emails": [
+      "MSG-038"
+     ]
+    },
+    {
+     "finding": "Birchloom could not repeat its holy basil order because stock was empty.",
+     "emails": [
+      "MSG-041"
+     ]
+    },
+    {
+     "finding": "Roanwren could not reserve German chamomile because there was no stock.",
+     "emails": [
+      "MSG-044"
+     ]
+    },
+    {
+     "finding": "Greenflint could not buy peppermint; Botanix declined its peppermint line because none was left.",
+     "emails": [
+      "MSG-056"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": []
+  },
+  "calls": [
+   {
+    "name": "count_events",
+    "input": {
+     "by": "product",
+     "type": "no_stock"
+    },
+    "failed": false
+   },
+   {
+    "name": "events",
+    "input": {
+     "type": "no_stock",
+     "limit": 100
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-006",
+      "MSG-016",
+      "MSG-022",
+      "MSG-030",
+      "MSG-038",
+      "MSG-041",
+      "MSG-044",
+      "MSG-056"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "Botanix ran out of chamomile (Rivermillblends and Roanwren), peppermint (Copperfinch and Greenflint), calendula (Dunefield), common sage (Cairnstudio), lemon balm (Hazelcourt), and holy basil (Birchloom).",
+     "steps": [
+      {
+       "finding": "Rivermillblends could not buy chamomile because Botanix had none left.",
+       "emails": [
+        "MSG-006"
+       ]
+      },
+      {
+       "finding": "Copperfinch could not place its regular peppermint order because it was sold out.",
+       "emails": [
+        "MSG-016"
+       ]
+      },
+      {
+       "finding": "Dunefield could not get calendula; every bag was spoken for.",
+       "emails": [
+        "MSG-022"
+       ]
+      },
+      {
+       "finding": "Cairnstudio could not order common sage because it was out of stock.",
+       "emails": [
+        "MSG-030"
+       ]
+      },
+      {
+       "finding": "Hazelcourt could not buy lemon balm and dropped it from its blend.",
+       "emails": [
+        "MSG-038"
+       ]
+      },
+      {
+       "finding": "Birchloom could not repeat its holy basil order because stock was empty.",
+       "emails": [
+        "MSG-041"
+       ]
+      },
+      {
+       "finding": "Roanwren could not reserve German chamomile because there was no stock.",
+       "emails": [
+        "MSG-044"
+       ]
+      },
+      {
+       "finding": "Greenflint could not buy peppermint; Botanix declined its peppermint line because none was left.",
+       "emails": [
+        "MSG-056"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": []
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 7291,
+  "cachedTokens": 4286,
+  "outputTokens": 574,
+  "seconds": 21.648,
+  "error": null
+ },
+ {
+  "question": "When will Shannel's Centella be ready, and is 5 kg guaranteed?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "Shannel’s Centella is expected to be ready on 20 April. The 5 kg is not guaranteed: Steph is only aiming for the full 5 kg, and the request itself was an ideal trial quantity.",
+   "steps": [
+    {
+     "finding": "Shannel ideally wanted 5 kg for the trial; this was a desired amount, not a confirmed supply.",
+     "emails": [
+      "MSG-060"
+     ]
+    },
+    {
+     "finding": "Steph reported that Centella would be ready on 20 April, while saying he was aiming for the full 5 kg.",
+     "emails": [
+      "MSG-065"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": []
+  },
+  "calls": [
+   {
+    "name": "find",
+    "input": {
+     "name": "Shannel"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "organization:shannel"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "project:centella project"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-060",
+      "MSG-061",
+      "MSG-065"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "Shannel’s Centella is expected to be ready on 20 April. The 5 kg is not guaranteed: Steph is only aiming for the full 5 kg, and the request itself was an ideal trial quantity.",
+     "steps": [
+      {
+       "finding": "Shannel ideally wanted 5 kg for the trial; this was a desired amount, not a confirmed supply.",
+       "emails": [
+        "MSG-060"
+       ]
+      },
+      {
+       "finding": "Steph reported that Centella would be ready on 20 April, while saying he was aiming for the full 5 kg.",
+       "emails": [
+        "MSG-065"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": []
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 8084,
+  "cachedTokens": 5743,
+  "outputTokens": 230,
+  "seconds": 10.866,
+  "error": null
+ },
+ {
+  "question": "How much lemon balm is left each month after Buyfon's order?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "On the planning figures, about 2 kg of fresh lemon balm is left each month: 600 seeds are expected to yield 6 kg, and Buyfon takes 4 kg. This is an estimate, not a confirmed monthly surplus.",
+   "steps": [
+    {
+     "finding": "Botanix requested a fixed monthly delivery of 600 lemon balm seeds, and Selssen confirmed that quantity for January and the following month.",
+     "emails": [
+      "MSG-002",
+      "MSG-005"
+     ]
+    },
+    {
+     "finding": "Botanix’s planning yield is 1 kg of saleable fresh lemon balm per 100 seeds sown; 600 seeds therefore imply an estimated 6 kg.",
+     "emails": [
+      "MSG-018"
+     ]
+    },
+    {
+     "finding": "Buyfon’s standing monthly order is 4 kg of fresh lemon balm.",
+     "emails": [
+      "MSG-031",
+      "MSG-032"
+     ]
+    },
+    {
+     "finding": "Subtracting the 4 kg monthly order from the estimated 6 kg yield leaves an estimated 2 kg per month.",
+     "emails": [
+      "MSG-018",
+      "MSG-031"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": [
+    "The emails give a planning yield estimate, not a confirmation that 600 seeds are sown and yield exactly 6 kg of saleable fresh lemon balm each month."
+   ]
+  },
+  "calls": [
+   {
+    "name": "find",
+    "input": {
+     "name": "Buyfon"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "organization:buyfon"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "product:lemon balm fresh"
+    },
+    "failed": false
+   },
+   {
+    "name": "find",
+    "input": {
+     "name": "lemon balm"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "product:lemon balm"
+    },
+    "failed": false
+   },
+   {
+    "name": "find",
+    "input": {
+     "name": "Botanix"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "organization:botanix"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-018",
+      "MSG-036",
+      "MSG-031",
+      "MSG-032"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "product:lemon balm seeds"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-002",
+      "MSG-005",
+      "MSG-052",
+      "MSG-057",
+      "MSG-058"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "On the planning figures, about 2 kg of fresh lemon balm is left each month: 600 seeds are expected to yield 6 kg, and Buyfon takes 4 kg. This is an estimate, not a confirmed monthly surplus.",
+     "steps": [
+      {
+       "finding": "Botanix requested a fixed monthly delivery of 600 lemon balm seeds, and Selssen confirmed that quantity for January and the following month.",
+       "emails": [
+        "MSG-002",
+        "MSG-005"
+       ]
+      },
+      {
+       "finding": "Botanix’s planning yield is 1 kg of saleable fresh lemon balm per 100 seeds sown; 600 seeds therefore imply an estimated 6 kg.",
+       "emails": [
+        "MSG-018"
+       ]
+      },
+      {
+       "finding": "Buyfon’s standing monthly order is 4 kg of fresh lemon balm.",
+       "emails": [
+        "MSG-031",
+        "MSG-032"
+       ]
+      },
+      {
+       "finding": "Subtracting the 4 kg monthly order from the estimated 6 kg yield leaves an estimated 2 kg per month.",
+       "emails": [
+        "MSG-018",
+        "MSG-031"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": [
+      "The emails give a planning yield estimate, not a confirmation that 600 seeds are sown and yield exactly 6 kg of saleable fresh lemon balm each month."
+     ]
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 39489,
+  "cachedTokens": 32853,
+  "outputTokens": 858,
+  "seconds": 42.452,
+  "error": null
+ },
+ {
+  "question": "What problems did customers have with lemon balm?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "Customers reported two problems with lemon balm: deliveries arrived late (including one the day after the agreed day and another at 4 p.m. instead of in the morning), and Botanix had no stock available, forcing a customer to drop it from a blend.",
+   "steps": [
+    {
+     "finding": "Willowarch said lemon balm arrived the day after the agreed delivery day, leaving staff waiting for the delivery.",
+     "emails": [
+      "MSG-020"
+     ]
+    },
+    {
+     "finding": "Hazelcourt said Botanix had no lemon balm in stock, so it had to remove it from a new blend.",
+     "emails": [
+      "MSG-038"
+     ]
+    },
+    {
+     "finding": "Fernwharf said the lemon balm arrived at 4 p.m. despite an agreed morning delivery, leaving the team waiting for a shift.",
+     "emails": [
+      "MSG-050"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": []
+  },
+  "calls": [
+   {
+    "name": "find",
+    "input": {
+     "name": "lemon balm"
+    },
+    "failed": false
+   },
+   {
+    "name": "count_events",
+    "input": {
+     "by": "type",
+     "complaint": true,
+     "about": "product:lemon balm"
+    },
+    "failed": false
+   },
+   {
+    "name": "events",
+    "input": {
+     "complaint": true,
+     "about": "product:lemon balm",
+     "limit": 30
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-020",
+      "MSG-038",
+      "MSG-050"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "Customers reported two problems with lemon balm: deliveries arrived late (including one the day after the agreed day and another at 4 p.m. instead of in the morning), and Botanix had no stock available, forcing a customer to drop it from a blend.",
+     "steps": [
+      {
+       "finding": "Willowarch said lemon balm arrived the day after the agreed delivery day, leaving staff waiting for the delivery.",
+       "emails": [
+        "MSG-020"
+       ]
+      },
+      {
+       "finding": "Hazelcourt said Botanix had no lemon balm in stock, so it had to remove it from a new blend.",
+       "emails": [
+        "MSG-038"
+       ]
+      },
+      {
+       "finding": "Fernwharf said the lemon balm arrived at 4 p.m. despite an agreed morning delivery, leaving the team waiting for a shift.",
+       "emails": [
+        "MSG-050"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": []
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 6888,
+  "cachedTokens": 4959,
+  "outputTokens": 295,
+  "seconds": 10.375,
+  "error": null
+ },
+ {
+  "question": "If Michael leaves, which contacts are affected?",
+  "answer": {
+   "status": "answered",
+   "conclusion": "The contacts directly affected by Michael’s departure would be the people who correspond with him: Liv (Selssen), Theo (Rivermillblends), Ivo (Northquaymixing), Raul (Elmglass), Omar (Dunefield), Luc (Morningkiln), Remy (Ochreleaf), Ari (Fenlight), Luis (Redbridgebotanicals), Ruth (Birchloom), Lia (Indigofold), Aude (Brookspire), Lev (Thistledown Works), Clem (Millstoneatelier), Ravi (Reedwick), Mina (Quietorchard), and Lee (Courier), plus Botanix colleagues Steph and Diego. The emails show ongoing supplier coordination with Liv, customer orders/issues and enquiries with the named customers, pickup coordination with Lee, and internal coordination with Steph and Diego.",
+   "steps": [
+    {
+     "finding": "Michael coordinates lemon-balm seed call-offs with Liv at Selssen; Theo at Rivermillblends also contacts him about chamomile availability.",
+     "emails": [
+      "MSG-002",
+      "MSG-005",
+      "MSG-006"
+     ]
+    },
+    {
+     "finding": "Ivo (Northquaymixing), Raul (Elmglass), Omar (Dunefield), and Luc (Morningkiln) contact Michael about deliveries, quality, or stock/orders.",
+     "emails": [
+      "MSG-013",
+      "MSG-019",
+      "MSG-022",
+      "MSG-029"
+     ]
+    },
+    {
+     "finding": "Remy (Ochreleaf), Ari (Fenlight), and Luis (Redbridgebotanicals) contact Michael about packaging, a product-sheet response, and a delayed delivery.",
+     "emails": [
+      "MSG-033",
+      "MSG-037",
+      "MSG-039"
+     ]
+    },
+    {
+     "finding": "Ruth (Birchloom), Lia (Indigofold), Aude (Brookspire), Lev (Thistledown Works), Clem (Millstoneatelier), Ravi (Reedwick), and Mina (Quietorchard) contact Michael about orders, packaging, quality, replies, or delivery.",
+     "emails": [
+      "MSG-041",
+      "MSG-043",
+      "MSG-045",
+      "MSG-049",
+      "MSG-053",
+      "MSG-055",
+      "MSG-059"
+     ]
+    },
+    {
+     "finding": "Lee at the courier coordinates a Botanix pickup with Michael; Botanix colleagues Steph and Diego also include Michael in internal work coordination.",
+     "emails": [
+      "MSG-068",
+      "MSG-069",
+      "MSG-070",
+      "MSG-063",
+      "MSG-064"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": []
+  },
+  "calls": [
+   {
+    "name": "find",
+    "input": {
+     "name": "Michael"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "person:michael@botanix.example"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-002",
+      "MSG-005",
+      "MSG-006",
+      "MSG-013",
+      "MSG-019",
+      "MSG-022",
+      "MSG-029",
+      "MSG-033",
+      "MSG-037",
+      "MSG-039"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-041",
+      "MSG-043",
+      "MSG-045",
+      "MSG-049",
+      "MSG-053",
+      "MSG-055",
+      "MSG-059",
+      "MSG-063",
+      "MSG-064",
+      "MSG-068"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-069",
+      "MSG-070",
+      "MSG-051",
+      "MSG-052"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "answered",
+     "conclusion": "The contacts directly affected by Michael’s departure would be the people who correspond with him: Liv (Selssen), Theo (Rivermillblends), Ivo (Northquaymixing), Raul (Elmglass), Omar (Dunefield), Luc (Morningkiln), Remy (Ochreleaf), Ari (Fenlight), Luis (Redbridgebotanicals), Ruth (Birchloom), Lia (Indigofold), Aude (Brookspire), Lev (Thistledown Works), Clem (Millstoneatelier), Ravi (Reedwick), Mina (Quietorchard), and Lee (Courier), plus Botanix colleagues Steph and Diego. The emails show ongoing supplier coordination with Liv, customer orders/issues and enquiries with the named customers, pickup coordination with Lee, and internal coordination with Steph and Diego.",
+     "steps": [
+      {
+       "finding": "Michael coordinates lemon-balm seed call-offs with Liv at Selssen; Theo at Rivermillblends also contacts him about chamomile availability.",
+       "emails": [
+        "MSG-002",
+        "MSG-005",
+        "MSG-006"
+       ]
+      },
+      {
+       "finding": "Ivo (Northquaymixing), Raul (Elmglass), Omar (Dunefield), and Luc (Morningkiln) contact Michael about deliveries, quality, or stock/orders.",
+       "emails": [
+        "MSG-013",
+        "MSG-019",
+        "MSG-022",
+        "MSG-029"
+       ]
+      },
+      {
+       "finding": "Remy (Ochreleaf), Ari (Fenlight), and Luis (Redbridgebotanicals) contact Michael about packaging, a product-sheet response, and a delayed delivery.",
+       "emails": [
+        "MSG-033",
+        "MSG-037",
+        "MSG-039"
+       ]
+      },
+      {
+       "finding": "Ruth (Birchloom), Lia (Indigofold), Aude (Brookspire), Lev (Thistledown Works), Clem (Millstoneatelier), Ravi (Reedwick), and Mina (Quietorchard) contact Michael about orders, packaging, quality, replies, or delivery.",
+       "emails": [
+        "MSG-041",
+        "MSG-043",
+        "MSG-045",
+        "MSG-049",
+        "MSG-053",
+        "MSG-055",
+        "MSG-059"
+       ]
+      },
+      {
+       "finding": "Lee at the courier coordinates a Botanix pickup with Michael; Botanix colleagues Steph and Diego also include Michael in internal work coordination.",
+       "emails": [
+        "MSG-068",
+        "MSG-069",
+        "MSG-070",
+        "MSG-063",
+        "MSG-064"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": []
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 27113,
+  "cachedTokens": 20711,
+  "outputTokens": 1065,
+  "seconds": 30.285,
+  "error": null
+ },
+ {
+  "question": "Why was Brindleworks' peppermint late?",
+  "answer": {
+   "status": "no_answer",
+   "conclusion": "The emails confirm that Brindleworks’ peppermint arrived Friday afternoon despite being promised before the Friday morning trial, but they do not explain why it was late.",
+   "steps": [
+    {
+     "finding": "Brindleworks reported that the peppermint arrived that afternoon, after the promised time for its Friday morning trial.",
+     "emails": [
+      "MSG-001"
+     ]
+    }
+   ],
+   "conflicts": [],
+   "missing": [
+    "The reason for the delay."
+   ]
+  },
+  "calls": [
+   {
+    "name": "find",
+    "input": {
+     "name": "Brindleworks"
+    },
+    "failed": false
+   },
+   {
+    "name": "connections",
+    "input": {
+     "id": "organization:brindleworks"
+    },
+    "failed": false
+   },
+   {
+    "name": "find",
+    "input": {
+     "name": "peppermint"
+    },
+    "failed": false
+   },
+   {
+    "name": "events",
+    "input": {
+     "type": "late_delivery",
+     "about": "product:peppermint"
+    },
+    "failed": false
+   },
+   {
+    "name": "read_emails",
+    "input": {
+     "ids": [
+      "MSG-001"
+     ]
+    },
+    "failed": false
+   },
+   {
+    "name": "submit_answer",
+    "input": {
+     "status": "no_answer",
+     "conclusion": "The emails confirm that Brindleworks’ peppermint arrived Friday afternoon despite being promised before the Friday morning trial, but they do not explain why it was late.",
+     "steps": [
+      {
+       "finding": "Brindleworks reported that the peppermint arrived that afternoon, after the promised time for its Friday morning trial.",
+       "emails": [
+        "MSG-001"
+       ]
+      }
+     ],
+     "conflicts": [],
+     "missing": [
+      "The reason for the delay."
+     ]
+    },
+    "failed": false
+   }
+  ],
+  "inputTokens": 8562,
+  "cachedTokens": 6741,
+  "outputTokens": 244,
+  "seconds": 15.606,
+  "error": null
+ }
+]

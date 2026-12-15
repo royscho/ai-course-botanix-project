@@ -1,10 +1,14 @@
-import { ask } from "./ask.ts";
+import { rm } from "node:fs/promises";
+import { ask, copyAgent } from "./ask.ts";
+import { loadInput } from "./large.ts";
 
 // npm run ask -- "Who runs the Centella project?"   asks the agent, using the real model
 const questions = process.argv.slice(2);
 if (questions.length === 0) throw new Error('Ask with: npm run ask -- "question"');
 
-for (const { question, answer, calls, inputTokens, cachedTokens, outputTokens, seconds, error } of await ask(questions)) {
+const root = await copyAgent(await loadInput());
+const rows = await ask(questions, { root }).finally(() => rm(root, { recursive: true, force: true }));
+for (const { question, answer, calls, inputTokens, cachedTokens, outputTokens, seconds, error } of rows) {
   console.log(`\n${question}`);
   if (error) {
     process.exitCode = 1;
