@@ -54,7 +54,12 @@ export function graphTools(graph: Graph, dataset: Dataset) {
     return { total: found.length, shown: matches.length, matches };
   }
 
-  function connections({ id, type, limit = 30 }: { id: string; type?: string; limit?: number }) {
+  /** The agent often writes "PU-317" or "MSG-071", as the emails do, without the kind in front. */
+  const fullId = (id: string) =>
+    [id, `reference:${id.toUpperCase()}`, `email:${id.toUpperCase()}`].find((candidate) => nodes.has(candidate)) ?? id;
+
+  function connections({ id: written, type, limit = 30 }: { id: string; type?: string; limit?: number }) {
+    const id = fullId(written);
     if (!nodes.has(id)) return unknownId(id);
     const related = of(id).filter((relation) => !type || relation.type === type);
     const lines = new Map<string, ReturnType<typeof line>>();
@@ -104,7 +109,8 @@ export function graphTools(graph: Graph, dataset: Dataset) {
   const targets = (event: Node, type: string) => of(event.id).filter((r) => r.type === type && r.from === event.id).map(({ to }) => to);
   const emailOf = (event: Node) => event.id.replace(/^event:|-\d+$/g, "");
 
-  function events({ limit = 30, ...filter }: EventFilter) {
+  function events({ limit = 30, about: written, ...rest }: EventFilter) {
+    const filter = { ...rest, about: written && fullId(written) };
     if (filter.about && !nodes.has(filter.about)) return unknownId(filter.about);
     const found = select(filter);
     const shown = found.slice(0, limit).map((event) => ({
@@ -117,13 +123,14 @@ export function graphTools(graph: Graph, dataset: Dataset) {
       about: targets(event, "about").map((id) => nodes.get(id)!.name).sort(),
       people: targets(event, "involves").map((id) => label(id).name),
       reportedBy: targets(event, "reported_by").map((id) => nodes.get(id)!.name)[0] ?? null,
-      references: targets(event, "has_reference").map((id) => nodes.get(id)!.name),
+      references: targets(event, "has_reference"),
       emails: [emailOf(event)],
     }));
     return { status: "ok" as const, total: found.length, shown: shown.length, events: shown };
   }
 
-  function countEvents({ by, ...filter }: EventFilter & { by: "type" | "product" | "organization" }) {
+  function countEvents({ by, about: written, ...rest }: EventFilter & { by: "type" | "product" | "organization" }) {
+    const filter = { ...rest, about: written && fullId(written) };
     if (filter.about && !nodes.has(filter.about)) return unknownId(filter.about);
     const groups = new Map<string, Set<string>>();
     const found = select(filter);

@@ -92,3 +92,17 @@ Results (2026-12-15, 56 real emails, 10 questions x 3, same model and reasoning;
 5,600 emails, mostly made up, 5 questions once: 5 of 5 right, 25.7K tokens in on average. All emails in one call would be about 400K (estimate).
 
 Improvements (same 10 questions x 3): shorter tool results, several lookups at once, complaints counted per email, and a rule to name customers. Right 29 -> 30 of 30, tokens in per question 11.9K -> 9.2K on average (goal was under 9K), still 20 s. Q4, Q7, Q9 and Q10 got cheaper, Q5 went from 7.7K to 13.3K. Reading all emails in one call stays cheaper at this size (6.2K) but was right 22 of 30 times.
+
+After fixing a bug that sent right answers back (an email ID at the start of a line did not count as seen), Q5 costs 4.4K tokens, 3 of 3 right.
+
+From how many emails is the graph cheaper per question? Same five questions, made-up emails added:
+
+| Emails | Graph, tokens in | All emails, tokens in |
+|---|---|---|
+| 56 | 10.6K (15 runs) | 6.2K |
+| 120 | 8.4K (5 runs) | 12.1K |
+| 240 | 11.3K (5 runs) | 23.0K |
+
+- All emails costs about 1.1K plus 91 per email. The graph stays around 10K, so they meet at about 100 emails (80 to 110).
+- Building the graph costs about 1.9K tokens per email, once. With 1,000 emails it is paid back after about 25 questions, with 240 after about 40 (calculated). Cached tokens are counted in full.
+- At 120 emails Q2 was wrong: the agent asked for `PU-317`, the tool only knew `reference:PU-317`, and it gave up. Both work now; not rerun yet.

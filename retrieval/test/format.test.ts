@@ -64,3 +64,12 @@ test("complaints are counted in emails, so one email with two problems is one co
   assert.match(text, /^30 emails/);
   assert.match(text, /^late_delivery: 11 \|/m);
 });
+
+test("a booking or email number works as an ID, and events show the full ID of the booking", () => {
+  const body = (text: string) => text.split("\n").slice(1);
+  assert.deepEqual(body(connectionsText(tools, { ids: ["PU-317"] })), body(connectionsText(tools, { ids: ["reference:PU-317"] })));
+  assert.deepEqual(body(connectionsText(tools, { ids: ["MSG-071"] })), body(connectionsText(tools, { ids: ["email:MSG-071"] })));
+  assert.equal(eventsText(tools, { about: "pu-317" }), eventsText(tools, { about: "reference:PU-317" }));
+  assert.match(eventsText(tools, { about: "organization:alderhouse" }), /reference:PU-317/);
+  assert.match(connectionsText(tools, { ids: ["PU-999"] }), /There is no PU-999/);
+});
