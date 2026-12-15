@@ -30,7 +30,8 @@ export async function askWithAllEmails(question: string, { emails }: Dataset, mo
     });
     const answer: Answer = await result.output;
     const { inputTokens = 0, outputTokens = 0, inputTokenDetails } = await result.usage;
-    const problems = checkAnswer(answer, emails.map(({ id }) => id));
+    // One call cannot be questioned and answer again.
+    const problems = checkAnswer(answer, emails.map(({ id }) => id), true);
     return {
       ...row,
       answer: problems.length === 0 ? answer : null,

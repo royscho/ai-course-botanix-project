@@ -33,3 +33,9 @@ test("no_answer needs no emails, but must say what is missing", () => {
   assert.deepEqual(checkAnswer(answer({ status: "no_answer", steps: [], missing: ["The cause of the delay"] }), []), []);
   assert.equal(checkAnswer(answer({ status: "no_answer", steps: [] }), []).length, 1);
 });
+
+test("an answer that also lists something missing is questioned once", () => {
+  const partly = answer({ missing: ["The cause of the delay"] });
+  assert.match(checkAnswer(partly, ["MSG-061"])[0], /no_answer/);
+  assert.deepEqual(checkAnswer(partly, ["MSG-061"], true), []);
+});

@@ -75,3 +75,14 @@ test("emails at the start of a result line count as seen", async (t) => {
   assert.equal(row.error, null);
   assert.deepEqual(row.answer, answer);
 });
+
+test("an answer with something missing comes back once, and is accepted when the agent keeps it", async (t) => {
+  const kept = { ...steph, missing: ["When Steph started."] };
+  const { row } = await askFake(t, [
+    { name: "connections", input: { ids: ["project:centella project for shannel"] } },
+    { name: "submit_answer", input: kept },
+    { name: "submit_answer", input: kept },
+  ]);
+  assert.deepEqual(row.calls.map(({ name, failed }) => [name, failed]), [["connections", false], ["submit_answer", true], ["submit_answer", false]]);
+  assert.deepEqual(row.answer, kept);
+});

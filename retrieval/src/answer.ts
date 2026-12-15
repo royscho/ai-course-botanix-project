@@ -15,8 +15,11 @@ export const answerSchema = z.object({
 });
 export type Answer = z.infer<typeof answerSchema>;
 
-/** What is wrong with an answer, given the emails the tools returned. An empty list means it may be sent. */
-export function checkAnswer({ status, steps, conflicts, missing }: Answer, seen: string[]) {
+/**
+ * What is wrong with an answer, given the emails the tools returned. An empty list means it may be sent.
+ * `questioned`: the agent was already asked whether the missing part is the question itself.
+ */
+export function checkAnswer({ status, steps, conflicts, missing }: Answer, seen: string[], questioned = false) {
   const problems: string[] = [];
   const cited = new Set([...steps, ...conflicts].flatMap(({ emails }) => emails));
   const unseen = [...cited].filter((id) => !seen.includes(id));
@@ -24,5 +27,8 @@ export function checkAnswer({ status, steps, conflicts, missing }: Answer, seen:
   if (steps.some(({ emails }) => emails.length === 0)) problems.push("Every step needs at least one email that proves it.");
   if (status === "answered" && steps.length === 0) problems.push("An answer needs at least one step with its emails.");
   if (status === "no_answer" && missing.length === 0) problems.push("Say in missing what the emails do not tell.");
+  if (status === "answered" && missing.length > 0 && !questioned && problems.length === 0) {
+    problems.push("You say something is missing. If that is the very thing the question asks for, submit no_answer. If the question is answered and only a detail is missing, submit the same answer again. Do not search again.");
+  }
   return problems;
 }
