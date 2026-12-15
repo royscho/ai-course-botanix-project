@@ -1,0 +1,42 @@
+{
+  "key": "b2ac4f83d784bcc7eabca99b8054e181961e34aa8125f5e8da2fd4681ca497d1",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "ari@fenlight",
+          "role": "customer",
+          "quote": "ari@fenlight.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "no_reply",
+          "complaint": true,
+          "summary": "The sender says nobody answered either of their two messages asking for the product sheet.",
+          "date": null,
+          "organizations": [
+            "ari@fenlight",
+            "botanix"
+          ],
+          "products": [],
+          "people": [
+            "Michael"
+          ],
+          "cause": null,
+          "quote": "Nobody has answered either message."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1424,
+    "outputTokens": 341
+  }
+}

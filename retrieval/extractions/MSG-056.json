@@ -1,0 +1,46 @@
+{
+  "key": "9a304cd805867eb1719085e1d1871284894fb03c4b92a12cdd034e601a73d87f",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Greenflint",
+          "role": "customer",
+          "quote": "rosa@greenflint.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "no_stock",
+          "complaint": true,
+          "summary": "Greenflint reports that Botanix had no peppermint left to sell, so it declined their whole peppermint line.",
+          "date": null,
+          "organizations": [
+            "Greenflint",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "peppermint",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "your team declined our whole peppermint line because there wasn't any left to sell."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1431,
+    "outputTokens": 282
+  }
+}

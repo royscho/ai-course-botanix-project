@@ -1,0 +1,59 @@
+{
+  "key": "c26b49d8156d08ddc1db63708ba720e35a3bfb8b3e29cb5d2f9316e73ce5a912",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Claybrook",
+          "role": "customer",
+          "quote": "ben@claybrook.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "Botanix’s van missed the booked unloading slot for calendula and arrived in the afternoon.",
+          "date": null,
+          "organizations": [
+            "Claybrook",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "calendula",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "your van missed the unloading slot we booked for the calendula and didn't get here until the afternoon."
+        },
+        {
+          "type": "billing",
+          "complaint": true,
+          "summary": "The sender is unhappy about having to pay for a second dock slot.",
+          "date": null,
+          "organizations": [
+            "Claybrook"
+          ],
+          "products": [],
+          "people": [],
+          "cause": null,
+          "quote": "I'm unhappy about having to pay for a second dock slot."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1428,
+    "outputTokens": 432
+  }
+}

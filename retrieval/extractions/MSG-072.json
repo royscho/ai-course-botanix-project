@@ -1,0 +1,45 @@
+{
+  "key": "1bd95f75bbf3bcd2cf77f11b6cb2b4decf00b16508b25cf2f334845513c3a6a2",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Alder House",
+          "role": "customer",
+          "quote": "just arrived here at Alder House"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "delivery",
+          "complaint": false,
+          "summary": "The sage arrived at Alder House.",
+          "date": null,
+          "organizations": [
+            "Alder House"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "sage",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "the sage just arrived here at Alder House"
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1511,
+    "outputTokens": 279
+  }
+}

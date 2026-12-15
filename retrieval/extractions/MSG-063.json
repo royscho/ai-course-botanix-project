@@ -1,0 +1,70 @@
+{
+  "key": "e29706fe8a6e63e756fd031d8b09dec6aa949361a2f28bb5572be8bb981a949a",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "I'm on the Centella plants for Shannel today."
+        },
+        {
+          "name": "Shannel",
+          "role": "customer",
+          "quote": "I'm on the Centella plants for Shannel today."
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "other",
+          "complaint": false,
+          "summary": "Steph asks someone to help with the trimmings after lunch.",
+          "date": "2020-04-01",
+          "organizations": [
+            "Botanix",
+            "Shannel"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "Centella plants",
+              "form": null
+            }
+          ],
+          "people": [
+            "Steph"
+          ],
+          "cause": null,
+          "quote": "Could someone give me a hand with the trimmings after lunch?"
+        },
+        {
+          "type": "other",
+          "complaint": false,
+          "summary": "Steph plans to leave a second set of shears by the bed.",
+          "date": "2020-04-01",
+          "organizations": [
+            "Botanix",
+            "Shannel"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "Centella plants",
+              "form": null
+            }
+          ],
+          "people": [
+            "Steph"
+          ],
+          "cause": null,
+          "quote": "I'll leave a second set of shears by the bed."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1455,
+    "outputTokens": 537
+  }
+}

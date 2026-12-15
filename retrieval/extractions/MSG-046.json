@@ -1,0 +1,42 @@
+{
+  "key": "45e1eb991429c4ba9b477ec178fcda408c973d74dcadb8ce5c2b867144a56d80",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "maplequill",
+          "role": "customer",
+          "quote": "sam@maplequill.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "billing",
+          "complaint": true,
+          "summary": "Maplequill reports that the same freight charge appears twice on its invoice and says it will hold payment until the charge is corrected.",
+          "date": null,
+          "organizations": [
+            "maplequill",
+            "botanix"
+          ],
+          "products": [],
+          "people": [
+            "Anna"
+          ],
+          "cause": null,
+          "quote": "the same freight charge appears twice on our invoice. We're unhappy about the overcharge and will hold payment until you correct it."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1422,
+    "outputTokens": 259
+  }
+}

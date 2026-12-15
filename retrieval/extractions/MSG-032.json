@@ -1,0 +1,67 @@
+{
+  "key": "a3771d42bb2a21d705f9b80f3f49056b21f7445280e975d589aaa69f2d84a8c0",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Buyfon",
+          "role": "customer",
+          "quote": "ellis@buyfon.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "gerald@botanix.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "buys",
+          "subject": {
+            "kind": "organization",
+            "name": "Buyfon",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "fresh"
+          },
+          "amount": {
+            "value": 4,
+            "unit": "kg"
+          },
+          "period": "February",
+          "date": null,
+          "certainty": "stated",
+          "quote": "Please keep the same quantity for February."
+        }
+      ],
+      "events": [
+        {
+          "type": "delivery",
+          "complaint": false,
+          "summary": "Buyfon says the full 4 kg has arrived and been weighed.",
+          "date": null,
+          "organizations": [
+            "Buyfon"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": "fresh"
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "Received and weighed. The full 4 kg is here."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1523,
+    "outputTokens": 498
+  }
+}

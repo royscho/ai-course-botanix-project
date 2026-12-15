@@ -1,0 +1,89 @@
+{
+  "key": "ec429647e327c2c7be0ce51dc1d97f9617dd139216b49a446cdbce7a08768824",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Selssen",
+          "role": "supplier",
+          "quote": "Our driver delivered the January envelope this morning"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "delivered the January envelope"
+        }
+      ],
+      "facts": [
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Selssen",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "seeds"
+          },
+          "amount": {
+            "value": 600,
+            "unit": "seeds"
+          },
+          "period": "January envelope",
+          "date": "2020-01-06",
+          "certainty": "stated",
+          "quote": "Our driver delivered the January envelope this morning, 600 lemon balm seeds on slip S-101."
+        },
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Selssen",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "seeds"
+          },
+          "amount": {
+            "value": 600,
+            "unit": "seeds"
+          },
+          "period": "next month",
+          "date": null,
+          "certainty": "stated",
+          "quote": "The same quantity is booked for next month."
+        }
+      ],
+      "events": [
+        {
+          "type": "delivery",
+          "complaint": false,
+          "summary": "Selssen's driver delivered the January envelope of 600 lemon balm seeds.",
+          "date": "2020-01-06",
+          "organizations": [
+            "Selssen",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": "seeds"
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "Our driver delivered the January envelope this morning, 600 lemon balm seeds on slip S-101."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1545,
+    "outputTokens": 647
+  }
+}

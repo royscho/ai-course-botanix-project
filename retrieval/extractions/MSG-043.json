@@ -1,0 +1,41 @@
+{
+  "key": "613613c0bbde39907b244d0eed877a7526fb2a0c227c506177fc489812f71cf6",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "indigofold",
+          "role": "customer",
+          "quote": "lia@indigofold.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "packaging",
+          "complaint": true,
+          "summary": "Two tubs opened inside the carton during the journey, and contents spilled.",
+          "date": null,
+          "organizations": [
+            "indigofold"
+          ],
+          "products": [],
+          "people": [
+            "Michael"
+          ],
+          "cause": null,
+          "quote": "two tubs opened inside the carton on the journey here. The lids need securing properly. We're asking for a credit for the contents that spilled."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1426,
+    "outputTokens": 408
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "key": "ffd8068e5a21dd2e2dec6ab9c362d6a6ebb9dbd1c36684e349dd5d22e4507884",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Roanwren",
+          "role": "customer",
+          "quote": "nasim@roanwren.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "no_stock",
+          "complaint": true,
+          "summary": "Roanwren was told Botanix had no German chamomile in stock when Nasim called to reserve it.",
+          "date": null,
+          "organizations": [
+            "Roanwren",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "German chamomile",
+              "form": null
+            }
+          ],
+          "people": [
+            "Nasim"
+          ],
+          "cause": null,
+          "quote": "I called to reserve German chamomile and was told you had no stock at all."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1424,
+    "outputTokens": 169
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "key": "ce22ca60725a7cd0e86b1503c836e3ed304871609e93271b1d6ed85679569b94",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "gerald@botanix.example"
+        },
+        {
+          "name": "buyfon",
+          "role": "customer",
+          "quote": "ellis@buyfon.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Botanix",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "fresh"
+          },
+          "amount": {
+            "value": 4,
+            "unit": "kg"
+          },
+          "period": null,
+          "date": null,
+          "certainty": "stated",
+          "quote": "Yes, 4 kg received."
+        },
+        {
+          "type": "buys",
+          "subject": {
+            "kind": "organization",
+            "name": "buyfon",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "fresh"
+          },
+          "amount": null,
+          "period": "month",
+          "date": null,
+          "certainty": "stated",
+          "quote": "Please carry on with the standing monthly order."
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1509,
+    "outputTokens": 490
+  }
+}

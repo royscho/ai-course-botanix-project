@@ -1,0 +1,46 @@
+{
+  "key": "8cb26f703ce856f14eb61e191dd3d8db8d9edab822ebb764118c8177fc0e3ccc",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "redbridgebotanicals",
+          "role": "customer",
+          "quote": "luis@redbridgebotanicals.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "The chamomile arrived after the trial team had packed up, despite an agreed morning delivery.",
+          "date": null,
+          "organizations": [
+            "redbridgebotanicals",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "chamomile",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "The chamomile reached us at half past three, after the trial team had packed up. We'd agreed a morning delivery. I'm frustrated that we lost that session."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1430,
+    "outputTokens": 458
+  }
+}

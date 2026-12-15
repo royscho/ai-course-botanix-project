@@ -1,0 +1,46 @@
+{
+  "key": "f94c8b46c53e82f42036ef83eb0697f591201cdf93a3cdf5f69646adbb07b51c",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "millstoneatelier",
+          "role": "customer",
+          "quote": "clem@millstoneatelier.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "uneven_quality",
+          "complaint": true,
+          "summary": "The calendula colour varies between two bags, making it difficult to match the batches.",
+          "date": null,
+          "organizations": [
+            "millstoneatelier",
+            "botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "calendula",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "The colour of the calendula varies so much between these two bags that we can't get the batches to match."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1433,
+    "outputTokens": 259
+  }
+}

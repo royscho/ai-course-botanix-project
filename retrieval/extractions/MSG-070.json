@@ -1,0 +1,54 @@
+{
+  "key": "c18225a7510cb0bae4da82f5efb2c8cc970c2623e420e7ea5813013af48c5f54",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "Botanix"
+        },
+        {
+          "name": "courier",
+          "role": "courier",
+          "quote": "lee@courier.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "pickup",
+          "complaint": false,
+          "summary": "The van left Botanix at noon.",
+          "date": "2020-03-31",
+          "organizations": [
+            "Botanix",
+            "courier"
+          ],
+          "products": [],
+          "people": [],
+          "cause": null,
+          "quote": "our van left Botanix at noon today."
+        },
+        {
+          "type": "pickup",
+          "complaint": false,
+          "summary": "The courier said it would return Wednesday morning if there was anything else to collect.",
+          "date": "2020-04-01",
+          "organizations": [
+            "Botanix",
+            "courier"
+          ],
+          "products": [],
+          "people": [],
+          "cause": null,
+          "quote": "We'll be back on Wednesday morning if there's anything else to collect."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1616,
+    "outputTokens": 442
+  }
+}

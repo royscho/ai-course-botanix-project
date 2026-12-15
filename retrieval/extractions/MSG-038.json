@@ -1,0 +1,46 @@
+{
+  "key": "ef934f16f250306be91f3eada6ad9c5d1ccee59f1c4ca0b4ddec578f7817aff3",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Hazelcourt",
+          "role": "customer",
+          "quote": "joan@hazelcourt.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "no_stock",
+          "complaint": true,
+          "summary": "Hazelcourt says Botanix had no lemon balm in stock to sell, so it dropped the lemon balm from its new blend.",
+          "date": null,
+          "organizations": [
+            "Hazelcourt",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "we had to drop the lemon balm from our new blend because you had no stock to sell us."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1431,
+    "outputTokens": 323
+  }
+}

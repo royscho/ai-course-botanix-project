@@ -1,0 +1,47 @@
+{
+  "key": "691412d6ee499ad85f464258fab9138f2cb967a8433dd0469b3046357c4798dc",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Selssen",
+          "role": "supplier",
+          "quote": "liv@selssen.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Selssen",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "seeds"
+          },
+          "amount": {
+            "value": 600,
+            "unit": "seeds"
+          },
+          "period": null,
+          "date": null,
+          "certainty": "stated",
+          "quote": "I have the signed delivery slip S-154 for all 600 lemon balm seeds."
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1518,
+    "outputTokens": 627
+  }
+}

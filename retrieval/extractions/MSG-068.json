@@ -1,0 +1,41 @@
+{
+  "key": "63fbfe933900f63ff0cfa413d0bf61b00494c8fd8d3f4c33a886948512b6d484",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "at Botanix"
+        },
+        {
+          "name": "courier",
+          "role": "courier",
+          "quote": "lee@courier.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "pickup_change",
+          "complaint": false,
+          "summary": "The pickup is requested to move from 3 pm to noon this week.",
+          "date": "2020-03-31",
+          "organizations": [
+            "Botanix"
+          ],
+          "products": [],
+          "people": [
+            "Michael"
+          ],
+          "cause": "The sender needs the van back at the depot earlier than usual.",
+          "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1433,
+    "outputTokens": 360
+  }
+}

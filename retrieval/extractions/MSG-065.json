@@ -1,0 +1,65 @@
+{
+  "key": "e64b7916078136348d9be207138c8b6c59b988a09a350e64d21d2d067b6d8268",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "adam@botanix.example"
+        },
+        {
+          "name": "Shannel",
+          "role": "customer",
+          "quote": "I'll put the date in your notes for Shannel."
+        }
+      ],
+      "facts": [
+        {
+          "type": "project_delivers",
+          "subject": {
+            "kind": "project",
+            "name": "Centella project",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "Centella",
+            "form": null
+          },
+          "amount": null,
+          "period": null,
+          "date": "2020-04-20",
+          "certainty": "stated",
+          "quote": "The Centella will be ready on 20 April."
+        },
+        {
+          "type": "project_delivers",
+          "subject": {
+            "kind": "project",
+            "name": "Centella project",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "Centella",
+            "form": null
+          },
+          "amount": {
+            "value": 5,
+            "unit": "kg"
+          },
+          "period": null,
+          "date": null,
+          "certainty": "goal",
+          "quote": "He's aiming for the full 5 kg."
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1653,
+    "outputTokens": 766
+  }
+}

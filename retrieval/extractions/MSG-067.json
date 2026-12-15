@@ -1,0 +1,47 @@
+{
+  "key": "b36d793e1e3f269355dda3d5c6ae7642754849ee7a396257bd0fab9c1c2a6d64",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        },
+        {
+          "name": "Alder House",
+          "role": "customer",
+          "quote": "Alder House"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "pickup",
+          "complaint": false,
+          "summary": "The Alder House sage is to be ready for Tuesday pickup.",
+          "date": "2020-03-31",
+          "organizations": [
+            "Alder House"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "sage",
+              "form": null
+            }
+          ],
+          "people": [
+            "Diego"
+          ],
+          "cause": null,
+          "quote": "could you get the Alder House sage ready for Tuesday pickup?"
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1426,
+    "outputTokens": 375
+  }
+}

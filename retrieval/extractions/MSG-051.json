@@ -1,0 +1,48 @@
+{
+  "key": "5086df231a45870fb3c457347c25e2b6e9f26945da8e00baca37e33f05b7cd1d",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        },
+        {
+          "name": "Selssen",
+          "role": "customer",
+          "quote": "liv@selssen.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "delivery",
+          "complaint": false,
+          "summary": "Liv asks whether the March lemon balm envelope went on today's van.",
+          "date": "2020-03-02",
+          "organizations": [
+            "Botanix",
+            "Selssen"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": null
+            }
+          ],
+          "people": [
+            "Liv"
+          ],
+          "cause": null,
+          "quote": "did the March lemon balm envelope go on today's van?"
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1420,
+    "outputTokens": 385
+  }
+}

@@ -4,10 +4,14 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "extract": "node src/extract-cli.ts",
+    "check-labels": "node src/labels-cli.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc"
   },
   "dependencies": {
+    "ai": "7.0.148",
+    "eve": "0.88.0",
     "zod": "4.5.4"
   },
   "devDependencies": {

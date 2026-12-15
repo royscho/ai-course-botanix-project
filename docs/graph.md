@@ -26,7 +26,8 @@ If many events end up as "other", a type is missing. The model reads each email 
 | Person runs Project | | Q1 |
 | Project is for Organization | | Q1, Q6 |
 | Project delivers Product | amount, date, certainty | Q6 |
-| Organization supplies Product | amount, how often, only supplier | Q4, Q7, Q9 |
+| Organization supplies Product | amount, how often | Q4, Q7, Q9 |
+| Organization is the only supplier of Product | | Q4 |
 | Organization buys Product | amount, how often | Q4, Q7 |
 | Product grows into Product | yield | Q4, Q7 |
 | Event is about Product or Organization | | Q2, Q3, Q5, Q8, Q10 |
@@ -51,7 +52,7 @@ Similar dates or the same plant alone are not a connection.
 | Q1 | Shannel <- is for - Centella project <- runs - Steph |
 | Q2 | Alder House <- about - late sage delivery; Alder House <- about - pickup - has -> PU-317 <- has - pickup change (agreed by Michael), van left at noon |
 | Q3 | Complaints -> count by event type |
-| Q4 | Selssen - supplies (only supplier) -> lemon balm seeds - grows into -> fresh lemon balm <- buys 4 kg a month - Buyfon |
+| Q4 | Selssen - only supplier of -> lemon balm seeds - grows into -> fresh lemon balm <- buys 4 kg a month - Buyfon |
 | Q5 | Events of type no stock -> product and customer |
 | Q6 | Shannel <- is for - Centella project - delivers -> Centella, 20 April (stated), 5 kg (goal) |
 | Q7 | As Q4, with amounts: 600 seeds x 1 kg per 100 seeds (estimate) - 4 kg |

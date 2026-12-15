@@ -1,0 +1,47 @@
+{
+  "key": "999ca292230a36beed4390ad8b25defae809f1e6500e2909e046732c1086b7d9",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "CEO, Botanix"
+        },
+        {
+          "name": "Shannel",
+          "role": "customer",
+          "quote": "They'd ideally like 5 kg for the trial."
+        }
+      ],
+      "facts": [
+        {
+          "type": "buys",
+          "subject": {
+            "kind": "organization",
+            "name": "Shannel",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "Centella",
+            "form": null
+          },
+          "amount": {
+            "value": 5,
+            "unit": "kg"
+          },
+          "period": "for the trial",
+          "date": null,
+          "certainty": "goal",
+          "quote": "They'd ideally like 5 kg for the trial."
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1438,
+    "outputTokens": 343
+  }
+}

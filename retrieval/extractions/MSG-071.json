@@ -1,0 +1,53 @@
+{
+  "key": "d800ea75ecc069a3ede665f00782e712f8f7e258fd8269797d99df67dcad0271",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "diego@botanix.example"
+        },
+        {
+          "name": "Alder House",
+          "role": "customer",
+          "quote": "The Alder House box is still here."
+        },
+        {
+          "name": "courier",
+          "role": "courier",
+          "quote": "Our board said the courier was coming at 3."
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "pickup",
+          "complaint": false,
+          "summary": "The sage was packed and on the loading bench by 1:30 this afternoon, but the Alder House box was still there after the courier was expected at 3.",
+          "date": "2020-03-31",
+          "organizations": [
+            "Botanix",
+            "Alder House"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "sage",
+              "form": null
+            }
+          ],
+          "people": [
+            "Diego"
+          ],
+          "cause": null,
+          "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon. Our board said the courier was coming at 3. The Alder House box is still here."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1537,
+    "outputTokens": 606
+  }
+}

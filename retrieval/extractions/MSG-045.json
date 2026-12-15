@@ -1,0 +1,46 @@
+{
+  "key": "28bad55479a12d773222f2b5411e821bd80c90f2382f25214c52548ac8227bb0",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Brookspire",
+          "role": "customer",
+          "quote": "aude@brookspire.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "The holy basil arrived on Friday after Brookspire’s mixer was booked to someone else.",
+          "date": "2020-02-21",
+          "organizations": [
+            "Brookspire",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "holy basil",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "It arrived on Friday after our mixer was booked to someone else. I'm asking you to look into this delay."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1426,
+    "outputTokens": 340
+  }
+}

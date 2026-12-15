@@ -1,0 +1,45 @@
+{
+  "key": "86c868f595b05f381b8fc8f735d374a2215c71604fb0637ab764bf08945a97cf",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "larkspurlab",
+          "role": "customer",
+          "quote": "nia@larkspurlab.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "packaging",
+          "complaint": true,
+          "summary": "A calendula bag was split along the seam, and the customer requested a replacement.",
+          "date": null,
+          "organizations": [
+            "larkspurlab"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "calendula",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "There was a split down the seam of the calendula bag. Loose petals went everywhere when I opened the box. I'm unhappy with how this was packed and would like a replacement."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1432,
+    "outputTokens": 293
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "key": "92ce1180730af73d74576e73572c716157c951e2f515e39ef8afe5009aa57c57",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Ashfern",
+          "role": "customer",
+          "quote": "mira@ashfern.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "uneven_quality",
+          "complaint": true,
+          "summary": "Ashfern reports that the chopped peppermint in the new lot is coarser than the approved sample and had to sieve the lot.",
+          "date": null,
+          "organizations": [
+            "Ashfern",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "peppermint",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "the chopped peppermint in the new lot is much coarser than the sample we approved. My team has had to sieve the whole lot. Can you put this right?"
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1429,
+    "outputTokens": 295
+  }
+}

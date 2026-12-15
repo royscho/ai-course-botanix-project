@@ -1,0 +1,45 @@
+{
+  "key": "3f6b0d0f5eaa67135f796206aca999f91c755c213e7b22a90e60d8eac3810ccb",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Birchloom",
+          "role": "customer",
+          "quote": "ruth@birchloom.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "no_stock",
+          "complaint": true,
+          "summary": "Birchloom was told the shelves were empty when trying to repeat its holy basil order.",
+          "date": "2020-02-12",
+          "organizations": [
+            "Birchloom"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "holy basil",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "We wanted to repeat our holy basil order today and were told the shelves are empty. This keeps interrupting our buying schedule."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1430,
+    "outputTokens": 314
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "key": "5dd11df8f7b27d08fa278c1ea1f6d177e76236205b9a23d4bab1821aa48ef482",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "cairnstudio",
+          "role": "customer",
+          "quote": "ada@cairnstudio.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "no_stock",
+          "complaint": true,
+          "summary": "Common sage is out of stock again.",
+          "date": null,
+          "organizations": [
+            "cairnstudio",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "common sage",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "I'm unhappy that common sage is out of stock yet again."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1426,
+    "outputTokens": 282
+  }
+}

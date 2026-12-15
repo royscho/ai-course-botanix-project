@@ -1,0 +1,47 @@
+{
+  "key": "0476ee004ea2f4efa2be6541b3ed9b6fb45010b1a2dc47cc97efa531852d4fde",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "gerald@botanix.example"
+        },
+        {
+          "name": "Buyfon",
+          "role": "customer",
+          "quote": "ellis@buyfon.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Botanix",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "fresh"
+          },
+          "amount": {
+            "value": 4,
+            "unit": "kg"
+          },
+          "period": null,
+          "date": null,
+          "certainty": "stated",
+          "quote": "We've handed over the March delivery at your blending room. My invoice shows 4 kg of fresh lemon balm."
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1422,
+    "outputTokens": 331
+  }
+}

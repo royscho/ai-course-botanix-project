@@ -1,0 +1,68 @@
+{
+  "key": "e2365a7a0a4ca49e964c74c5715e2b3456d3c7857fed412ff535ae5f4da01ad6",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "gerald@botanix.example"
+        },
+        {
+          "name": "Buyfon",
+          "role": "customer",
+          "quote": "ellis@buyfon.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "buys",
+          "subject": {
+            "kind": "organization",
+            "name": "Buyfon",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "fresh"
+          },
+          "amount": {
+            "value": 4,
+            "unit": "kg"
+          },
+          "period": "month",
+          "date": null,
+          "certainty": "stated",
+          "quote": "your standing order of 4 kg of fresh lemon balm every month."
+        }
+      ],
+      "events": [
+        {
+          "type": "delivery",
+          "complaint": false,
+          "summary": "The cut is on its way for delivery today.",
+          "date": "2020-01-28",
+          "organizations": [
+            "Botanix",
+            "Buyfon"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": "fresh"
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "today's cut is on its way."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1432,
+    "outputTokens": 483
+  }
+}

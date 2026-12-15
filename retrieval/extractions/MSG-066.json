@@ -1,0 +1,44 @@
+{
+  "key": "2e490683b6d9cfa458a5aa706edc955377c5d4f5d6ffbb6b22a5f2a41bf69b7e",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "we'll deliver the sage to Alder House tomorrow, Tuesday."
+        },
+        {
+          "name": "Alder House",
+          "role": "customer",
+          "quote": "we'll deliver the sage to Alder House tomorrow, Tuesday."
+        }
+      ],
+      "facts": [
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Botanix",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "sage",
+            "form": null
+          },
+          "amount": null,
+          "period": null,
+          "date": "2020-03-31",
+          "certainty": "stated",
+          "quote": "we'll deliver the sage to Alder House tomorrow, Tuesday."
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1422,
+    "outputTokens": 348
+  }
+}

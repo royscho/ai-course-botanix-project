@@ -1,0 +1,47 @@
+{
+  "key": "b5c6d83be8c27ba1f81a691007c80b3bf7d20d2da361573424d3e97341a4e371",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "northquaymixing",
+          "role": "customer",
+          "quote": "ivo@northquaymixing.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "The van arrived the morning after it was expected, after Northquaymixing stayed open an extra hour.",
+          "date": "2020-01-10",
+          "organizations": [
+            "northquaymixing"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "basil",
+              "form": null
+            }
+          ],
+          "people": [
+            "Michael"
+          ],
+          "cause": null,
+          "quote": "We stayed open an extra hour for the basil you said would be here by four. The van finally turned up this morning."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1431,
+    "outputTokens": 358
+  }
+}

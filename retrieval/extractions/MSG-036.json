@@ -1,0 +1,47 @@
+{
+  "key": "4f3d3d7911c575164dc6731ace82877b71c238a3bc8ef9a38438cb50485704df",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "selssen",
+          "role": "supplier",
+          "quote": "liv@selssen.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "buys",
+          "subject": {
+            "kind": "organization",
+            "name": "botanix",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "seeds"
+          },
+          "amount": {
+            "value": 600,
+            "unit": "seeds"
+          },
+          "period": null,
+          "date": "2020-02-03",
+          "certainty": "stated",
+          "quote": "Your team signed for 600 lemon balm seeds at 09:40 this morning."
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1511,
+    "outputTokens": 153
+  }
+}

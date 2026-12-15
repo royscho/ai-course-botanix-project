@@ -1,0 +1,22 @@
+{
+  "MSG-001": { "organizations": [{ "name": "Brindleworks", "role": "customer" }], "events": [{ "type": "late_delivery", "complaint": true, "organizations": ["Brindleworks"], "products": ["peppermint"], "date": "2020-01-03", "cause": null }] },
+  "MSG-002": { "organizations": [{ "name": "Selssen", "role": "supplier" }], "facts": [
+    { "type": "only_supplier_of", "subject": "Selssen", "object": "lemon balm", "objectForm": "seeds", "certainty": "stated" },
+    { "type": ["supplies", "buys"], "object": "lemon balm", "objectForm": "seeds", "amount": 600, "period": "month", "date": null }
+  ] },
+  "MSG-005": {
+    "facts": [{ "type": ["supplies", "buys"], "object": "lemon balm", "objectForm": "seeds", "amount": 600, "period": "month", "date": null }],
+    "events": [{ "type": "delivery", "complaint": false, "organizations": ["Selssen"], "products": ["lemon balm"], "date": "2020-01-06" }]
+  },
+  "MSG-018": { "facts": [{ "type": "grows_into", "subject": "lemon balm", "subjectForm": "seeds", "object": "lemon balm", "objectForm": "fresh", "amount": 1, "period": "100 seeds", "certainty": "estimate" }] },
+  "MSG-031": { "organizations": [{ "name": "Buyfon", "role": "customer" }], "facts": [{ "type": "buys", "subject": "Buyfon", "object": "lemon balm", "objectForm": "fresh", "amount": 4, "period": "month" }] },
+  "MSG-038": { "organizations": [{ "name": "Hazelcourt", "role": "customer" }], "events": [{ "type": "no_stock", "complaint": true, "organizations": ["Hazelcourt"], "products": ["lemon balm"], "cause": null }] },
+  "MSG-046": { "events": [{ "type": "billing", "complaint": true, "organizations": ["Maplequill"] }] },
+  "MSG-049": { "events": [{ "type": "packaging", "complaint": true, "organizations": ["Thistledown"], "products": ["peppermint"], "cause": null }] },
+  "MSG-061": { "facts": [
+    { "type": "runs", "subject": "Steph", "object": "Centella" },
+    { "type": "project_for", "subject": "Centella", "object": "Shannel" }
+  ] },
+  "MSG-068": { "events": [{ "type": "pickup_change", "complaint": false, "date": "2020-03-31" }] },
+  "MSG-071": { "events": [{ "type": ["pickup", "delivery", "other"], "complaint": false, "organizations": ["Alder House"], "products": ["sage"], "date": "2020-03-31", "cause": null }] }
+}

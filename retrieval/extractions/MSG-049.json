@@ -1,0 +1,45 @@
+{
+  "key": "852cbec49c5e0f5dbb5d7ff2ce2b934b5828e83c77f7d533cdfd407191735e6c",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Thistledown Works",
+          "role": "customer",
+          "quote": "lev@thistledownworks.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "packaging",
+          "complaint": true,
+          "summary": "The bottom seam of the peppermint box gave way when it was lifted off the pallet.",
+          "date": null,
+          "organizations": [
+            "Thistledown Works"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "peppermint",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "the bottom seam of the peppermint box gave way when we lifted it off the pallet."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1446,
+    "outputTokens": 288
+  }
+}

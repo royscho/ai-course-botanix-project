@@ -1,0 +1,43 @@
+{
+  "key": "cc47b3655dd289ab2d0dfae9d85ede93281dbe5c9ab20e849ba0817e89ae93c2",
+  "model": "gpt-6-luna-fast",
+  "reads": 2,
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "grows_into",
+          "subject": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "seeds"
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "fresh"
+          },
+          "amount": {
+            "value": 1,
+            "unit": "kg"
+          },
+          "period": "per 100 seeds sown",
+          "date": null,
+          "certainty": "estimate",
+          "quote": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown. That's the planning yield from our recent runs, including the usual losses."
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 3094,
+    "outputTokens": 602
+  }
+}

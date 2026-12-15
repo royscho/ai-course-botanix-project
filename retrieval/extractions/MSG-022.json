@@ -1,0 +1,65 @@
+{
+  "key": "8995b5fe571f51894f43137807bea8edda42f9665c918e53ae55d7b1a7bc53d9",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Dunefield",
+          "role": "customer",
+          "quote": "omar@dunefield.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "buys",
+          "subject": {
+            "kind": "organization",
+            "name": "Dunefield",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "calendula",
+            "form": null
+          },
+          "amount": null,
+          "period": "month",
+          "date": null,
+          "certainty": "stated",
+          "quote": "what we've been buying from you each month"
+        }
+      ],
+      "events": [
+        {
+          "type": "no_stock",
+          "complaint": true,
+          "summary": "Dunefield says every bag of calendula is spoken for and Botanix cannot supply it.",
+          "date": null,
+          "organizations": [
+            "Dunefield",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "calendula",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "Your desk says every bag is spoken for. We're disappointed you can't supply what we've been buying from you each month."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1432,
+    "outputTokens": 406
+  }
+}

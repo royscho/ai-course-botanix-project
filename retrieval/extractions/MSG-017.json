@@ -1,0 +1,44 @@
+{
+  "key": "275edd4f82cd5a32018d58f23c89143190c87561e0273a500f9454162d45f977",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "steph@botanix.example"
+        },
+        {
+          "name": "Selssen",
+          "role": "supplier",
+          "quote": "seeds we got from Selssen last week"
+        }
+      ],
+      "facts": [
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Selssen",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "seeds"
+          },
+          "amount": null,
+          "period": null,
+          "date": null,
+          "certainty": "stated",
+          "quote": "lemon balm seeds we got from Selssen last week"
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1433,
+    "outputTokens": 279
+  }
+}

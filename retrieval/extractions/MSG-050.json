@@ -1,0 +1,46 @@
+{
+  "key": "e49cc2e7574de6a4dbcd8f0b58d6db2e25d72a3a718003a2c8f4652f1e269b72",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "fernwharf",
+          "role": "customer",
+          "quote": "ava@fernwharf.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "The lemon balm arrived at four despite an agreed morning delivery, leaving the team waiting for an entire shift.",
+          "date": null,
+          "organizations": [
+            "fernwharf",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "It arrived at four. An entire shift waiting for an agreed morning delivery is unacceptable."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1427,
+    "outputTokens": 419
+  }
+}

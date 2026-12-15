@@ -1,0 +1,48 @@
+{
+  "key": "692eb1429c869ca22f8266c862a0ec664ac2d7bcf433088edf66e3b85869c2c2",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Stonewing",
+          "role": "customer",
+          "quote": "ella@stonewing.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "The herbs promised for setup arrived after the sample session ended.",
+          "date": null,
+          "organizations": [
+            "Stonewing",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "herbs",
+              "form": null
+            }
+          ],
+          "people": [
+            "Anna"
+          ],
+          "cause": null,
+          "quote": "The herbs you promised for setup got here at two. We're frustrated that we couldn't show them to the buyers."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1424,
+    "outputTokens": 316
+  }
+}

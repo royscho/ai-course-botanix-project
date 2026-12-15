@@ -1,0 +1,44 @@
+{
+  "key": "cd40c56d3f57abe1823f4400aab32d636a3c4ff283448e7d43ce8bf4de9c4e69",
+  "model": "gpt-6-luna-fast",
+  "reads": 2,
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "diego@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "other",
+          "complaint": false,
+          "summary": "Diego says he can help after finishing with the basil and will come find Steph when the shears are left there.",
+          "date": null,
+          "organizations": [
+            "botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "basil",
+              "form": null
+            }
+          ],
+          "people": [
+            "Diego",
+            "Steph"
+          ],
+          "cause": null,
+          "quote": "I can do it once I'm done with the basil. Leave the shears there and I'll come find you."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 3140,
+    "outputTokens": 546
+  }
+}

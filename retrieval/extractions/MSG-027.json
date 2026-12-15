@@ -1,0 +1,42 @@
+{
+  "key": "c2acac77b52f4ad49f1c700b904670af697aa64de2aeab5aad9c2115f61cad0b",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Kestrelhouse",
+          "role": "customer",
+          "quote": "hana@kestrelhouse.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "billing",
+          "complaint": true,
+          "summary": "Kestrelhouse reports that the January invoice rate is higher than the rate Botanix confirmed in writing and requests a corrected invoice.",
+          "date": null,
+          "organizations": [
+            "Kestrelhouse",
+            "Botanix"
+          ],
+          "products": [],
+          "people": [
+            "Anna"
+          ],
+          "cause": "The invoice rate is higher than the rate confirmed in writing.",
+          "quote": "the rate on our January invoice is higher than the rate you confirmed in writing. I shouldn't have to dispute an agreed price. Please send a corrected invoice."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1427,
+    "outputTokens": 342
+  }
+}

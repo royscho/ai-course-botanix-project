@@ -1,0 +1,46 @@
+{
+  "key": "fadb63cad44548d20264d685ceb972e7143fc5129a7fbb4d8b53c1dd65f1d017",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "willowarch",
+          "role": "customer",
+          "quote": "beth@willowarch.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "The lemon balm arrived today, after the agreed day.",
+          "date": "2020-01-17",
+          "organizations": [
+            "willowarch",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "We booked someone to receive the lemon balm yesterday and it only turned up today."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1423,
+    "outputTokens": 369
+  }
+}

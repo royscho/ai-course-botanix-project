@@ -1,0 +1,39 @@
+{
+  "key": "6d48bab3a6f2bdb4b6a073a5cbe1bd377920be043d4d71a3b11550ae7d243a7f",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Flintlane",
+          "role": "customer",
+          "quote": "sara@flintlane.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "Flintlane says the delivery arrived on Friday instead of Wednesday.",
+          "date": "2020-01-31",
+          "organizations": [
+            "Flintlane"
+          ],
+          "products": [],
+          "people": [],
+          "cause": null,
+          "quote": "I booked our receiving crew for Wednesday and the delivery didn't arrive until today, Friday."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1426,
+    "outputTokens": 273
+  }
+}

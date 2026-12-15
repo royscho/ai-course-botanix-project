@@ -1,0 +1,41 @@
+{
+  "key": "1ab9a2ecfad33e6ca231866fd4235327cf794bfebfd005d55cbb27ce417257fe",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "ochreleaf",
+          "role": "customer",
+          "quote": "remy@ochreleaf.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "packaging",
+          "complaint": true,
+          "summary": "Both cartons collapsed under the strapping, and Ochreleaf had to repack the bags before putting them on its shelves.",
+          "date": null,
+          "organizations": [
+            "ochreleaf"
+          ],
+          "products": [],
+          "people": [
+            "Michael"
+          ],
+          "cause": null,
+          "quote": "both cartons collapsed under the strapping. We had to repack the bags before they could go on our shelves."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1431,
+    "outputTokens": 250
+  }
+}

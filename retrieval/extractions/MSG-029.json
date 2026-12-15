@@ -1,0 +1,45 @@
+{
+  "key": "f7751bb22ad52dfb4fbd6105c277f20b096c932a2a0a5e9a4c68aadfd8dc3456",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "morningkiln",
+          "role": "customer",
+          "quote": "luc@morningkiln.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "The basil arrived a day after it was needed.",
+          "date": "2020-01-24",
+          "organizations": [
+            "morningkiln"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "basil",
+              "form": null
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "The basil arrived this morning, a day after we needed it."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1429,
+    "outputTokens": 270
+  }
+}

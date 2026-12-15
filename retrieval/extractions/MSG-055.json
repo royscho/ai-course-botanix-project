@@ -1,0 +1,42 @@
+{
+  "key": "e68971857e88a2128236bcd4a0a8d711dd482cd0cfd9891359553d14c59e6674",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "reedwick",
+          "role": "customer",
+          "quote": "ravi@reedwick.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "no_reply",
+          "complaint": true,
+          "summary": "The lack of a reply is holding up Reedwick’s review.",
+          "date": "2020-03-11",
+          "organizations": [
+            "reedwick",
+            "Botanix"
+          ],
+          "products": [],
+          "people": [
+            "Michael"
+          ],
+          "cause": null,
+          "quote": "The lack of a reply is holding up our review."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1432,
+    "outputTokens": 316
+  }
+}

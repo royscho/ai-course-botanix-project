@@ -44,6 +44,10 @@ Steps are in [plan.md](plan.md).
 | 36 | Separate conversations connect only through a shared organization, person, project or reference | The same plant or a similar date would mix up different customers |
 | 37 | The graph stores only what an email says; the answering agent draws conclusions and marks them as its own | A guessed cause saved in the graph would later look like a proven fact |
 | 38 | Every connection keeps its email, date, quote and certainty (stated, goal, estimate) | "5 kg" for Shannel is a goal, not a promise |
+| 39 | An extracted item stays only if its quote is in the email. An organization may also be proven by an address, and a date only by words that name a day | The model turned "next month" into 1 February and "January's" into 31 January |
+| 40 | Extractions are saved in `retrieval/extractions/`, one file per email, and read again only when the email, the instructions or the model change | No token is paid twice, and a stopped run continues where it was |
+| 41 | An email that gives no facts and no events is read once more | MSG-018 came back empty in one run and correct in the others |
+| 42 | Known error, left as is: Claybrook's late delivery (MSG-042) also gives a billing complaint | Fixing the instructions means reading all 56 emails again, and late deliveries stay first, 11 to 8 |
 
 ## Proposed: confirm at the step shown
 

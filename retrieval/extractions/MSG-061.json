@@ -1,0 +1,62 @@
+{
+  "key": "bf0b1c0e50bfec69909716422dae9dca1b92342335a24c97cfc7d8b54f0bff7f",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "Botanix"
+        },
+        {
+          "name": "Shannel",
+          "role": "customer",
+          "quote": "for Shannel"
+        }
+      ],
+      "facts": [
+        {
+          "type": "runs",
+          "subject": {
+            "kind": "person",
+            "name": "Steph",
+            "form": null
+          },
+          "object": {
+            "kind": "project",
+            "name": "Centella project",
+            "form": null
+          },
+          "amount": null,
+          "period": null,
+          "date": null,
+          "certainty": "stated",
+          "quote": "He's running the Centella project"
+        },
+        {
+          "type": "project_for",
+          "subject": {
+            "kind": "project",
+            "name": "Centella project",
+            "form": null
+          },
+          "object": {
+            "kind": "organization",
+            "name": "Shannel",
+            "form": null
+          },
+          "amount": null,
+          "period": null,
+          "date": null,
+          "certainty": "stated",
+          "quote": "for Shannel"
+        }
+      ],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 1543,
+    "outputTokens": 334
+  }
+}

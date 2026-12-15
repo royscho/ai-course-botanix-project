@@ -1,0 +1,40 @@
+{
+  "key": "e038be648ff66122b0285daca774769ae0447494eca28260e44e588433718893",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        },
+        {
+          "name": "courier",
+          "role": "courier",
+          "quote": "lee@courier.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "pickup_change",
+          "complaint": false,
+          "summary": "Botanix confirms noon for Tuesday pickup.",
+          "date": "2020-03-31",
+          "organizations": [
+            "Botanix",
+            "courier"
+          ],
+          "products": [],
+          "people": [],
+          "cause": null,
+          "quote": "Yes, noon works for Tuesday pickup."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1520,
+    "outputTokens": 270
+  }
+}

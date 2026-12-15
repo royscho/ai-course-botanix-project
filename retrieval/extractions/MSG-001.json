@@ -1,0 +1,48 @@
+{
+  "key": "a29972244a99695a4fcd153b300a807e7641fe87a89e8e696adcbb6dc300372e",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "brindleworks",
+          "role": "customer",
+          "quote": "ines@brindleworks.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "anna@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "Peppermint arrived after the promised time, and the bench had to be given to someone else.",
+          "date": "2020-01-03",
+          "organizations": [
+            "brindleworks",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "peppermint",
+              "form": null
+            }
+          ],
+          "people": [
+            "Anna"
+          ],
+          "cause": null,
+          "quote": "I'm frustrated that the peppermint arrived this afternoon. You promised it before our Friday morning trial. We had to give the bench to someone else."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1431,
+    "outputTokens": 370
+  }
+}

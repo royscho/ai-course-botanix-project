@@ -1,0 +1,26 @@
+{
+  "key": "35dd52b5d07a8a1692d8367211a7343354af9c3bb59b3934f29ce985643c6e20",
+  "model": "gpt-6-luna-fast",
+  "reads": 2,
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        },
+        {
+          "name": "Selssen",
+          "role": "customer",
+          "quote": "liv@selssen.example"
+        }
+      ],
+      "facts": [],
+      "events": []
+    },
+    "rejected": [],
+    "inputTokens": 2836,
+    "outputTokens": 472
+  }
+}

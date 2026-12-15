@@ -1,0 +1,42 @@
+{
+  "key": "c88dc95776e5589873adf7d5e798e54eac858d79e351cf0d23fe34984a5fe7db",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "quietorchard",
+          "role": "customer",
+          "quote": "mina@quietorchard.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "late_delivery",
+          "complaint": true,
+          "summary": "Botanix's driver arrived after Quiet Orchard's receiving desk had closed.",
+          "date": null,
+          "organizations": [
+            "quietorchard",
+            "botanix"
+          ],
+          "products": [],
+          "people": [
+            "Michael"
+          ],
+          "cause": null,
+          "quote": "your driver came at two. I'm frustrated that we now have to arrange another intake because the delivery was late."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1428,
+    "outputTokens": 302
+  }
+}

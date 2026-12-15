@@ -1,0 +1,88 @@
+{
+  "key": "b40177fcb00994252279a638e1a6c7c9e3b9ae1dda16ae8047ff8055af53ca7e",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        },
+        {
+          "name": "Selssen",
+          "role": "supplier",
+          "quote": "liv@selssen.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "only_supplier_of",
+          "subject": {
+            "kind": "organization",
+            "name": "Selssen",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "seeds"
+          },
+          "amount": null,
+          "period": null,
+          "date": null,
+          "certainty": "stated",
+          "quote": "Selssen is our only supplier for these seeds"
+        },
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Selssen",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "seeds"
+          },
+          "amount": {
+            "value": 600,
+            "unit": "seeds"
+          },
+          "period": "month",
+          "date": null,
+          "certainty": "goal",
+          "quote": "I'd like to keep a fixed delivery of 600 seeds each month."
+        }
+      ],
+      "events": [
+        {
+          "type": "delivery",
+          "complaint": false,
+          "summary": "Botanix asks Selssen to send January’s lemon balm seeds to goods-in as usual.",
+          "date": null,
+          "organizations": [
+            "Botanix",
+            "Selssen"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": "seeds"
+            }
+          ],
+          "people": [
+            "Liv"
+          ],
+          "cause": null,
+          "quote": "Can you send January's to goods-in as usual?"
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1442,
+    "outputTokens": 573
+  }
+}

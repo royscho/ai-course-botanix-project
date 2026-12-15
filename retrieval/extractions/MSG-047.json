@@ -1,0 +1,69 @@
+{
+  "key": "69c6a9578ae328149c6d6687c64e94095e67a1fbcac95818e27bed0826b4c84d",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "gerald@botanix.example"
+        },
+        {
+          "name": "buyfon",
+          "role": "customer",
+          "quote": "ellis@buyfon.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "supplies",
+          "subject": {
+            "kind": "organization",
+            "name": "Botanix",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "fresh"
+          },
+          "amount": {
+            "value": 4,
+            "unit": "kg"
+          },
+          "period": null,
+          "date": "2020-02-26",
+          "certainty": "stated",
+          "quote": "your usual 4 kg of fresh lemon balm left on the first round today."
+        }
+      ],
+      "events": [
+        {
+          "type": "delivery",
+          "complaint": false,
+          "summary": "The 4 kg of fresh lemon balm left on the first round today and should reach the blending room before lunch.",
+          "date": "2020-02-26",
+          "organizations": [
+            "buyfon"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": "fresh"
+            }
+          ],
+          "people": [
+            "Ellis"
+          ],
+          "cause": null,
+          "quote": "your usual 4 kg of fresh lemon balm left on the first round today. It should reach the blending room before lunch."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1421,
+    "outputTokens": 474
+  }
+}

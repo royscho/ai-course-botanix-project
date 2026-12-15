@@ -1,0 +1,68 @@
+{
+  "key": "e42e26da66f2a53a6b3a0dd6eba7cecb58559b7a6c98d322470a4aa72f1d8193",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "buyfon",
+          "role": "customer",
+          "quote": "ellis@buyfon.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "gerald@botanix.example"
+        }
+      ],
+      "facts": [
+        {
+          "type": "buys",
+          "subject": {
+            "kind": "organization",
+            "name": "buyfon",
+            "form": null
+          },
+          "object": {
+            "kind": "product",
+            "name": "lemon balm",
+            "form": "fresh"
+          },
+          "amount": {
+            "value": 4,
+            "unit": "kg"
+          },
+          "period": "February",
+          "date": null,
+          "certainty": "stated",
+          "quote": "I've signed off February's 4 kg."
+        }
+      ],
+      "events": [
+        {
+          "type": "delivery",
+          "complaint": false,
+          "summary": "buyfon requests the same delivery point next month.",
+          "date": null,
+          "organizations": [
+            "buyfon",
+            "Botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "lemon balm",
+              "form": "fresh"
+            }
+          ],
+          "people": [],
+          "cause": null,
+          "quote": "Same delivery point next month, please."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1512,
+    "outputTokens": 496
+  }
+}

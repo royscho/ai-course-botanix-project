@@ -1,0 +1,48 @@
+{
+  "key": "215fa4defe165bb5f0bd28284d4bcdd53701a83de423bfd09beffb39afec0054",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "rivermillblends",
+          "role": "customer",
+          "quote": "theo@rivermillblends.example"
+        },
+        {
+          "name": "botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "no_stock",
+          "complaint": true,
+          "summary": "Rivermillblends reports that Botanix has no chamomile left for its usual order.",
+          "date": null,
+          "organizations": [
+            "rivermillblends",
+            "botanix"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "chamomile",
+              "form": null
+            }
+          ],
+          "people": [
+            "Michael"
+          ],
+          "cause": null,
+          "quote": "this is the second time I've opened our usual chamomile order and found you have none left."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1432,
+    "outputTokens": 283
+  }
+}

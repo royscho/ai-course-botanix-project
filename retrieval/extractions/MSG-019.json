@@ -1,0 +1,47 @@
+{
+  "key": "62db4190867407b63cc62ee8b4cff9130c995c9edcb031a48fdc0455e6ae9120",
+  "model": "gpt-6-luna-fast",
+  "result": {
+    "extraction": {
+      "organizations": [
+        {
+          "name": "elmglass",
+          "role": "customer",
+          "quote": "raul@elmglass.example"
+        },
+        {
+          "name": "Botanix",
+          "role": "botanix",
+          "quote": "michael@botanix.example"
+        }
+      ],
+      "facts": [],
+      "events": [
+        {
+          "type": "uneven_quality",
+          "complaint": true,
+          "summary": "The two sage bags have inconsistent contents and cannot be used interchangeably.",
+          "date": null,
+          "organizations": [
+            "elmglass"
+          ],
+          "products": [
+            {
+              "kind": "product",
+              "name": "sage",
+              "form": null
+            }
+          ],
+          "people": [
+            "Michael"
+          ],
+          "cause": null,
+          "quote": "One is mostly even leaves and the other is full of coarse stems. We can't use them interchangeably."
+        }
+      ]
+    },
+    "rejected": [],
+    "inputTokens": 1436,
+    "outputTokens": 157
+  }
+}
