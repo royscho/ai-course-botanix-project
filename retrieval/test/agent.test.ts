@@ -68,3 +68,10 @@ test("the agent searches the graph it was given, not only the real emails", asyn
   const total = Number(/^1 of (\d+) events/.exec(String(row.calls[0].output))?.[1]);
   assert.ok(total > 1000, String(total));
 });
+
+test("emails at the start of a result line count as seen", async (t) => {
+  const answer = { ...steph, conclusion: "Rivermillblends.", steps: [{ finding: "No chamomile was left.", emails: ["MSG-006"] }] };
+  const { row } = await askFake(t, [{ name: "events", input: { type: "no_stock" } }, { name: "submit_answer", input: answer }]);
+  assert.equal(row.error, null);
+  assert.deepEqual(row.answer, answer);
+});

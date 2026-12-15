@@ -11,7 +11,8 @@ export const tools = graphTools(graph as unknown as Graph, parseEmails(emails));
 export const seen = defineState<string[]>("botanix.seen-emails", () => []);
 
 export function remember<T>(result: T): T {
-  const ids = JSON.stringify(result).match(/\bMSG-\d+\b/g) ?? [];
+  // Not JSON for text: it writes a line break as "\\n", which hides an ID at the start of a line.
+  const ids = (typeof result === "string" ? result : JSON.stringify(result)).match(/\bMSG-\d+\b/g) ?? [];
   seen.update((known) => [...new Set([...known, ...ids])]);
   return result;
 }
