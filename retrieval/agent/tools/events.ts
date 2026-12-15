@@ -1,6 +1,7 @@
 import { defineTool } from "eve/tools";
 import { z } from "zod";
 import { eventTypes } from "../../src/event-types.ts";
+import { eventsText } from "../../src/format.ts";
 import { remember, tools } from "../lib/graph.ts";
 
 export default defineTool({
@@ -9,7 +10,7 @@ export default defineTool({
     type: z.enum(eventTypes).optional(),
     complaint: z.boolean().optional().describe("true: only customer complaints."),
     about: z.string().optional().describe("ID of an organization, product, person or reference. A plant includes its seeds and fresh form."),
-    limit: z.number().int().positive().max(100).optional().describe("Default 30. Compare total with shown to see if some are missing."),
+    limit: z.number().int().positive().max(50).optional().describe("Default 30. The first line says how many there are."),
   }),
-  execute: (input) => remember(tools.events(input)),
+  execute: (input) => remember(eventsText(tools, input)),
 });

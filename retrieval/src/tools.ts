@@ -125,23 +125,20 @@ export function graphTools(graph: Graph, dataset: Dataset) {
 
   function countEvents({ by, ...filter }: EventFilter & { by: "type" | "product" | "organization" }) {
     if (filter.about && !nodes.has(filter.about)) return unknownId(filter.about);
-    const groups = new Map<string, string[]>();
+    const groups = new Map<string, Set<string>>();
     const found = select(filter);
     for (const event of found) {
       const names =
         by === "type" ? [event.type!] : targets(event, "about").map((id) => nodes.get(id)!).filter(({ kind }) => kind === by).map(({ name }) => name);
-      for (const name of names) {
-        const ids = groups.get(name);
-        if (ids) ids.push(emailOf(event));
-        else groups.set(name, [emailOf(event)]);
-      }
+      for (const name of names) groups.set(name, (groups.get(name) ?? new Set()).add(emailOf(event)));
     }
-    const sorted = [...groups].sort(([a, x], [b, y]) => y.length - x.length || (a < b ? -1 : 1));
+    const sorted = [...groups].sort(([a, x], [b, y]) => y.size - x.size || (a < b ? -1 : 1));
     return {
       status: "ok" as const,
-      total: found.length,
+      // Counted in emails: one email can report two events, and then it is in two groups.
+      total: new Set(found.map(emailOf)).size,
       totalGroups: sorted.length,
-      groups: sorted.slice(0, 20).map(([name, ids]) => ({ name, count: ids.length, emails: ids.slice(0, shownEmails) })),
+      groups: sorted.slice(0, 20).map(([name, ids]) => ({ name, count: ids.size, emails: [...ids].slice(0, shownEmails) })),
     };
   }
 

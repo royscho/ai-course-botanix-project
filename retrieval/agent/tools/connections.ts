@@ -1,5 +1,6 @@
 import { defineTool } from "eve/tools";
 import { z } from "zod";
+import { connectionsText } from "../../src/format.ts";
 import { remember, tools } from "../lib/graph.ts";
 
 const types = [
@@ -9,11 +10,10 @@ const types = [
 
 export default defineTool({
   description:
-    "Lists everything connected to one thing, in both directions: who runs, supplies or buys what, amounts, dates, how certain it is, and the emails that prove it. Also lists facts that contradict each other.",
+    "Lists everything connected to these things, in both directions, one per line: who runs, supplies or buys what, amounts, dates, how certain it is, and the emails that prove it. Also lists facts that contradict each other.",
   inputSchema: z.object({
-    id: z.string().describe("An ID from find or from another result."),
-    type: z.enum(types).optional().describe("Only this kind of connection."),
-    limit: z.number().int().positive().max(100).optional().describe("Default 30. total and byType always cover everything; if shown is smaller, ask for one type."),
+    ids: z.array(z.string()).min(1).max(5).describe("IDs from find or from another result."),
+    type: z.enum(types).optional().describe("Only this kind of connection. Use it when a list is cut."),
   }),
-  execute: (input) => remember(tools.connections(input)),
+  execute: (input) => remember(connectionsText(tools, input)),
 });

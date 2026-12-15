@@ -42,8 +42,8 @@ const steph = {
 
 test("the agent looks things up, and its checked answer, calls and tokens are recorded", async (t) => {
   const { row, request } = await askFake(t, [
-    { name: "find", input: { name: "Shannel" } },
-    { name: "connections", input: { id: "project:centella project for shannel" } },
+    { name: "find", input: { names: ["Shannel"] } },
+    { name: "connections", input: { ids: ["project:centella project for shannel"] } },
     { name: "submit_answer", input: steph },
   ]);
   assert.equal(row.error, null);
@@ -57,7 +57,7 @@ test("the agent looks things up, and its checked answer, calls and tokens are re
 });
 
 test("an answer that cites an email no tool returned is sent back", async (t) => {
-  const { row } = await askFake(t, [{ name: "submit_answer", input: steph }, { name: "find", input: { name: "Steph" } }]);
+  const { row } = await askFake(t, [{ name: "submit_answer", input: steph }, { name: "find", input: { names: ["Steph"] } }]);
   assert.equal(row.answer, null);
   assert.match(row.error!, /no checked answer/i);
   assert.deepEqual(row.calls.map(({ failed }) => failed), [true, false]);
@@ -65,6 +65,6 @@ test("an answer that cites an email no tool returned is sent back", async (t) =>
 
 test("the agent searches the graph it was given, not only the real emails", async (t) => {
   const { row } = await askFake(t, [{ name: "events", input: { limit: 1 } }], "How many?", await loadInput(5600));
-  const { total } = row.calls[0].output as { total: number };
+  const total = Number(/^1 of (\d+) events/.exec(String(row.calls[0].output))?.[1]);
   assert.ok(total > 1000, String(total));
 });

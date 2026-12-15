@@ -64,6 +64,8 @@ Steps are in [plan.md](plan.md).
 | 56 | The customer is part of a project's name | In the large test all Centella projects became one, with a 36M character result |
 | 57 | Every tool result is cut (20 names, 30 connections or events, 12 emails per line) and says how many there are | Keeps a result under about 4K tokens at any size |
 | 58 | Roy confirmed the ten answers on 2026-12-15, with three choices: Alder House's "What happened yesterday?" (MSG-072) is not a complaint; losing Selssen puts Buyfon's whole 4 kg a month at risk; Michael's contacts are everyone outside Botanix who exchanged emails with him | The code graded against drafts until then |
+| 59 | Tool results are short lines of text instead of JSON, and `find` and `connections` take several names or IDs at once | Asking the agent for fewer steps saved almost nothing (11.1K to 11.0K tokens over nine questions). Every result is sent again at each step, so shorter results should save more |
+| 60 | Complaints are counted in emails, not events | The agent said "11 of 31" because MSG-042 is in the graph twice (decision 42). There are 30 |
 
 ## Proposed: confirm at the step shown
 
