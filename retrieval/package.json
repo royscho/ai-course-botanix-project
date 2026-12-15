@@ -7,6 +7,7 @@
     "extract": "node src/extract-cli.ts",
     "check-labels": "node src/labels-cli.ts",
     "graph": "node src/graph-cli.ts",
+    "gaps": "node src/gaps-cli.ts",
     "ask": "node src/ask-cli.ts",
     "evaluate": "node src/evaluate-cli.ts",
     "regrade": "node src/regrade-cli.ts",

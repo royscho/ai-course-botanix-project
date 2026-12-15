@@ -66,6 +66,8 @@ Steps are in [plan.md](plan.md).
 | 58 | Roy confirmed the ten answers on 2026-12-15, with three choices: Alder House's "What happened yesterday?" (MSG-072) is not a complaint; losing Selssen puts Buyfon's whole 4 kg a month at risk; Michael's contacts are everyone outside Botanix who exchanged emails with him | The code graded against drafts until then |
 | 59 | Tool results are short lines of text instead of JSON, and `find` and `connections` take several names or IDs at once | Asking the agent for fewer steps saved almost nothing (11.1K to 11.0K tokens over nine questions). Every result is sent again at each step, so shorter results should save more |
 | 60 | Complaints are counted in emails, not events | The agent said "11 of 31" because MSG-042 is in the graph twice (decision 42). There are 30 |
+| 61 | Every tool result says what a filter or a limit left out, and which emails name the thing while the graph has nothing from them. The agent must look there before it says the emails do not tell | Roy asked for a general solution instead of fixing Q7. Q2 and Q7 failed for the same reason: the agent did not know what it had not seen |
+| 62 | `npm run gaps` lists the sentences that gave no fact or event | 59 of 146 sentences, mostly greetings and complaints said twice. Reading them showed no missing fact that the ten questions need |
 
 ## Proposed: confirm at the step shown
 

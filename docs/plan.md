@@ -118,3 +118,5 @@ From how many emails is the graph cheaper per question? Same five questions, mad
 - Wrong once: Q7 gave the right 2 kg, but proved the 600 seeds with one delivery (MSG-036) and said the emails do not show it is monthly. MSG-002 does.
 - The code missed one slip: an answer to Q9 says "20 contacts" and then correctly lists 19.
 - Not tested: questions the agent was not tuned on.
+
+After this result the tools changed (decisions 61 and 62), so the final check has to run once more.

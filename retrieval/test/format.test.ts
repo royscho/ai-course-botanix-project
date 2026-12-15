@@ -75,7 +75,7 @@ test("a booking or email number works as an ID, and events show the full ID of t
 });
 
 test("a filter by type tells which other events there are about the same thing", () => {
-  assert.match(eventsText(tools, { about: "PU-317", type: "pickup_change" }), /^2 of 2 events, oldest first\. Other events about it: pickup 4\./);
-  assert.match(eventsText(tools, { about: "product:sage", type: "late_delivery" }), /^0 of 0 events.*Other events about it: .*pickup 2/);
-  assert.ok(!eventsText(tools, { about: "PU-317" }).includes("Other events"));
+  assert.match(eventsText(tools, { about: "PU-317", type: "pickup_change" }), /^2 of 2 events, oldest first\. Not shown: pickup 4\./);
+  assert.match(eventsText(tools, { about: "product:sage", type: "late_delivery" }), /^0 of 0 events.*Not shown: .*pickup 2/);
+  assert.ok(!eventsText(tools, { about: "PU-317" }).includes("Not shown"));
 });

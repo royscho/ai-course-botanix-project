@@ -5,6 +5,12 @@ const line = (...parts: (string | false | null | undefined)[]) => parts.filter(B
 
 // The agent reads every result again at each step, so results are short lines instead of JSON.
 
+/** So the agent knows what a filter or a limit kept from it. */
+const left = (notShown: Record<string, number>) => {
+  const parts = Object.entries(notShown).map(([type, count]) => `${type} ${count}`);
+  return parts.length > 0 ? ` Not shown: ${parts.join(", ")}.` : "";
+};
+
 export function findText(tools: Tools, { names }: { names: string[] }) {
   return names
     .map((name) => {
@@ -22,7 +28,7 @@ export function connectionsText(tools: Tools, { ids, type }: { ids: string[]; ty
     .map((id) => {
       const result = tools.connections({ id, type });
       if (result.status !== "ok") return result.message;
-      const { total, shown, byType, connections, conflicts, totalConflicts } = result;
+      const { connections, notShown, notInGraph, conflicts, totalConflicts } = result;
       const lines = connections
         .map(({ type, from, to, amount, period, date, certainty, quote, emails }) =>
           line(
@@ -36,7 +42,10 @@ export function connectionsText(tools: Tools, { ids, type }: { ids: string[]; ty
           ),
         )
         .filter((text) => !listed.has(text) && listed.add(text));
-      const cut = shown < total ? `, ${shown} of ${total} shown (${Object.entries(byType).map(([name, count]) => `${name} ${count}`).join(", ")})` : "";
+      const unread =
+        notInGraph.length > 0
+          ? [`Named in emails but not in the graph: ${notInGraph.slice(0, 10).join(", ")}${notInGraph.length > 10 ? ` and ${notInGraph.length - 10} more` : ""}`]
+          : [];
       const against = conflicts.map(({ rule, sides }) =>
         `CONFLICT, ${rule}: ${sides
           .map(({ from, type, to, amount, date, quote, email, preferred }) =>
@@ -44,7 +53,7 @@ export function connectionsText(tools: Tools, { ids, type }: { ids: string[]; ty
           .join(" <> ")}`,
       );
       if (totalConflicts > conflicts.length) against.push(`${totalConflicts} conflicts in all`);
-      return [`${id}${cut}:`, ...lines, ...against].join("\n");
+      return [`${id}:${left(notShown)}`, ...lines, ...against, ...unread].join("\n");
     })
     .join("\n\n");
 }
@@ -65,18 +74,17 @@ export function eventsText(tools: Tools, filter: Parameters<Tools["events"]>[0])
       cause ? `cause: ${cause}` : complaint && "no cause given",
     ),
   );
-  const others = Object.entries(result.others).map(([type, count]) => `${type} ${count}`).join(", ");
-  return [`${result.shown} of ${result.total} events, oldest first.${others && ` Other events about it: ${others}.`}`, ...lines].join("\n");
+  return [`${result.shown} of ${result.total} events, oldest first.${left(result.notShown)}`, ...lines].join("\n");
 }
 
 export function countText(tools: Tools, filter: Parameters<Tools["countEvents"]>[0]) {
   const result = tools.countEvents(filter);
   if (result.status !== "ok") return result.message;
-  const { total, totalGroups, groups } = result;
+  const { total, totalGroups, groups, notShown } = result;
   const cut = groups.length < totalGroups ? `, the first ${groups.length} of ${totalGroups} groups` : "";
   const overlap = groups.reduce((sum, { count }) => sum + count, 0) > total ? " One email can be in more than one group." : "";
   return [
-    `${total} emails${cut}.${overlap}`,
+    `${total} emails${cut}.${overlap}${left(notShown)}`,
     ...groups.map(({ name, count, emails }) => `${name}: ${count} | ${emails.join(", ")}${emails.length < count ? ", ..." : ""}`),
   ].join("\n");
 }

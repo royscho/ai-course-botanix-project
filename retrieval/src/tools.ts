@@ -1,5 +1,6 @@
 import { findConflicts } from "./conflicts.ts";
 import type { Dataset } from "./emails.ts";
+import { emailsNaming } from "./gaps.ts";
 import type { Graph, Node, Relation } from "./graph.ts";
 import { organizationKey, plantName } from "./names.ts";
 
@@ -11,6 +12,14 @@ const order = [
 
 /** How many emails are named behind one line. The counts always cover all of them. */
 const shownEmails = 12;
+const countTypes = (items: { type?: string }[]) => {
+  const counts: Record<string, number> = {};
+  for (const { type = "other" } of items) counts[type] = (counts[type] ?? 0) + 1;
+  return counts;
+};
+/** What a filter or a limit left out, per type. */
+const difference = (all: Record<string, number>, shown: Record<string, number>) =>
+  Object.fromEntries(Object.entries(all).map(([type, count]) => [type, count - (shown[type] ?? 0)] as const).filter(([, count]) => count > 0));
 const isBotanix = (name: string) => name.endsWith("(Botanix)");
 
 type EventFilter = { type?: string; complaint?: boolean; about?: string; limit?: number };
@@ -58,10 +67,23 @@ export function graphTools(graph: Graph, dataset: Dataset) {
   const fullId = (id: string) =>
     [id, `reference:${id.toUpperCase()}`, `email:${id.toUpperCase()}`].find((candidate) => nodes.has(candidate)) ?? id;
 
+  /** Emails that write the name of a thing while the graph has nothing about it from them: the reading may have missed it. */
+  const notInGraph = (id: string) => {
+    const node = nodes.get(id)!;
+    if ((node.kind !== "product" && node.kind !== "organization") || id === "organization:botanix") return [];
+    const plant = node.kind === "product" ? (of(id).find(({ type, from }) => type === "form_of" && from === id)?.to ?? id) : id;
+    const forms = of(plant).filter(({ type, to }) => type === "form_of" && to === plant).map(({ from }) => from);
+    const known = new Set([plant, ...forms].flatMap(of).map(({ email }) => email));
+    return emailsNaming(nodes.get(plant)!.name, dataset.emails).filter((email) => !known.has(email));
+  };
+
+  /** Every event about the same thing, or every event, whatever type was asked for. */
+  const around = ({ about, complaint }: EventFilter) => (about ? countTypes(select({ about, complaint: undefined })) : countTypes(select({ complaint })));
+
   function connections({ id: written, type, limit = 30 }: { id: string; type?: string; limit?: number }) {
     const id = fullId(written);
     if (!nodes.has(id)) return unknownId(id);
-    const related = of(id).filter((relation) => !type || relation.type === type);
+    const related = of(id);
     const lines = new Map<string, ReturnType<typeof line>>();
     for (const relation of related) {
       const { from, to, amount, period, date, certainty } = relation;
@@ -70,9 +92,9 @@ export function graphTools(graph: Graph, dataset: Dataset) {
       if (!known) lines.set(key, line(relation));
       else if (!known.emails.includes(relation.email)) known.emails.push(relation.email);
     }
-    const sorted = [...lines.values()].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
-    const byType: Record<string, number> = {};
-    for (const { type } of sorted) byType[type] = (byType[type] ?? 0) + 1;
+    const everything = [...lines.values()].sort((a, b) => order.indexOf(a.type) - order.indexOf(b.type));
+    const sorted = everything.filter((line) => !type || line.type === type);
+    const byType = countTypes(everything);
     const conflicts = findConflicts(related, emails);
     const shown = sorted.slice(0, limit).map((line) => ({ ...line, emails: line.emails.slice(0, shownEmails) }));
     return {
@@ -81,6 +103,8 @@ export function graphTools(graph: Graph, dataset: Dataset) {
       shown: shown.length,
       byType,
       connections: shown,
+      notShown: difference(byType, countTypes(shown)),
+      notInGraph: notInGraph(id),
       totalConflicts: conflicts.length,
       conflicts: conflicts.slice(0, 5),
     };
@@ -126,12 +150,7 @@ export function graphTools(graph: Graph, dataset: Dataset) {
       references: targets(event, "has_reference"),
       emails: [emailOf(event)],
     }));
-    // A filter by type can hide the rest of the story, so say what else there is.
-    const others: Record<string, number> = {};
-    if (filter.type && filter.about) {
-      for (const { type } of select({ about: filter.about })) if (type !== filter.type) others[type!] = (others[type!] ?? 0) + 1;
-    }
-    return { status: "ok" as const, total: found.length, shown: shown.length, events: shown, others };
+    return { status: "ok" as const, total: found.length, shown: shown.length, events: shown, notShown: difference(around(filter), countTypes(shown)) };
   }
 
   function countEvents({ by, about: written, ...rest }: EventFilter & { by: "type" | "product" | "organization" }) {
@@ -150,6 +169,7 @@ export function graphTools(graph: Graph, dataset: Dataset) {
       // Counted in emails: one email can report two events, and then it is in two groups.
       total: new Set(found.map(emailOf)).size,
       totalGroups: sorted.length,
+      notShown: difference(around(filter), countTypes(found)),
       groups: sorted.slice(0, 20).map(([name, ids]) => ({ name, count: ids.size, emails: [...ids].slice(0, shownEmails) })),
     };
   }
