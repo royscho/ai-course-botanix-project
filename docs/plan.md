@@ -64,4 +64,6 @@ Checked in 1.3: `eve eval --agent <name>` reads `agents/<name>/evals/`, so each 
 
 Baseline (1.4, 2026-12-14, `agent/benchmark/results/original.jsonl`): 0 of 15 correct, the supplier site was never opened, median 537K input tokens (73K-1.49M, mostly cached) and 111 s per question. Form tokens are not included.
 
-Final agent (1.6, 2026-12-15, `agent/benchmark/results/final.jsonl`): 15 of 15 correct, median 8.2K input tokens (8.1K-8.3K) and 12 s per question. Still open in 1.6: held-out questions on both agents, and taking out one improvement at a time.
+Final agent (1.6, 2026-12-15, `agent/benchmark/results/final.jsonl`): 15 of 15 correct, median 8.2K input tokens (8.1K-8.3K) and 12 s per question.
+
+Held-out questions (1.6, 2026-12-15, `agent/benchmark/results/held-out.jsonl`): the new agent got 17 of 18 (S1-S6, 3 runs each). The failure was S6, a plant that is not on the site. Still open in 1.6: taking out one improvement at a time.
