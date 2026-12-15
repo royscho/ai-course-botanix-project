@@ -45,7 +45,7 @@ Starts after 1.6. Everything up to 2.6 is plain TypeScript in `retrieval/`.
 
 | Step | Build | Tests | You decide |
 |---|---|---|---|
-| **2.1 Expected answers** (done, answers are drafts) | You read the emails and write, for Q1-Q10, the answer, required emails and path; add one "no answer" question | Every cited email ID exists; every question has an answer or an explicit "no answer" | All answers; X and Y in Q7/Q10; whether "no reply in the data" means "not answered" |
+| **2.1 Expected answers** (done, answers confirmed by Roy) | You read the emails and write, for Q1-Q10, the answer, required emails and path; add one "no answer" question | Every cited email ID exists; every question has an answer or an explicit "no answer" | All answers; X and Y in Q7/Q10; whether "no reply in the data" means "not answered" |
 | **2.2 Loading** (done) | Typed loader; people, organizations and reply links by code | 42 threads, 56 messages, 41 addresses, 35 domains; unique IDs; replies resolve; malformed input fails | Task 2 location |
 | **2.3 Schema on paper** (done, see `graph.md`) | Walk each question's path through the draft schema before coding | Each 2.1 path can be expressed in the schema | Do threads that don't reply to each other connect? Which relations need a quantity or an identifier? |
 | **2.4 Extraction** (done) | First a small spike: call the ChatGPT-subscription model from a script. Then one LLM call per email, schema-validated, cached by content and prompt version | Mock model: valid, invalid and failed output; each fact's quote must appear in its email; instructions inside an email are ignored; cache hit makes no call. Real run: precision/recall on ~10 hand-labelled emails, share of "other" events, tokens per email | Event type list; hand labels |
@@ -74,4 +74,19 @@ Answering agent (2.7, 2026-12-15): `npm run ask -- "question"`. One trial questi
 
 First round (2026-12-15, each question once, read against the draft answers by hand): 9 right, Q2 partial: it left out that Diego's board still said 3 pm. About 14.5K tokens in per question. After one general rule in the agent's instructions (explain the whole chain when something went wrong) Q2 was right 3 of 3 times. The other nine have not been rerun with that rule.
 
-Evaluation (2.8, built, not run yet with the real model): `npm run evaluate -- --name <name>` with `--method graph|all-emails`, `--size 560|5600`, `--repeat 3`, `--only Q1,Q2`, `--questions <file>`. Results go to `retrieval/evaluation/results/`. Without a model, the slowest lookup takes under 0.1 s at 56,000 emails.
+Evaluation (2.8): `npm run evaluate -- --name <name>` with `--method graph|all-emails`, `--size 560|5600`, `--repeat 3`, `--only Q1,Q2`, `--questions <file>`. Results go to `retrieval/evaluation/results/`. Without a model, the slowest lookup takes under 0.1 s at 56,000 emails.
+
+Results (2026-12-15, 56 real emails, 10 questions x 3, same model and reasoning; graded by code, failed answers read by hand):
+
+| | Graph | All emails in one call |
+|---|---|---|
+| Right | 29 of 30 | 22 of 30 |
+| Tokens in per question, average (median) | 11.9K (8.6K) | 6.2K (6.2K) |
+| Seconds per question, average | 20 | 10 |
+
+- Graph, wrong once: Q8 did not name the customers.
+- All emails, wrong: Q3 x3 (no count, or 12 instead of 11; the late deliveries are still named first), Q9 x3 (contacts missing, once one invented), Q5 x1 (a customer missing), Q7 x1 (a step without an email; the graph agent may correct that, the single call may not).
+- The grader was too strict on wording at first (28 and 18). It was fixed after reading the failed answers, the same for both. The agent was tuned on these questions, so this is not an independent test.
+- The 12th complaint in Q3 is MSG-072, which Roy decided not to count. The model was not told.
+
+5,600 emails, mostly made up, 5 questions once: 5 of 5 right, 25.7K tokens in on average. All emails in one call would be about 400K (estimate).

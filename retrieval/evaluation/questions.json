@@ -159,13 +159,13 @@
       "lemon balm",
       "holy basil",
       "Rivermill",
-      "Roanwren",
-      "Copperfinch",
-      "Greenflint",
-      "Dunefield",
+      "Roan ?wren",
+      "Copper ?finch",
+      "Green ?flint",
+      "Dune ?field",
       "Cairn ?studio",
-      "Hazelcourt",
-      "Birchloom"
+      "Hazel ?court",
+      "Birch ?loom"
     ],
     "mustCite": [
       "MSG-006",
@@ -194,7 +194,7 @@
     ],
     "mustSay": [
       "20 April|April 20",
-      "not (\\w+ )?(guaranteed|a promise|a guarantee|promised|certain)|no guarantee|isn.t guaranteed|\\bNo\\b",
+      "not (\\w+ )?(guarantee|a promise|a guarantee|promised|certain)|no guarantee|isn.t guaranteed|\\bNo\\b",
       "aim|goal|target|hop"
     ],
     "mustCite": [
@@ -244,7 +244,7 @@
       "MSG-050"
     ],
     "mustSay": [
-      "late",
+      "\\blate|after the (agreed|promised)",
       "stock",
       "Willow ?arch",
       "Fernwharf",

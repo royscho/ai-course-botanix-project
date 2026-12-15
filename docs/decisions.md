@@ -63,6 +63,7 @@ Steps are in [plan.md](plan.md).
 | 55 | Proposed before any large run: 14 of 15 right at 5,600 emails, at most twice the tokens per question, every lookup under a second | A goal set after seeing the results proves nothing |
 | 56 | The customer is part of a project's name | In the large test all Centella projects became one, with a 36M character result |
 | 57 | Every tool result is cut (20 names, 30 connections or events, 12 emails per line) and says how many there are | Keeps a result under about 4K tokens at any size |
+| 58 | Roy confirmed the ten answers on 2026-12-15, with three choices: Alder House's "What happened yesterday?" (MSG-072) is not a complaint; losing Selssen puts Buyfon's whole 4 kg a month at risk; Michael's contacts are everyone outside Botanix who exchanged emails with him | The code graded against drafts until then |
 
 ## Proposed: confirm at the step shown
 

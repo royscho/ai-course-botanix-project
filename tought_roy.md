@@ -8,7 +8,7 @@ task 1
 task 2
 12. Decision: plain TypeScript core (loading, extraction, graph, tools), with only the answering agent (approach C) on Eve. Eve has evals with repeats, token usage, tool-call traces and a mock model, so task 1's eval setup is reused.
 
-Question set for task 2 (draft answers, not confirmed yet; numbers are message IDs in emails.json):
+Question set for task 2 (answers confirmed 2026-12-15; numbers are message IDs in emails.json):
 1. Who is in charge of the Centella project for Shannel? Steph. Proof: 061, 063, 065.
 2. Why was the Sage delivery late? The courier moved pickup PU-317 from 3 pm to noon and Michael agreed, but Diego's board still said 3 pm, so the van left without the box. No email shows that Michael told Diego or Anna. Proof: 066-072.
 3. What do customers complain about most? Late deliveries, 11 of 30 complaints. Proof:

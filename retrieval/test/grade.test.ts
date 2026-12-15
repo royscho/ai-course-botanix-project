@@ -43,3 +43,21 @@ test("among many emails the questions that count get a new right answer", async 
   assert.match(large[1].question, /Alder House/);
   assert.deepEqual(questionsFor(await loadInput(), questions), questions);
 });
+
+const saved = async (name: string): Promise<Result[]> =>
+  (await readFile(new URL(`../evaluation/results/${name}.jsonl`, import.meta.url), "utf8")).trim().split("\n").map((line) => JSON.parse(line));
+
+// Read by hand on 2026-12-15. "Roan Wren", "do not guarantee" and "a day after the agreed date" are right too.
+test("grades the 60 final answers as they were graded by hand", async () => {
+  const wrong = async (name: string) => {
+    const round = new Map<string, number>();
+    return (await saved(name)).flatMap(({ id, answer }) => {
+      round.set(id, (round.get(id) ?? 0) + 1);
+      return grade(questions.find((question) => question.id === id)!, answer).length > 0 ? [`${id} #${round.get(id)}`] : [];
+    });
+  };
+  // Leaves out which customers had the problems.
+  assert.deepEqual(await wrong("final-graph"), ["Q8 #3"]);
+  // Q3: no count or a wrong one. Q5: Rivermill missing. Q7: a step without an email. Q9: contacts missing.
+  assert.deepEqual(await wrong("final-all-emails"), ["Q3 #1", "Q9 #1", "Q3 #2", "Q5 #2", "Q9 #2", "Q3 #3", "Q7 #3", "Q9 #3"]);
+});
