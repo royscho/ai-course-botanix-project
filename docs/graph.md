@@ -35,6 +35,9 @@ If many events end up as "other", a type is missing. The model reads each email 
 | Event has Reference | | Q2 |
 | Event caused by Event | only when an email says so | Q10 |
 | Email answers Email | | Q2 |
+| Email mentions Organization or Reference | | Q2 |
+| Event reported by Organization | complaints only: the sender | Q3, Q5, Q8 |
+| Product is a form of Product | lemon balm seeds, lemon balm | Q8 |
 
 Every connection keeps its email, the date and the exact quote.
 Certainty is one of: stated, goal, estimate.

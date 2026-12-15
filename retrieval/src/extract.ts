@@ -1,6 +1,7 @@
 import { createHash } from "node:crypto";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Output, streamText, type LanguageModel } from "ai";
 import { z } from "zod";
 import type { Email } from "./emails.ts";
@@ -187,4 +188,14 @@ function namesDay(words: string) {
 
 function plain(text: string) {
   return text.toLowerCase().replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim();
+}
+
+/** Loads the saved result of every email that has been read. */
+export async function loadExtractions(folder: string | URL = new URL("../extractions/", import.meta.url)) {
+  const base = typeof folder === "string" ? folder : fileURLToPath(folder);
+  const files = (await readdir(base)).filter((file) => file.endsWith(".json")).sort();
+  const loaded = await Promise.all(
+    files.map(async (file) => [file.replace(/\.json$/, ""), (await readSaved(join(base, file)))!.result.extraction] as const),
+  );
+  return new Map(loaded);
 }

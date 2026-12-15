@@ -6,6 +6,7 @@
   "scripts": {
     "extract": "node src/extract-cli.ts",
     "check-labels": "node src/labels-cli.ts",
+    "graph": "node src/graph-cli.ts",
     "test": "node --test test/*.test.ts",
     "typecheck": "tsc"
   },

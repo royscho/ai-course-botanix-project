@@ -48,6 +48,9 @@ Steps are in [plan.md](plan.md).
 | 40 | Extractions are saved in `retrieval/extractions/`, one file per email, and read again only when the email, the instructions or the model change | No token is paid twice, and a stopped run continues where it was |
 | 41 | An email that gives no facts and no events is read once more | MSG-018 came back empty in one run and correct in the others |
 | 42 | Known error, left as is: Claybrook's late delivery (MSG-042) also gives a billing complaint | Fixing the instructions means reading all 56 emails again, and late deliveries stay first, 11 to 8 |
+| 43 | Names are joined by code only, without a model: an organization by its address, a first name by who is in the email, then Botanix, then anyone. A name that still fits several people stays apart, marked unsure | All names in the 56 emails were joined this way. With thousands of emails, the unsure ones show when a model is needed |
+| 44 | An organization gets the role most emails give it | One email marked Selssen as a customer |
+| 45 | The graph is a list of things and connections in memory, saved to `retrieval/graph.json`. The file is not committed | `npm run graph` rebuilds the same graph for free |
 
 ## Proposed: confirm at the step shown
 
