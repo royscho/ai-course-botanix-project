@@ -51,6 +51,9 @@ Steps are in [plan.md](plan.md).
 | 43 | Names are joined by code only, without a model: an organization by its address, a first name by who is in the email, then Botanix, then anyone. A name that still fits several people stays apart, marked unsure | All names in the 56 emails were joined this way. With thousands of emails, the unsure ones show when a model is needed |
 | 44 | An organization gets the role most emails give it | One email marked Selssen as a customer |
 | 45 | The graph is a list of things and connections in memory, saved to `retrieval/graph.json`. The file is not committed | `npm run graph` rebuilds the same graph for free |
+| 46 | The answering agent gets five read-only tools: `find`, `connections`, `events`, `count_events`, `read_emails`. Every result names its emails; an unknown ID is an error, not an empty result | An empty result must mean "the emails don't say", never "the name was wrong" |
+| 47 | `connections` compares the facts it returns and adds conflicts with both sides and the rule that prefers one: reply, first hand, more recent | The real emails have none, so this is tested with made-up emails only |
+| 48 | Different causes given for the same event are not compared | No real or planned question needs it; `events` still shows each cause |
 
 ## Proposed: confirm at the step shown
 
