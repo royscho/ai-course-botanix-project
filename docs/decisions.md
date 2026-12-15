@@ -38,6 +38,9 @@ Steps are in [plan.md](plan.md).
 | 30 | Keep reasoning at `high`; `medium` is not tested | `low` was also 5 of 5, with about the same tokens and time, because code does the calculation. Same level as the original keeps the comparison fair |
 | 31 | Six held-out questions S1-S6 run only on the new agent, 3 times each | Roy chose not to run the original on them, so they test the new agent on new questions and are not a comparison. Roy generated them after the agent was finished, using rules Claude wrote |
 | 32 | A plant missing from the site's plant list means nobody sells it: the agent says so and stops | In the held-out runs S6 failed 1 of 3 and used up to 37K tokens searching. S6 is now a development question, so its new 3 of 3 is reported separately from the 17 of 18 |
+| 33 | Task 2 lives in `retrieval/` with its own `package.json` | It shares no code with the supplier agent |
+| 34 | Ten questions in `retrieval/evaluation/questions.json`: six from `toughts.md`, four new. Answers are drafts until Roy confirms them | Four old ones were duplicates, too easy or had the answer "everyone"; the new ones test a goal vs a promise, a calculation, one plant across problems, and no answer |
+| 35 | The answering agent never reads `retrieval/evaluation/` | It holds the answers |
 
 ## Proposed: confirm at the step shown
 
