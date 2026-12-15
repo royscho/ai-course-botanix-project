@@ -37,6 +37,7 @@ Steps are in [plan.md](plan.md).
 | 29 | The agent pauses after 40K input tokens, cached included, and asks the user to continue or stop. In the benchmark this is the failure `stopped_by_limit` | Eve has a token limit, not a step limit. A normal question uses 8K, and a stuck one stays under 50K. In a long chat the question also appears after about 5 questions |
 | 30 | Keep reasoning at `high`; `medium` is not tested | `low` was also 5 of 5, with about the same tokens and time, because code does the calculation. Same level as the original keeps the comparison fair |
 | 31 | Six held-out questions S1-S6 run only on the new agent, 3 times each | Roy chose not to run the original on them, so they test the new agent on new questions and are not a comparison. Roy generated them after the agent was finished, using rules Claude wrote |
+| 32 | A plant missing from the site's plant list means nobody sells it: the agent says so and stops | In the held-out runs S6 failed 1 of 3 and used up to 37K tokens searching. S6 is now a development question, so its new 3 of 3 is reported separately from the 17 of 18 |
 
 ## Proposed: confirm at the step shown
 
