@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url";
 import { Output, streamText, type LanguageModel } from "ai";
 import { z } from "zod";
 import type { Email } from "./emails.ts";
+import { eventTypes } from "./event-types.ts";
 
 // Every field is required, null when the email doesn't say: the model API asks for that.
 const thing = z.object({
@@ -36,10 +37,7 @@ const fact = z.object({
 });
 
 const event = z.object({
-  type: z.enum([
-    "late_delivery", "no_stock", "packaging", "uneven_quality", "billing", "no_reply",
-    "delivery", "pickup", "pickup_change", "other",
-  ]).describe("packaging and uneven_quality are problems with the goods. Packing an order for pickup is 'pickup'."),
+  type: z.enum(eventTypes).describe("packaging and uneven_quality are problems with the goods. Packing an order for pickup is 'pickup'."),
   complaint: z.boolean().describe("True when a customer reports it to Botanix as a problem."),
   summary: z.string().describe("One short sentence. Only what this email says, no guessed cause."),
   date: date("The day it happened or is planned for. Work it out from the sent date when the email says 'today' or 'Tuesday'."),

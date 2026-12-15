@@ -1,0 +1,17 @@
+import { defineState } from "eve/context";
+import emails from "../../data/emails.json" with { type: "json" };
+import graph from "../../graph.json" with { type: "json" };
+import { parseEmails } from "../../src/emails.ts";
+import type { Graph } from "../../src/graph.ts";
+import { graphTools } from "../../src/tools.ts";
+
+export const tools = graphTools(graph as unknown as Graph, parseEmails(emails));
+
+/** The emails the tools returned in this conversation. An answer may cite only these. */
+export const seen = defineState<string[]>("botanix.seen-emails", () => []);
+
+export function remember<T>(result: T): T {
+  const ids = JSON.stringify(result).match(/\bMSG-\d+\b/g) ?? [];
+  seen.update((known) => [...new Set([...known, ...ids])]);
+  return result;
+}

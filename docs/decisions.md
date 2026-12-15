@@ -54,6 +54,9 @@ Steps are in [plan.md](plan.md).
 | 46 | The answering agent gets five read-only tools: `find`, `connections`, `events`, `count_events`, `read_emails`. Every result names its emails; an unknown ID is an error, not an empty result | An empty result must mean "the emails don't say", never "the name was wrong" |
 | 47 | `connections` compares the facts it returns and adds conflicts with both sides and the rule that prefers one: reply, first hand, more recent | The real emails have none, so this is tested with made-up emails only |
 | 48 | Different causes given for the same event are not compared | No real or planned question needs it; `events` still shows each cause |
+| 49 | The answering agent (`retrieval/agent/`) has only the five graph tools and `submit_answer`; all Eve default tools are off. Model and reasoning as in task 1 | It cannot open files or the web, so it cannot see the expected answers |
+| 50 | An answer is accepted only by `submit_answer`, after code checks that every step names an email and that a tool returned that email in this conversation | A made-up source is sent back. The checks do not prove the conclusion is right; that is step 2.8 |
+| 51 | The path shown is the list of tool calls that really happened, not what the agent says it did | It cannot be invented |
 
 ## Proposed: confirm at the step shown
 

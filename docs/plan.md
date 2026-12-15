@@ -51,7 +51,7 @@ Starts after 1.6. Everything up to 2.6 is plain TypeScript in `retrieval/`.
 | **2.4 Extraction** (done) | First a small spike: call the ChatGPT-subscription model from a script. Then one LLM call per email, schema-validated, cached by content and prompt version | Mock model: valid, invalid and failed output; each fact's quote must appear in its email; instructions inside an email are ignored; cache hit makes no call. Real run: precision/recall on ~10 hand-labelled emails, share of "other" events, tokens per email | Event type list; hand labels |
 | **2.5 Graph** (done) | Merge names (code first, LLM if unsure); build and save the graph | Same-name people stay separate; Shannel resolves without a domain; every relation has an email and date; save/load round trip; same input gives the same graph | Storage; when the LLM is asked |
 | **2.6 Graph tools** (done) | 4-6 read-only tools and the three conflict rules | Each tool against a small fixture graph: hit, empty, unknown name, multi-hop; each conflict rule on synthetic emails, showing both sides | What each tool takes and returns |
-| **2.7 Answering agent** | Eve agent with only those tools; returns conclusion, emails, path, conflicts, missing evidence | Mock model runs the loop; code rejects cited emails that don't exist or weren't returned by a tool; empty result gives "no answer" | Answer format |
+| **2.7 Answering agent** (done) | Eve agent with only those tools; returns conclusion, emails, path, conflicts, missing evidence | Mock model runs the loop; code rejects cited emails that don't exist or weren't returned by a tool; empty result gives "no answer" | Answer format |
 | **2.8 Evaluation** | All questions x 3, using the 1.3 runner; same questions with all emails in the prompt; cost projection to thousands of emails | Required emails and path checked in code; "no answer" question passes; tokens and time recorded for extraction and per question | How the conclusion is graded (exact facts or LLM judge); final claim |
 
 ## Every step is done when
@@ -69,3 +69,5 @@ Final agent (1.6, 2026-12-15, `agent/benchmark/results/final.jsonl`): 15 of 15 c
 Held-out questions (1.6, 2026-12-15, `agent/benchmark/results/held-out.jsonl`): the new agent got 17 of 18 (S1-S6, 3 runs each). The failure was S6, a plant that is not on the site. Still open in 1.6: taking out one improvement at a time.
 
 Extraction (2.4, 2026-12-15, `retrieval/extractions/`): all 56 emails read, 18 of 18 hand-labelled items found in 11 emails, all 30 complaints found and 29 exactly right. The instructions were tuned on some of these emails, so this is not an independent test. About 1.9K tokens per email.
+
+Answering agent (2.7, 2026-12-15): `npm run ask -- "question"`. One trial question (Q1) with the real model: right, 5.4K tokens in, 0.2K out, 10 s.

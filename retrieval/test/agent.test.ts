@@ -1,0 +1,67 @@
+import assert from "node:assert/strict";
+import { cp, mkdir, mkdtemp, readFile, rm, writeFile } from "node:fs/promises";
+import { join } from "node:path";
+import { test, type TestContext } from "node:test";
+import { fileURLToPath } from "node:url";
+import { ask } from "../src/ask.ts";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+type Call = { name: string; input: object };
+
+/** Runs a copy of the real agent on a fake model that makes these calls, so no tokens are used. */
+async function askFake(t: TestContext, calls: Call[], question = "Who runs it?") {
+  await mkdir(join(root, ".eve"), { recursive: true });
+  const copy = await mkdtemp(join(root, ".eve/test-"));
+  t.after(() => rm(copy, { recursive: true, force: true }));
+  for (const part of ["agent", "evals", "src", "data", "extractions", "package.json"]) await cp(join(root, part), join(copy, part), { recursive: true });
+  const seen = join(copy, "request.json");
+  await writeFile(
+    join(copy, "agent/agent.ts"),
+    `import { writeFileSync } from "node:fs";
+import { defineAgent } from "eve";
+import { mockModel } from "eve/evals";
+const calls = ${JSON.stringify(calls)};
+export default defineAgent({
+  defaultTools: false,
+  model: mockModel((request) => {
+    writeFileSync(${JSON.stringify(seen)}, JSON.stringify(request));
+    const next = calls[request.toolResults.length];
+    return next ? { toolCalls: [next] } : "I give up.";
+  }),
+});
+`,
+  );
+  const [row] = await ask([question], { root: copy });
+  return { row, request: JSON.parse(await readFile(seen, "utf8")) };
+}
+
+const steph = {
+  status: "answered",
+  conclusion: "Steph.",
+  steps: [{ finding: "Steph runs the Centella project.", emails: ["MSG-061"] }],
+  conflicts: [],
+  missing: [],
+};
+
+test("the agent looks things up, and its checked answer, calls and tokens are recorded", async (t) => {
+  const { row, request } = await askFake(t, [
+    { name: "find", input: { name: "Shannel" } },
+    { name: "connections", input: { id: "project:centella project" } },
+    { name: "submit_answer", input: steph },
+  ]);
+  assert.equal(row.error, null);
+  assert.deepEqual(row.answer, steph);
+  assert.deepEqual(row.calls.map(({ name }) => name), ["find", "connections", "submit_answer"]);
+  assert.ok(row.inputTokens > 0 && row.outputTokens > 0);
+  assert.deepEqual(
+    request.tools.map((tool: string | { name: string }) => (typeof tool === "string" ? tool : tool.name)).sort(),
+    ["connections", "count_events", "events", "find", "read_emails", "submit_answer"],
+  );
+});
+
+test("an answer that cites an email no tool returned is sent back", async (t) => {
+  const { row } = await askFake(t, [{ name: "submit_answer", input: steph }, { name: "find", input: { name: "Steph" } }]);
+  assert.equal(row.answer, null);
+  assert.match(row.error!, /no checked answer/i);
+  assert.deepEqual(row.calls.map(({ failed }) => failed), [true, false]);
+});
