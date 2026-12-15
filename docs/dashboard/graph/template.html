@@ -10,7 +10,7 @@
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
 main{display:grid;grid-template-columns:minmax(0,1fr) 380px;height:100vh;height:100dvh;min-height:560px}
-#field{position:relative;background:var(--field);color:#fff;display:flex;flex-direction:column}
+#field{container:field/inline-size;position:relative;background:var(--field);color:#fff;display:flex;flex-direction:column}
 header{padding:20px 24px 0}
 h1{font-size:clamp(26px,3vw,36px);line-height:1.08;margin:0 0 6px;font-weight:700}
 header p{margin:0;max-width:64ch;color:#cfe0d6}
@@ -38,6 +38,23 @@ dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 14px;margin:6px
 #map.on .node:not(.lit) text{display:none}#map.on .node.lit{opacity:1}#map.on .lit text{font-size:14px!important}#map.on .lit text.more{display:inline}
 #map.on line.lit{stroke:var(--project);stroke-opacity:.95}
 #map .node.main circle.dot{stroke:#fff;stroke-width:3}
+#view{display:flex;gap:6px;margin-top:12px}
+#view[hidden],#story[hidden],#kinds[hidden],#map[hidden],#zoom[hidden]{display:none}
+#view button{min-height:44px;padding:0 16px;border:1px solid #ffffff55;border-radius:8px;background:none;cursor:pointer}
+#view button[aria-pressed=true]{background:#fff;color:#123a2c;font-weight:600}
+#story{flex:1;min-height:0;overflow:auto;padding:24px;display:flex;flex-direction:column;align-items:center;justify-content:safe center;gap:22px}
+#talks{display:flex;align-items:center;width:100%;max-width:1240px}
+.talk{flex:1 1 0;border:1px solid #ffffff66;border-radius:12px;padding:14px;display:grid;gap:10px}
+.talk h3{margin:0;font-size:16px;line-height:1.3}
+.card{display:block;width:100%;text-align:start;border:0;border-radius:8px;background:#ffffff1c;padding:10px 12px;cursor:pointer;font-size:15px;line-height:1.4}
+.card:hover{background:#ffffff30}
+.card span{display:block;color:#cfe0d6;font-size:13px;margin-top:4px}
+.same{flex:0 0 auto;display:flex;flex-direction:column;gap:8px;padding:0 14px;background:linear-gradient(var(--project),var(--project)) center/100% 3px no-repeat}
+.same button{border:0;border-radius:8px;background:var(--project);color:#10241c;padding:8px 12px;min-height:44px;cursor:pointer;font-weight:700;line-height:1.25;max-width:150px}
+.same span{display:block;font-weight:400;font-size:13px}
+#end{max-width:860px;border:2px dashed #fff;border-radius:12px;padding:14px 18px;text-align:center}
+#end strong{display:block;margin-bottom:4px}#end p{margin:0}#end p+p{margin-top:6px;color:#cfe0d6;font-size:14px}
+#down{font-size:26px;line-height:1}
 #zoom{position:absolute;right:16px;bottom:16px;display:flex;gap:6px}
 #zoom button{min-width:44px;height:44px;padding:0 12px;border:1px solid #ffffff55;border-radius:8px;background:var(--field);cursor:pointer}
 aside{overflow-y:auto;padding:20px 20px 32px;border-left:1px solid var(--rule)}
@@ -55,11 +72,14 @@ q{display:block;color:var(--soft);overflow-wrap:anywhere}
 .link{vertical-align:baseline;border:0;background:none;padding:6px 0;min-height:32px;text-decoration:underline;text-underline-offset:3px;cursor:pointer;font-weight:600;margin-inline-end:8px;text-align:start}
 #mail{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--pick);border-radius:8px;padding:14px;margin:0 0 14px}
 :focus-visible{outline:3px solid var(--project);outline-offset:2px}
-@media(max-width:860px){main{display:block;height:auto}#field{height:78vh;min-height:520px}aside{border:0;overflow:visible}header{padding:18px 16px 0}#kinds{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#kinds button{flex:none}}
+@media(max-width:860px){main{display:block;height:auto}#field{height:78vh;min-height:520px}aside{border:0;overflow:visible}header{padding:18px 16px 0}#field:has(#story:not([hidden])){height:auto}#story{padding:20px 16px}#kinds{flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#kinds button{flex:none}}
+@container field (max-width:860px){#talks{flex-direction:column;align-items:stretch;max-width:640px;margin-inline:auto}.same{align-items:center;padding:12px 0;background-size:3px 100%}}
+@container field (max-width:1300px){#talks.four{flex-direction:column;align-items:stretch;max-width:640px;margin-inline:auto}.four .same{align-items:center;padding:12px 0;background-size:3px 100%}}
 </style></head><body>
 <main>
 <section id="field">
-<header><h1>What 56 Botanix emails say, as one graph</h1><p>Every line comes from an email. Choose a question, or select a dot or a line to see its details and proof.</p><div id="kinds" role="group" aria-label="Show or hide"></div></header>
+<header><h1>What 56 Botanix emails say, as one graph</h1><p>Every line comes from an email. Choose a question, or select a dot or a line to see its details and proof.</p><div id="kinds" role="group" aria-label="Show or hide"></div><div id="view" role="group" aria-label="How to show the answer" hidden><button id="as-story">As a story</button><button id="as-graph">In the graph</button></div></header>
+<div id="story" hidden></div>
 <svg id="map" role="img" aria-label="Network of companies, people, plants, events and the project found in the emails"></svg>
 <div id="tip" hidden></div><div id="zoom"><button id="in" aria-label="Zoom in">+</button><button id="out" aria-label="Zoom out">−</button><button id="all">Show all</button></div>
 </section>
@@ -67,7 +87,7 @@ q{display:block;color:var(--soft);overflow-wrap:anywhere}
 <input id="find" list="names" placeholder="Find a company, plant or person" aria-label="Find a company, plant or person"><datalist id="names"></datalist>
 <div id="detail" aria-live="polite"></div>
 <h2>Follow a question</h2><div id="asks"></div>
-<p class="soft" style="margin-top:16px">The answers are the ones we checked by hand. The lit lines show where each answer is in the graph. They are not a recording of the agent's searches.</p>
+<p class="soft" style="margin-top:16px">The answers are the ones we checked by hand. The lit lines show where each answer is in the graph. They are not a recording of the agent's searches. A story shows the emails that the agent itself gave as proof.</p>
 </aside>
 </main>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/d3/7.9.0/d3.min.js"></script>
@@ -173,7 +193,61 @@ for (const [kind, name] of kinds) {
   $("kinds").append(b);
 }
 
+const make = (tag, text, name) => { const e = document.createElement(tag); if (text) e.textContent = text; if (name) e.className = name; return e; };
+// An answer that joins a few conversations can be told as a story: the conversations side by side, and between them what they share.
+const order = ["reference", "organization", "project", "product"];
+const shared = { reference: "the same booking number", organization: "the same company", project: "the same project", product: "the same plant" };
+function storyOf(id) {
+  const cited = data.answers[id].emails.map((x) => mails.get(x)).sort((a, b) => a.sentAt.localeCompare(b.sentAt));
+  const talks = [...d3.group(cited, (m) => m.threadId).values()].map((list) => {
+    const thread = new Set(data.emails.filter((m) => m.threadId === list[0].threadId).map((m) => m.id));
+    const inside = (l) => thread.has(l.from.slice(6, 13)) || l.proof.some((p) => thread.has(p.email) && p.source === "model");
+    const things = new Set(links.filter((l) => !["emailed", "works_for", "form_of"].includes(l.type) && inside(l)).flatMap((l) => [l.source, l.target]).filter((n) => order.includes(n.kind) && n.id !== "organization:botanix"));
+    return { list, things };
+  });
+  if (talks.length < 2 || talks.length > 4) return null;
+  const common = (a, b) => [...a.things].filter((n) => b.things.has(n)).sort((x, y) => order.indexOf(x.kind) - order.indexOf(y.kind));
+  const orders = (rest) => (rest.length < 2 ? [rest] : rest.flatMap((x, i) => orders(rest.toSpliced(i, 1)).map((tail) => [x, ...tail])));
+  // The order in which every conversation shares something with the next one. Without one there is no story to tell.
+  const row = orders(talks).find((list) => list.every((x, i) => !i || common(list[i - 1], x).length > 0));
+  return row && { row, between: row.slice(1).map((x, i) => common(row[i], x)) };
+}
+function told(m) {
+  const events = nodes.filter((n) => n.id.startsWith(`event:${m.id}-`)).map((n) => n.full);
+  // The facts matter most: an event is told only when the email states no fact.
+  const facts = links.filter((l) => l.source.kind !== "event").flatMap((l) => l.proof).filter((p) => p.email === m.id && p.source === "model" && p.quote).map((p) => `“${p.quote}”`);
+  return [...new Set(facts.length ? facts : events)];
+}
+function tell(id, { row, between }) {
+  const talksRow = make("div"); talksRow.id = "talks"; talksRow.classList.toggle("four", row.length > 3);
+  row.forEach(({ list }, i) => {
+    if (i) {
+      const same = make("div", "", "same");
+      for (const n of between[i - 1].slice(0, 2)) { const b = make("button", n.label); b.append(make("span", shared[n.kind])); b.onclick = () => choose(n); same.append(b); }
+      talksRow.append(same);
+    }
+    const box = make("section", "", "talk"), who = [...new Set(list.flatMap((m) => [m.from, ...m.to]))].map((a) => byId.get(`person:${a}`)?.full ?? a);
+    box.append(make("h3", `Conversation: ${who.join(" and ")}`));
+    for (const m of list) { const card = make("button", told(m).join(" "), "card"); card.append(make("span", `${m.id}, ${day(m.sentAt)}`)); card.onclick = () => showMail(m.id); box.append(card); }
+    talksRow.append(box);
+  });
+  const end = make("div"), down = make("div", "↓"); end.id = "end"; down.id = "down"; down.setAttribute("aria-hidden", "true");
+  end.append(make("strong", "The agent's conclusion"), make("p", data.answers[id].conclusion), make("p", "Not saved in the graph: the agent worked it out from the facts above."));
+  $("story").replaceChildren(talksRow, down, end);
+}
+function show(view) {
+  const story = view === "story";
+  $("story").hidden = !story; $("kinds").hidden = story;
+  for (const id of ["map", "zoom"]) $(id).toggleAttribute("hidden", story);
+  $("as-story").setAttribute("aria-pressed", String(story)); $("as-graph").setAttribute("aria-pressed", String(!story));
+  if (story) svg.interrupt();
+  else fit(shown, false);
+}
+$("as-story").onclick = () => show("story");
+$("as-graph").onclick = () => show("graph");
+
 function light(litNodes, litLines, main) {
+  $("view").hidden = true; show("graph");
   svg.classed("on", true);
   dots.classed("lit", (n) => litNodes.has(n)).classed("main", (n) => n === main);
   lines.classed("lit", (l) => litLines.has(l)).attr("marker-end", (l) => (litLines.has(l) ? "url(#arrow)" : null));
@@ -186,9 +260,9 @@ function light(litNodes, litLines, main) {
   fit([...litNodes]);
   document.querySelector("aside").scrollTop = 0;
 }
-const make = (tag, text, name) => { const e = document.createElement(tag); if (text) e.textContent = text; if (name) e.className = name; return e; };
 const press = (id) => { for (const b of $("asks").children) b.setAttribute("aria-pressed", String(b.dataset.id === id)); };
 function reset() {
+  $("view").hidden = true; show("graph");
   svg.classed("on", false); dots.classed("lit main", false); lines.classed("lit", false).attr("marker-end", null); words.classed("lit", false); hits.classed("off", (l) => l.type === "emailed"); press();
   $("detail").replaceChildren(make("h2", "Start here"), make("p", "The big green dots are plants. Around each one are the customers, deliveries and complaints about it."));
   fit(nodes);
@@ -271,6 +345,8 @@ for (const { id, question, answer } of data.questions) {
     const path = paths[id]();
     light(new Set(path.flatMap((l) => [l.source, l.target])), new Set(path));
     press(id);
+    const story = storyOf(id);
+    if (story) { tell(id, story); $("view").hidden = false; show("story"); }
     const proof = [...new Set(path.flatMap((l) => l.proof.map((p) => p.email)))].sort();
     const row = make("p"); row.append("Emails on these lines: ", ...mailLinks(proof));
     $("detail").replaceChildren(make("h2", question), make("p", answer), row);
