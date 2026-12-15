@@ -36,6 +36,7 @@ Steps are in [plan.md](plan.md).
 | 28 | `find_cheapest` reads the plant page again and checks every copied supplier, price, unit, stock, form, origin and the discount rule before calculating; a mismatch is an error back to the model. The answer names the page | The copy is the one step left to the model; a wrong copy would give a confident wrong price |
 | 29 | The agent pauses after 40K input tokens, cached included, and asks the user to continue or stop. In the benchmark this is the failure `stopped_by_limit` | Eve has a token limit, not a step limit. A normal question uses 8K, and a stuck one stays under 50K. In a long chat the question also appears after about 5 questions |
 | 30 | Keep reasoning at `high`; `medium` is not tested | `low` was also 5 of 5, with about the same tokens and time, because code does the calculation. Same level as the original keeps the comparison fair |
+| 31 | Six held-out questions S1-S6 run only on the new agent, 3 times each | Roy chose not to run the original on them, so they test the new agent on new questions and are not a comparison. Roy generated them after the agent was finished, using rules Claude wrote |
 
 ## Proposed: confirm at the step shown
 

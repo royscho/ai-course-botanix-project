@@ -19,7 +19,7 @@ export async function runBenchmark({
   version,
   commit,
   file,
-  questions: ids = allQuestions.map(({ id }) => id),
+  questions: ids = allQuestions.filter(({ heldOut }) => !heldOut).map(({ id }) => id),
   repeat,
   append = false,
   env = process.env,

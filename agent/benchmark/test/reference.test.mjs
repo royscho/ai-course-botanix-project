@@ -36,6 +36,27 @@ const expected = {
   },
   D4: { status: "insufficient_stock", availableGrams: 3500 },
   D5: { status: "no_offer" },
+  S1: {
+    status: "ok",
+    totalCents: 776,
+    lines: [{ supplier: "Merewood Herb Supply", grams: 400, cents: 776 }],
+  },
+  S2: {
+    status: "ok",
+    totalCents: 5415,
+    lines: [
+      { supplier: "Stone Mill Botanicals", grams: 1500, cents: 2850 },
+      { supplier: "Vale Herb Growers", grams: 900, cents: 2565 },
+    ],
+  },
+  S3: {
+    status: "ok",
+    totalCents: 2280,
+    lines: [{ supplier: "Merewood Herb Supply", grams: 800, cents: 2280 }],
+  },
+  S4: { status: "no_offer" },
+  S5: { status: "no_offer" },
+  S6: { status: "no_offer" },
 };
 
 test("every question has a pinned expected answer", () => {

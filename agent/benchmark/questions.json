@@ -23,5 +23,41 @@
     "id": "D5",
     "text": "i want 500g of dry sage from india. which suppliers will give me the cheapest deal?",
     "request": { "plant": "sage", "form": "Dry", "origin": "India", "grams": 500 }
+  },
+  {
+    "id": "S1",
+    "heldOut": true,
+    "text": "Need 400 g of dry sage, any country is fine. What's the cheapest deal for the full amount?",
+    "request": { "plant": "sage", "form": "Dry", "grams": 400 }
+  },
+  {
+    "id": "S2",
+    "heldOut": true,
+    "text": "Quick one: cheapest deal for 2.4 kg of dry peppermint, any country works.",
+    "request": { "plant": "peppermint", "form": "Dry", "grams": 2400 }
+  },
+  {
+    "id": "S3",
+    "heldOut": true,
+    "text": "Can you find the cheapest full order for 800 g of raw holy basil? Any country is fine.",
+    "request": { "plant": "holy-basil", "form": "Raw", "grams": 800 }
+  },
+  {
+    "id": "S4",
+    "heldOut": true,
+    "text": "Need half a kilo of dry chamomile from Grece. Cheapest deal for the full amount, please.",
+    "request": { "plant": "chamomile", "form": "Dry", "origin": "Greece", "grams": 500 }
+  },
+  {
+    "id": "S5",
+    "heldOut": true,
+    "text": "I need the cheapest deal for the full 30 kg of dry lemon balm from France.",
+    "request": { "plant": "lemon-balm", "form": "Dry", "origin": "France", "grams": 30000 }
+  },
+  {
+    "id": "S6",
+    "heldOut": true,
+    "text": "I need 750 g of powdered turmeric from India. Which supplier has enough in stock, and what would it cost?",
+    "request": { "plant": "turmeric", "form": "Powdered", "origin": "India", "grams": 750 }
   }
 ]

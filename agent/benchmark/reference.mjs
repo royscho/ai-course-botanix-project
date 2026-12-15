@@ -12,9 +12,6 @@ export function lineCents(offer, grams) {
 
 // Tries every split in 100 g steps, so the result does not depend on a shortcut.
 export function findCheapest(offers, { plant, form, origin, grams }) {
-  if (!(grams > 0) || grams % stepGrams !== 0) {
-    throw new Error(`Quantity must be a positive multiple of 100 g; got ${grams}.`);
-  }
   const matches = offers.filter(
     (offer) =>
       offer.plant.id === plant &&
@@ -22,6 +19,9 @@ export function findCheapest(offers, { plant, form, origin, grams }) {
       (!origin || offer.origin === origin),
   );
   if (!matches.length) return { status: "no_offer" };
+  if (!(grams > 0) || grams % stepGrams !== 0) {
+    throw new Error(`Quantity must be a positive multiple of 100 g; got ${grams}.`);
+  }
 
   const availableGrams = matches.reduce((sum, offer) => sum + offer.stockGrams, 0);
   if (availableGrams < grams) return { status: "insufficient_stock", availableGrams };
