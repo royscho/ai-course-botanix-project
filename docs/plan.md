@@ -120,3 +120,9 @@ From how many emails is the graph cheaper per question? Same five questions, mad
 - Not tested: questions the agent was not tuned on.
 
 With decisions 61 and 62 (commit 0999f8b, same check): 30 of 30 right, 10.8K tokens in per question, 23 s. All conclusions were read by hand: no material error, one clumsy sentence (Q10: "after the promised time, before its Friday morning trial"). One answer more than before is within the noise. It costs 24% more, mostly Q7 and Q4: the agent asks for one type of connection at a time and then looks up what was left out.
+
+**With whole lists in one result** (decision 63, commit 7f9500e, same check, `final-graph-4`): 29 of 30 right, 7.9K tokens in per question, 18 s. That is 27% cheaper than the version before and under the 9K goal. All conclusions were read by hand: no material error. The one miss is Q10: the conclusion says that the emails give no reason, but the status was `answered` instead of `no_answer`. One answer to Q3 says 3 billing complaints instead of 2 (known error, MSG-042).
+
+The graph now becomes cheaper per question at about 80 emails (estimate: at 120 and 240 emails only earlier versions were measured).
+
+Results page: `docs/dashboard/task-2/`.

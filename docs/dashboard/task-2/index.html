@@ -1,0 +1,254 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.bx{display:grid;gap:36px;max-width:1000px;color:var(--color-fg)}
+.bx>*,.bx-cards>*,.bx-notes>*{min-width:0}
+.bx h1{font-family:var(--font-anthropic-serif);font-weight:400;font-size:clamp(26px,4.5vw,34px);line-height:1.15;margin:0 0 14px}
+.bx h2{font-size:var(--cds-font-size-heading);font-weight:var(--cds-font-weight-medium);line-height:1.3;margin:0 0 8px}
+.bx p{margin:0;line-height:1.5}
+.bx .bx-sub{color:var(--color-fg-muted);margin-bottom:14px}
+.bx-lead{font-size:var(--cds-font-size-heading);margin-bottom:10px!important}
+.bx-lead b{font-weight:inherit}
+.bx-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:16px}
+.bx-card{background:var(--color-panel);border:1px solid var(--color-border-line);border-radius:var(--cds-radius);padding:var(--cds-pad-lg)}
+.bx-cards .bx-card{display:grid;gap:8px;align-content:start;color:var(--color-fg-muted)}
+.bx-cards h3{font-size:inherit;font-weight:400;margin:0}
+.bx-big{font-family:var(--font-anthropic-serif);font-size:32px;line-height:1.2;color:var(--color-fg);font-variant-numeric:tabular-nums}
+.bx-chart{position:relative;min-height:340px}
+.bx-row{padding:8px 0}
+.bx-track{position:relative;height:20px;margin-top:5px}
+.bx-fill{height:100%;min-width:3px;border-radius:3px}
+.bx-tick{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--cds-chart-muted)}
+.bx-limit{position:absolute;top:-5px;bottom:-5px;border-left:1px dashed var(--color-fg)}
+.bx-val{position:absolute;top:0;line-height:20px;white-space:nowrap;padding-left:10px;color:var(--color-fg-muted);font-variant-numeric:tabular-nums}
+.bx-tip{position:absolute;pointer-events:none;background:var(--cds-surface-popover);border:1px solid var(--cds-border);box-shadow:var(--cds-shadow-popover);border-radius:var(--cds-radius);padding:8px 10px;font-size:var(--cds-font-size-caption);line-height:1.5;max-width:240px;z-index:2}
+.bx-ok{color:var(--color-ok)}.bx-bad{color:var(--color-bad)}
+.bx-scroll{overflow-x:auto}
+.bx table{border-collapse:collapse;width:100%;min-width:600px}
+.bx th,.bx td{text-align:left;vertical-align:top;padding:10px 14px 10px 0;border-bottom:1px solid var(--color-border-line);line-height:1.4}
+.bx th{font-weight:var(--cds-font-weight-medium);color:var(--color-fg-muted)}
+.bx .bx-n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.bx-after{margin-top:16px!important}
+.bx-notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:20px 32px}
+.bx-notes h3{font-size:inherit;font-weight:var(--cds-font-weight-medium);margin:0 0 4px}
+.bx-notes p{color:var(--color-fg-muted)}
+.bx-legend{display:flex;flex-wrap:wrap;gap:6px 20px;margin-bottom:10px!important;color:var(--color-fg-muted)}
+.bx-key{display:inline-block;width:14px;height:3px;vertical-align:middle;margin-right:6px}
+.bx-lines{position:relative;min-height:300px}
+.bx-lines svg{display:block;width:100%}
+.bx-lines text{font-family:var(--font-anthropic-sans);font-size:var(--cds-font-size-caption);fill:var(--cds-text-secondary)}
+</style>
+<div class="bx">
+  <header id="top">
+    <h1>Botanix email graph: <span data-draw="graphCorrect" data-source="headline" data-field="graphCorrect" data-row="0">—</span> of <span data-draw="graphRuns" data-source="headline" data-field="graphRuns" data-row="0">—</span> answers right, against <span data-draw="allCorrect" data-source="headline" data-field="allCorrect" data-row="0">—</span> without it</h1>
+    <p class="bx-lead">The agent looks up facts in a graph built from the emails, and proves every step with an email. It uses <span data-draw="graphTokens" data-source="headline" data-field="graphTokens" data-row="0">—</span> input tokens per question. Giving the model all the emails at once uses <span data-draw="allTokens" data-source="headline" data-field="allTokens" data-row="0">—</span>, but it makes more mistakes.</p>
+    <p class="bx-sub">Task 2 of "Modernizing Botanix with AI": answer questions from <span data-draw="emails" data-source="headline" data-field="emails" data-row="0">—</span> company emails. Both methods use gpt-6-luna-fast with high reasoning, 10 questions, 3 runs each. Right means the right conclusion and the emails that prove it.</p>
+  </header>
+
+  <section class="bx-cards" id="results" aria-label="Main results">
+    <div class="bx-card" id="card-correct" data-embeddable>
+      <h3>Right, with proof</h3>
+      <div class="bx-big"><span data-draw="graphCorrect" data-source="headline" data-field="graphCorrect" data-row="0">—</span>/<span data-draw="graphRuns" data-source="headline" data-field="graphRuns" data-row="0">—</span></div>
+      <p><span data-draw="allCorrect" data-source="headline" data-field="allCorrect" data-row="0">—</span>/<span data-draw="allRuns" data-source="headline" data-field="allRuns" data-row="0">—</span> with all emails in one call</p>
+    </div>
+    <div class="bx-card" id="card-tokens" data-embeddable>
+      <h3>Average input tokens per question</h3>
+      <div class="bx-big"><span data-draw="graphTokens" data-source="headline" data-field="graphTokens" data-row="0">—</span></div>
+      <p><span data-draw="allTokens" data-source="headline" data-field="allTokens" data-row="0">—</span> with all emails in one call · <span data-draw="firstTokens" data-source="headline" data-field="firstTokens" data-row="0">—</span> in our first version. Cached tokens included.</p>
+    </div>
+    <div class="bx-card" id="card-time" data-embeddable>
+      <h3>Average time per question</h3>
+      <div class="bx-big"><span data-draw="graphSeconds" data-source="headline" data-field="graphSeconds" data-row="0">—</span></div>
+      <p><span data-draw="allSeconds" data-source="headline" data-field="allSeconds" data-row="0">—</span> with all emails in one call, which is faster</p>
+    </div>
+    <div class="bx-card" id="card-even" data-embeddable>
+      <h3>Cheaper per question from about</h3>
+      <div class="bx-big"><span data-draw="evenAt" data-source="headline" data-field="evenAt" data-row="0">—</span> emails</div>
+      <p>estimated from the chart below; building the graph is extra</p>
+    </div>
+  </section>
+
+  <section class="bx-card" id="scale" data-embeddable>
+    <h2>With more emails, the graph costs a little more and reading them all costs a lot more</h2>
+    <p class="bx-sub">Average input tokens per question, on questions Q1, Q2, Q3, Q4 and Q10. The emails above 56 are made up. At 120 and 240 the graph was measured once per question with an earlier version, and reading all emails was measured on one question.</p>
+    <p class="bx-legend"><span><i class="bx-key" data-color="0"></i>Graph</span><span><i class="bx-key" data-color="1"></i>All emails in one call</span></p>
+    <div class="bx-lines dash-skeleton" data-draw="scaleChart" data-source="scale"></div>
+    <p class="bx-after">With 5,600 emails, an early version of the graph agent got <span data-draw="largeCorrect" data-source="headline" data-field="largeCorrect" data-row="0">—</span> of <span data-draw="largeRuns" data-source="headline" data-field="largeRuns" data-row="0">—</span> right at <span data-draw="largeTokens" data-source="headline" data-field="largeTokens" data-row="0">—</span> tokens per question.</p>
+  </section>
+
+  <section class="bx-card" id="questions">
+    <h2>The ten questions, three runs each</h2>
+    <p class="bx-sub">Tokens are the average of the three runs.</p>
+    <div class="bx-scroll"><table data-source="byQuestion" data-row-key="question">
+      <thead><tr><th data-field="question">No.</th><th data-field="asked">Question</th><th data-field="answer">Correct answer</th><th class="bx-n" data-field="allCorrect">All emails</th><th class="bx-n" data-field="graphCorrect">Graph</th><th class="bx-n" data-field="allTokens">All emails tokens</th><th class="bx-n" data-field="graphTokens">Graph tokens</th></tr></thead>
+      <tbody data-draw="questionRows"></tbody>
+    </table></div>
+    <p class="bx-after">The graph's one miss is Q10. The answer itself is right: the emails do not say why the peppermint was late. But the agent marked it "answered" instead of "no answer". All emails in one call lost customers or contacts in Q5 and Q9, gave no count or a wrong one in Q3, and left one step of Q7 without an email.</p>
+  </section>
+
+  <section class="bx-card" id="versions" data-embeddable>
+    <h2>Input tokens per question in each version of the graph agent</h2>
+    <p class="bx-sub">Average of 10 questions, 3 runs each, with the number of right answers. A difference of one right answer is within the noise.</p>
+    <div class="bx-chart dash-skeleton" data-draw="versionChart" data-source="versions"></div>
+  </section>
+
+  <section id="how">
+    <h2>How it works</h2>
+    <div class="bx-notes">
+      <div><h3>1. Read each email once</h3><p>The model copies out facts and events, each with a quote. Code checks that the quote is really in the email.</p></div>
+      <div><h3>2. Build the graph in code</h3><p>People, companies, plants, projects and events become points. Facts become the lines between them, and every line keeps its email.</p></div>
+      <div><h3>3. Follow the connections</h3><p>The agent has five lookup tools. Each result says what it left out, and quotes emails the graph may have missed.</p></div>
+      <div><h3>4. Check before answering</h3><p>Code refuses an answer if a step has no email, or if the agent never saw that email.</p></div>
+    </div>
+  </section>
+
+  <section id="limits">
+    <h2>What to keep in mind</h2>
+    <div class="bx-notes">
+      <div><h3>We built it on these ten questions</h3><p>No new, unseen questions have been tested yet, so the score on other questions may be lower.</p></div>
+      <div><h3>For 56 emails the graph is not cheaper</h3><p>Here it buys accuracy and proof, not savings. Building it also costs about 1.9K tokens per email, once.</p></div>
+      <div><h3>One known error in the graph</h3><p>One late-delivery email was also read as a billing complaint, so billing shows 3 instead of 2. It does not change any conclusion.</p></div>
+    </div>
+  </section>
+</div>
+<script>
+dash.calc('scale', {
+  inputs: ['runs'], title: 'Cost as the emails grow', description: 'Average input tokens on Q1, Q2, Q3, Q4 and Q10 for each method and number of emails.',
+  fn: (runs) => [['graph', 'final-graph-4'], ['graph', 'cross-graph-120'], ['graph', 'cross-graph-240'], ['all-emails', 'final-all-emails'], ['all-emails', 'cross-all-120'], ['all-emails', 'cross-all-240']].map(([method, run]) => {
+    const rows = runs.filter((r) => r.run === run && ['Q1', 'Q2', 'Q3', 'Q4', 'Q10'].includes(r.question));
+    return { method, emails: rows[0].emails, tokens: d3.mean(rows, (r) => r.inputTokens), runs: rows.length };
+  }),
+});
+dash.calc('headline', {
+  inputs: ['runs', 'scale'], title: 'Graph against all emails in one call', description: 'Scores and averages of the final graph agent, the method without a graph, the first version and the 5,600-email test. The meeting point is where straight lines between the measured points at 56 and 120 emails cross.',
+  fn: (runs, scale) => {
+    const of = (run) => runs.filter((r) => r.run === run);
+    const right = (rows) => rows.filter((r) => r.correct).length;
+    const mean = (rows, column) => d3.mean(rows, (r) => r[column]);
+    const graph = of('final-graph-4'), all = of('final-all-emails'), first = of('final-graph'), large = of('large-5600-first');
+    const at = (method, emails) => scale.find((r) => r.method === method && r.emails === emails).tokens;
+    const before = at('graph', 56) - at('all-emails', 56), after = at('all-emails', 120) - at('graph', 120);
+    return [{
+      emails: graph[0].emails, graphCorrect: right(graph), graphRuns: graph.length, allCorrect: right(all), allRuns: all.length,
+      graphTokens: mean(graph, 'inputTokens'), allTokens: mean(all, 'inputTokens'), firstTokens: mean(first, 'inputTokens'),
+      graphSeconds: mean(graph, 'seconds'), allSeconds: mean(all, 'seconds'),
+      evenAt: Math.round((56 + (64 * before) / (before + after)) / 10) * 10,
+      largeCorrect: right(large), largeRuns: large.length, largeTokens: mean(large, 'inputTokens'),
+    }];
+  },
+});
+dash.calc('versions', {
+  inputs: ['runs'], title: 'Versions of the graph agent', description: 'Average input tokens and right answers of each version, 10 questions with 3 runs each.',
+  fn: (runs) => ['final-graph', 'improve-3-short-results', 'final-graph-2', 'final-graph-3', 'final-graph-4'].map((run) => {
+    const rows = runs.filter((r) => r.run === run);
+    return { run, change: rows[0].change, correct: rows.filter((r) => r.correct).length, runs: rows.length,
+      tokens: d3.mean(rows, (r) => r.inputTokens), worst: d3.max(rows, (r) => r.inputTokens), seconds: d3.mean(rows, (r) => r.seconds) };
+  }),
+});
+dash.calc('byQuestion', {
+  inputs: ['runs'], title: 'Results per question', description: 'Both methods on Q1 to Q10, 56 emails.',
+  fn: (runs) => ['Q1', 'Q2', 'Q3', 'Q4', 'Q5', 'Q6', 'Q7', 'Q8', 'Q9', 'Q10'].map((question) => {
+    const of = (run) => runs.filter((r) => r.run === run && r.question === question);
+    const all = of('final-all-emails'), graph = of('final-graph-4');
+    const score = (rows) => `${rows.filter((r) => r.correct).length}/${rows.length}`;
+    return { question, asked: graph[0].asked, answer: graph[0].answer, allCorrect: score(all), graphCorrect: score(graph),
+      allTokens: d3.mean(all, (r) => r.inputTokens), graphTokens: d3.mean(graph, (r) => r.inputTokens) };
+  }),
+});
+
+const short = (n) => `${(n / 1e3).toFixed(1)}K`;
+const seconds = (n) => `${Math.round(n)} s`;
+const formats = { graphTokens: short, allTokens: short, firstTokens: short, largeTokens: short, graphSeconds: seconds, allSeconds: seconds };
+for (const name of ['emails', 'graphCorrect', 'graphRuns', 'allCorrect', 'allRuns', 'graphTokens', 'allTokens', 'firstTokens', 'graphSeconds', 'allSeconds', 'evenAt', 'largeCorrect', 'largeRuns', 'largeTokens']) {
+  dash.draw(name, (el) => {
+    const { status, data } = dash.data('headline');
+    el.textContent = status === 'ok' && data?.[0] ? (formats[name] ?? String)(data[0][name]) : '—';
+  });
+}
+for (const key of document.querySelectorAll('.bx-key')) key.style.background = dash.colors[Number(key.dataset.color)];
+
+// Clears a chart and returns its rows, or null when there is nothing to draw yet.
+function ready(el, source) {
+  const { status, data } = dash.data(source);
+  if (status === 'loading') return null;
+  el.classList.remove('dash-skeleton');
+  el.replaceChildren();
+  if (status === 'error') d3.select(el).append('p').text('This chart could not load its data.');
+  return status === 'ok' && data?.length ? data : null;
+}
+function tooltip(el) {
+  const tip = d3.select(el).append('div').attr('class', 'bx-tip').style('display', 'none');
+  return {
+    hide: () => tip.style('display', 'none'),
+    show: (event, text) => {
+      tip.style('display', 'block').text(text);
+      const [left, top] = d3.pointer(event, el);
+      const node = tip.node();
+      tip.style('left', `${Math.max(0, Math.min(left + 12, el.clientWidth - node.offsetWidth))}px`)
+        .style('top', `${Math.max(0, Math.min(top + 14, el.clientHeight - node.offsetHeight))}px`);
+    },
+  };
+}
+
+dash.draw('scaleChart', (el) => {
+  const data = ready(el, 'scale');
+  if (!data) return;
+  const width = el.clientWidth, height = 300, left = 44, right = 24, top = 24, bottom = 44;
+  const x = d3.scaleLinear([0, 260], [left, width - right]);
+  const y = d3.scaleLinear([0, d3.max(data, (d) => d.tokens) * 1.08], [height - bottom, top]);
+  const svg = d3.select(el).append('svg').attr('viewBox', `0 0 ${width} ${height}`).attr('role', 'img')
+    .attr('aria-label', data.map((d) => `${d.method === 'graph' ? 'Graph' : 'All emails'}, ${d.emails} emails: ${short(d.tokens)} tokens`).join('; '));
+  for (const tick of y.ticks(5)) {
+    svg.append('line').attr('x1', left).attr('x2', width - right).attr('y1', y(tick)).attr('y2', y(tick)).style('stroke', 'var(--cds-chart-grid)');
+    svg.append('text').attr('x', left - 8).attr('y', y(tick) + 4).attr('text-anchor', 'end').text(tick ? `${tick / 1e3}K` : '0');
+  }
+  for (const emails of [56, 120, 240]) svg.append('text').attr('x', x(emails)).attr('y', height - bottom + 18).attr('text-anchor', 'middle').text(emails);
+  svg.append('text').attr('x', (left + width - right) / 2).attr('y', height - 6).attr('text-anchor', 'middle').text('Number of emails');
+  const tip = tooltip(el);
+  ['graph', 'all-emails'].forEach((method, i) => {
+    const points = data.filter((d) => d.method === method);
+    svg.append('path').attr('d', d3.line((d) => x(d.emails), (d) => y(d.tokens))(points)).style('fill', 'none').style('stroke', dash.colors[i]).style('stroke-width', 2);
+    for (const d of points) {
+      // The higher value gets its label above the point, the lower one below.
+      const higher = data.every((o) => o.emails !== d.emails || o.tokens <= d.tokens);
+      svg.append('circle').attr('cx', x(d.emails)).attr('cy', y(d.tokens)).attr('r', 4).style('fill', dash.colors[i]);
+      svg.append('text').attr('x', x(d.emails)).attr('y', y(d.tokens) + (higher ? -10 : 20)).attr('text-anchor', 'middle').text(short(d.tokens));
+      svg.append('circle').attr('cx', x(d.emails)).attr('cy', y(d.tokens)).attr('r', 16).style('fill', 'transparent')
+        .on('pointerenter pointermove', (event) => tip.show(event, `${method === 'graph' ? 'Graph' : 'All emails in one call'}, ${d.emails} emails: ${d3.format(',.0f')(d.tokens)} tokens per question, ${d.runs} ${d.runs === 1 ? 'run' : 'runs'}.`))
+        .on('pointerleave', tip.hide);
+    }
+  });
+});
+
+dash.draw('versionChart', (el) => {
+  const data = ready(el, 'versions');
+  if (!data) return;
+  const x = d3.scaleLinear([0, d3.max(data, (d) => d.tokens)], [0, Math.max(60, el.clientWidth - 120)]);
+  const rows = d3.select(el).selectAll('.bx-row').data(data).join('div').attr('class', 'bx-row');
+  rows.append('div').text((d, i) => `${i + 1}. ${d.change}`);
+  const track = rows.append('div').attr('class', 'bx-track').attr('role', 'img')
+    .attr('aria-label', (d) => `${d.change}: ${short(d.tokens)} input tokens on average, right in ${d.correct} of ${d.runs}`);
+  track.append('div').attr('class', 'bx-fill').style('width', (d) => `${x(d.tokens)}px`).style('background', dash.colors[0]);
+  track.append('div').attr('class', 'bx-val').style('left', (d) => `${x(d.tokens)}px`).text((d) => `${short(d.tokens)} · ${d.correct}/${d.runs}`);
+  const tip = tooltip(el);
+  rows.on('pointerenter pointermove', (event, d) => tip.show(event, `Average ${d3.format(',.0f')(d.tokens)} tokens, most expensive run ${d3.format(',')(d.worst)}. ${seconds(d.seconds)} on average. Right in ${d.correct} of ${d.runs}.`))
+    .on('pointerleave', tip.hide);
+});
+
+function table(name, source, columns) {
+  dash.draw(name, (el) => {
+    const { status, data } = dash.data(source);
+    const body = d3.select(el);
+    body.selectAll('tr').remove();
+    if (status === 'error') body.append('tr').append('td').attr('colspan', columns.length).text('This table could not load its data.');
+    if (status !== 'ok') return;
+    const lines = body.selectAll('tr').data(data).join('tr').attr('data-key', (d) => d.question);
+    for (const [column, show, style] of columns) {
+      lines.append('td').attr('class', (d) => (style ? style(d[column]) : null)).text((d) => (show ? show(d[column]) : d[column]));
+    }
+  });
+}
+const number = () => 'bx-n';
+const score = (text) => `bx-n ${text.split('/')[0] === text.split('/')[1] ? 'bx-ok' : 'bx-bad'}`;
+table('questionRows', 'byQuestion', [['question'], ['asked'], ['answer'], ['allCorrect', null, score], ['graphCorrect', null, score], ['allTokens', short, number], ['graphTokens', short, number]]);
+</script>
