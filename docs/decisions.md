@@ -41,6 +41,9 @@ Steps are in [plan.md](plan.md).
 | 33 | Task 2 lives in `retrieval/` with its own `package.json` | It shares no code with the supplier agent |
 | 34 | Ten questions in `retrieval/evaluation/questions.json`: six from `toughts.md`, four new. Answers are drafts until Roy confirms them | Four old ones were duplicates, too easy or had the answer "everyone"; the new ones test a goal vs a promise, a calculation, one plant across problems, and no answer |
 | 35 | The answering agent never reads `retrieval/evaluation/` | It holds the answers |
+| 36 | Separate conversations connect only through a shared organization, person, project or reference | The same plant or a similar date would mix up different customers |
+| 37 | The graph stores only what an email says; the answering agent draws conclusions and marks them as its own | A guessed cause saved in the graph would later look like a proven fact |
+| 38 | Every connection keeps its email, date, quote and certainty (stated, goal, estimate) | "5 kg" for Shannel is a goal, not a promise |
 
 ## Proposed: confirm at the step shown
 
