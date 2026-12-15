@@ -68,6 +68,7 @@ Steps are in [plan.md](plan.md).
 | 60 | Complaints are counted in emails, not events | The agent said "11 of 31" because MSG-042 is in the graph twice (decision 42). There are 30 |
 | 61 | Every tool result says what a filter or a limit left out, and which emails name the thing while the graph has nothing from them. The agent must look there before it says the emails do not tell | Roy asked for a general solution instead of fixing Q7. Q2 and Q7 failed for the same reason: the agent did not know what it had not seen |
 | 62 | `npm run gaps` lists the sentences that gave no fact or event | 59 of 146 sentences, mostly greetings and complaints said twice. Reading them showed no missing fact that the ten questions need |
+| 63 | A list that fits in one result always comes whole, even if the agent asked for one type. Emails that the graph missed are quoted in the result | Roy asked for fewer needless searches without losing accuracy. In the last check the agent asked for one type at a time, up to 11 searches for Q7 |
 
 ## Proposed: confirm at the step shown
 

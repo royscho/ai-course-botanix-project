@@ -13,7 +13,7 @@ export default defineTool({
     "Lists everything connected to these things, in both directions, one per line: who runs, supplies or buys what, amounts, dates, how certain it is, and the emails that prove it. Also lists facts that contradict each other.",
   inputSchema: z.object({
     ids: z.array(z.string()).min(1).max(5).describe("IDs from find or from another result."),
-    type: z.enum(types).optional().describe("Only this kind of connection. The result says what the filter left out."),
+    type: z.enum(types).optional().describe("Only for things with more than 30 connections: show this kind. Smaller lists always come whole, so leave it out at first."),
   }),
   execute: (input) => remember(connectionsText(tools, input)),
 });

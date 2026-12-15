@@ -22,6 +22,10 @@ test("no connection, amount, date, quote or email gets lost for any thing", () =
     assert.ok(result.status === "ok");
     const lines = connectionsText(tools, { ids: [id] }).split("\n");
     for (const { type, from, to, quote, amount, date, emails } of result.connections) {
+      if (type === "mentions" && quote?.includes("@")) {
+        assert.ok(lines.some((line) => line.startsWith("written to or by") && emails.every((email) => line.includes(email))), `${id}: ${emails}`);
+        continue;
+      }
       const wanted = [type, from.id, to.id, quote, amount && `${amount.value} ${amount.unit}`, date, ...emails].filter((part): part is string => !!part);
       assert.ok(lines.some((line) => wanted.every((part) => line.includes(part))), `${id}: ${wanted.join(", ")}`);
     }
@@ -72,10 +76,4 @@ test("a booking or email number works as an ID, and events show the full ID of t
   assert.equal(eventsText(tools, { about: "pu-317" }), eventsText(tools, { about: "reference:PU-317" }));
   assert.match(eventsText(tools, { about: "organization:alderhouse" }), /reference:PU-317/);
   assert.match(connectionsText(tools, { ids: ["PU-999"] }), /There is no PU-999/);
-});
-
-test("a filter by type tells which other events there are about the same thing", () => {
-  assert.match(eventsText(tools, { about: "PU-317", type: "pickup_change" }), /^2 of 2 events, oldest first\. Not shown: pickup 4\./);
-  assert.match(eventsText(tools, { about: "product:sage", type: "late_delivery" }), /^0 of 0 events.*Not shown: .*pickup 2/);
-  assert.ok(!eventsText(tools, { about: "PU-317" }).includes("Not shown"));
 });

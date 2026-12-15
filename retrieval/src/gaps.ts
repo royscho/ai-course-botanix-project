@@ -22,5 +22,5 @@ export function uncoveredSentences({ emails }: Dataset, extractions: Map<string,
 export function emailsNaming(name: string, emails: Email[]) {
   const words = name.toLowerCase().replace(/[.*+?^${}()|[\]\\]/g, "\\$&").replace(/\s+/g, "\\s*");
   const pattern = new RegExp(`\\b${words}\\b`, "i");
-  return emails.filter(({ body, subject }) => pattern.test(body) || pattern.test(subject)).map(({ id }) => id);
+  return emails.filter(({ body, subject }) => pattern.test(body) || pattern.test(subject));
 }

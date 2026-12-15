@@ -73,8 +73,11 @@ export function graphTools(graph: Graph, dataset: Dataset) {
     if ((node.kind !== "product" && node.kind !== "organization") || id === "organization:botanix") return [];
     const plant = node.kind === "product" ? (of(id).find(({ type, from }) => type === "form_of" && from === id)?.to ?? id) : id;
     const forms = of(plant).filter(({ type, to }) => type === "form_of" && to === plant).map(({ from }) => from);
-    const known = new Set([plant, ...forms].flatMap(of).map(({ email }) => email));
-    return emailsNaming(nodes.get(plant)!.name, dataset.emails).filter((email) => !known.has(email));
+    // "Sage project for Foxfield Studio" names sage too, and the graph has that email on the project.
+    const name = nodes.get(plant)!.name.toLowerCase();
+    const longer = [...nodes.values()].filter((other) => ["project", "product"].includes(other.kind) && ` ${other.name.toLowerCase()} `.includes(` ${name} `)).map(({ id }) => id);
+    const known = new Set([plant, ...forms, ...longer].flatMap(of).map(({ email }) => email));
+    return emailsNaming(nodes.get(plant)!.name, dataset.emails).filter(({ id }) => !known.has(id));
   };
 
   /** Every event about the same thing, or every event, whatever type was asked for. */
@@ -96,6 +99,7 @@ export function graphTools(graph: Graph, dataset: Dataset) {
     const sorted = everything.filter((line) => !type || line.type === type);
     const byType = countTypes(everything);
     const conflicts = findConflicts(related, emails);
+    const missed = notInGraph(id);
     const shown = sorted.slice(0, limit).map((line) => ({ ...line, emails: line.emails.slice(0, shownEmails) }));
     return {
       status: "ok" as const,
@@ -104,7 +108,7 @@ export function graphTools(graph: Graph, dataset: Dataset) {
       byType,
       connections: shown,
       notShown: difference(byType, countTypes(shown)),
-      notInGraph: notInGraph(id),
+      notInGraph: { total: missed.length, ids: missed.slice(0, 10).map(({ id }) => id), texts: missed.slice(0, 3).map(({ id, body }) => ({ id, body })) },
       totalConflicts: conflicts.length,
       conflicts: conflicts.slice(0, 5),
     };

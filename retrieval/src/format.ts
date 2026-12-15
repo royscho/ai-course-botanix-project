@@ -24,12 +24,19 @@ export function findText(tools: Tools, { names }: { names: string[] }) {
 
 export function connectionsText(tools: Tools, { ids, type }: { ids: string[]; type?: string }) {
   const listed = new Set<string>();
+  const once = (text: string) => !listed.has(text) && !!listed.add(text);
   return ids
     .map((id) => {
-      const result = tools.connections({ id, type });
+      // When everything fits, a filter would only make the agent ask again for the rest.
+      const whole = tools.connections({ id });
+      if (whole.status !== "ok") return whole.message;
+      const result = whole.shown === whole.total ? whole : tools.connections({ id, type });
       if (result.status !== "ok") return result.message;
       const { connections, notShown, notInGraph, conflicts, totalConflicts } = result;
+      // "ellis@buyfon.example" proves the mention but tells nothing, so those emails share one line.
+      const byAddress = connections.filter(({ type, quote }) => type === "mentions" && quote?.includes("@") && !/\s/.test(quote));
       const lines = connections
+        .filter((connection) => !byAddress.includes(connection))
         .map(({ type, from, to, amount, period, date, certainty, quote, emails }) =>
           line(
             from.id, type, to.id,
@@ -41,11 +48,13 @@ export function connectionsText(tools: Tools, { ids, type }: { ids: string[]; ty
             emails.join(", "),
           ),
         )
-        .filter((text) => !listed.has(text) && listed.add(text));
-      const unread =
-        notInGraph.length > 0
-          ? [`Named in emails but not in the graph: ${notInGraph.slice(0, 10).join(", ")}${notInGraph.length > 10 ? ` and ${notInGraph.length - 10} more` : ""}`]
-          : [];
+        .filter(once);
+      if (byAddress.length > 0) lines.push(`written to or by ${id} | ${byAddress.flatMap(({ emails }) => emails).join(", ")}`);
+      // The words themselves save the agent a call to read_emails.
+      const missed = notInGraph.texts.map(({ id, body }) => `${id}: ${JSON.stringify(body)}`).filter(once);
+      const more = notInGraph.total - notInGraph.texts.length;
+      if (more > 0) missed.push(`and ${more} more: ${notInGraph.ids.slice(notInGraph.texts.length).join(", ")}${notInGraph.total > notInGraph.ids.length ? ", ..." : ""}`);
+      const unread = missed.length > 0 ? ["Named in emails but not in the graph:", ...missed] : [];
       const against = conflicts.map(({ rule, sides }) =>
         `CONFLICT, ${rule}: ${sides
           .map(({ from, type, to, amount, date, quote, email, preferred }) =>
@@ -59,7 +68,9 @@ export function connectionsText(tools: Tools, { ids, type }: { ids: string[]; ty
 }
 
 export function eventsText(tools: Tools, filter: Parameters<Tools["events"]>[0]) {
-  const result = tools.events(filter);
+  const whole = tools.events({ ...filter, type: undefined });
+  const fits = filter.about && whole.status === "ok" && whole.shown === whole.total;
+  const result = fits ? whole : tools.events(filter);
   if (result.status !== "ok") return result.message;
   const lines = result.events.map(({ type, summary, date, sentAt, cause, complaint, about, people, references, emails }) =>
     line(
