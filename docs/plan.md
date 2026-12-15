@@ -71,3 +71,5 @@ Held-out questions (1.6, 2026-12-15, `agent/benchmark/results/held-out.jsonl`): 
 Extraction (2.4, 2026-12-15, `retrieval/extractions/`): all 56 emails read, 18 of 18 hand-labelled items found in 11 emails, all 30 complaints found and 29 exactly right. The instructions were tuned on some of these emails, so this is not an independent test. About 1.9K tokens per email.
 
 Answering agent (2.7, 2026-12-15): `npm run ask -- "question"`. One trial question (Q1) with the real model: right, 5.4K tokens in, 0.2K out, 10 s.
+
+First round (2026-12-15, each question once, read against the draft answers by hand): 9 right, Q2 partial: it left out that Diego's board still said 3 pm. About 14.5K tokens in per question. After one general rule in the agent's instructions (explain the whole chain when something went wrong) Q2 was right 3 of 3 times. The other nine have not been rerun with that rule.
