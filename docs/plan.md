@@ -119,4 +119,4 @@ From how many emails is the graph cheaper per question? Same five questions, mad
 - The code missed one slip: an answer to Q9 says "20 contacts" and then correctly lists 19.
 - Not tested: questions the agent was not tuned on.
 
-After this result the tools changed (decisions 61 and 62), so the final check has to run once more.
+With decisions 61 and 62 (commit 0999f8b, same check): 30 of 30 right, 10.8K tokens in per question, 23 s. All conclusions were read by hand: no material error, one clumsy sentence (Q10: "after the promised time, before its Friday morning trial"). One answer more than before is within the noise. It costs 24% more, mostly Q7 and Q4: the agent asks for one type of connection at a time and then looks up what was left out.
