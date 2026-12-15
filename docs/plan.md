@@ -52,7 +52,7 @@ Starts after 1.6. Everything up to 2.6 is plain TypeScript in `retrieval/`.
 | **2.5 Graph** (done) | Merge names (code first, LLM if unsure); build and save the graph | Same-name people stay separate; Shannel resolves without a domain; every relation has an email and date; save/load round trip; same input gives the same graph | Storage; when the LLM is asked |
 | **2.6 Graph tools** (done) | 4-6 read-only tools and the three conflict rules | Each tool against a small fixture graph: hit, empty, unknown name, multi-hop; each conflict rule on synthetic emails, showing both sides | What each tool takes and returns |
 | **2.7 Answering agent** (done) | Eve agent with only those tools; returns conclusion, emails, path, conflicts, missing evidence | Mock model runs the loop; code rejects cited emails that don't exist or weren't returned by a tool; empty result gives "no answer" | Answer format |
-| **2.8 Evaluation** | All questions x 3, using the 1.3 runner; same questions with all emails in the prompt; cost projection to thousands of emails | Required emails and path checked in code; "no answer" question passes; tokens and time recorded for extraction and per question | How the conclusion is graded (exact facts or LLM judge); final claim |
+| **2.8 Evaluation** (done) | All questions x 3, using the 1.3 runner; same questions with all emails in the prompt; cost projection to thousands of emails | Required emails and path checked in code; "no answer" question passes; tokens and time recorded for extraction and per question | How the conclusion is graded (exact facts or LLM judge); final claim |
 
 ## Every step is done when
 
@@ -106,3 +106,15 @@ From how many emails is the graph cheaper per question? Same five questions, mad
 - All emails costs about 1.1K plus 91 per email. The graph stays around 10K, so they meet at about 100 emails (80 to 110).
 - Building the graph costs about 1.9K tokens per email, once. With 1,000 emails it is paid back after about 25 questions, with 240 after about 40 (calculated). Cached tokens are counted in full.
 - At 120 emails Q2 was wrong: the agent asked for `PU-317`, the tool only knew `reference:PU-317`, and it gave up. Both work now. Rerun at 56 emails: 2 of 3 right, 18.9K tokens on average. The third gave the right reason but did not look up or cite MSG-070, where the courier says the van left at noon, because it only listed `pickup_change` events. A list filtered by type now also says which other events there are; not rerun yet.
+
+**Final result** (2026-12-15, commit bf0d968, 56 real emails, 10 questions x 3, not tuned afterwards):
+
+| | First version | Final version | All emails in one call |
+|---|---|---|---|
+| Right, with proof | 29 of 30 | 29 of 30 | 22 of 30 |
+| Tokens in per question, average | 11.9K | 8.7K | 6.2K |
+| Seconds per question, average | 20 | 20 | 10 |
+
+- Wrong once: Q7 gave the right 2 kg, but proved the 600 seeds with one delivery (MSG-036) and said the emails do not show it is monthly. MSG-002 does.
+- The code missed one slip: an answer to Q9 says "20 contacts" and then correctly lists 19.
+- Not tested: questions the agent was not tuned on.
