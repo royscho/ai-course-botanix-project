@@ -90,3 +90,5 @@ Results (2026-12-15, 56 real emails, 10 questions x 3, same model and reasoning;
 - The 12th complaint in Q3 is MSG-072, which Roy decided not to count. The model was not told.
 
 5,600 emails, mostly made up, 5 questions once: 5 of 5 right, 25.7K tokens in on average. All emails in one call would be about 400K (estimate).
+
+Improvements (same 10 questions x 3): shorter tool results, several lookups at once, complaints counted per email, and a rule to name customers. Right 29 -> 30 of 30, tokens in per question 11.9K -> 9.2K on average (goal was under 9K), still 20 s. Q4, Q7, Q9 and Q10 got cheaper, Q5 went from 7.7K to 13.3K. Reading all emails in one call stays cheaper at this size (6.2K) but was right 22 of 30 times.
