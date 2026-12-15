@@ -126,7 +126,12 @@ export function graphTools(graph: Graph, dataset: Dataset) {
       references: targets(event, "has_reference"),
       emails: [emailOf(event)],
     }));
-    return { status: "ok" as const, total: found.length, shown: shown.length, events: shown };
+    // A filter by type can hide the rest of the story, so say what else there is.
+    const others: Record<string, number> = {};
+    if (filter.type && filter.about) {
+      for (const { type } of select({ about: filter.about })) if (type !== filter.type) others[type!] = (others[type!] ?? 0) + 1;
+    }
+    return { status: "ok" as const, total: found.length, shown: shown.length, events: shown, others };
   }
 
   function countEvents({ by, about: written, ...rest }: EventFilter & { by: "type" | "product" | "organization" }) {

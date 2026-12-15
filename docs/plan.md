@@ -105,4 +105,4 @@ From how many emails is the graph cheaper per question? Same five questions, mad
 
 - All emails costs about 1.1K plus 91 per email. The graph stays around 10K, so they meet at about 100 emails (80 to 110).
 - Building the graph costs about 1.9K tokens per email, once. With 1,000 emails it is paid back after about 25 questions, with 240 after about 40 (calculated). Cached tokens are counted in full.
-- At 120 emails Q2 was wrong: the agent asked for `PU-317`, the tool only knew `reference:PU-317`, and it gave up. Both work now; not rerun yet.
+- At 120 emails Q2 was wrong: the agent asked for `PU-317`, the tool only knew `reference:PU-317`, and it gave up. Both work now. Rerun at 56 emails: 2 of 3 right, 18.9K tokens on average. The third gave the right reason but did not look up or cite MSG-070, where the courier says the van left at noon, because it only listed `pickup_change` events. A list filtered by type now also says which other events there are; not rerun yet.

@@ -65,7 +65,8 @@ export function eventsText(tools: Tools, filter: Parameters<Tools["events"]>[0])
       cause ? `cause: ${cause}` : complaint && "no cause given",
     ),
   );
-  return [`${result.shown} of ${result.total} events, oldest first:`, ...lines].join("\n");
+  const others = Object.entries(result.others).map(([type, count]) => `${type} ${count}`).join(", ");
+  return [`${result.shown} of ${result.total} events, oldest first.${others && ` Other events about it: ${others}.`}`, ...lines].join("\n");
 }
 
 export function countText(tools: Tools, filter: Parameters<Tools["countEvents"]>[0]) {
