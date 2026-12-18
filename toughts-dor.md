@@ -78,3 +78,21 @@ task 1 - implementation (branch dor_branch)
     | botanix-lean, D1-D5 | 15/15 | 16.2K (-90%) | 16.5K | 6.3s (-27%) |
     | botanix-lean, held-out H1-H3 | 9/9 | 16.2K | 16.3K | 6.0s |
     - Brief's target met: every run under 17K tokens (target <50K), 100% on dev and held-out questions. Improvement 6 (step limits) not needed.
+
+28. Round 5: one tool per question (2026-12-18; report agent/benchmark/results/2026-12-18T07-20-29-855Z-report.md).
+    - Finding: botanix-lean made 4 model calls per run (read /, read the filtered page, cheapest_combination, answer), each ~4K tokens of fixed context plus the growing history.
+    - New variant botanix-quote: one tool, cheapest_quote(botanical, grams, form?, origin?), does in code what the model did with three calls:
+      - finds the botanical on the live catalog index, tolerating typos (lemmon balm);
+      - checks the requested form/origin against the page's own filter options;
+      - reads the filtered page's offers (price, unit, stock from the page's quote data);
+      - runs the same cheapest-combination code;
+      - returns the result with the source URL and the offers used.
+    - Run = 2 model calls (tool + answer). Instructions shortened to 4 lines. lib/catalog.ts is tested.
+    - Before the model run, the tool's output matched the reference solver on all 8 questions.
+    - First run: D5 0/3 marked "site_not_opened". The answer was right, but the "origin not offered" branch returned no catalog URL, so the trace showed no proof the catalog was read. Fixed by returning the source URL there too, then reran everything.
+    - Trade-off: catalog parsing now lives in code, tied to this catalog's HTML (data-stock/data-price/data-unit). A page change breaks the tool rather than the model adapting. It also only answers "cheapest X grams of one botanical"; other questions would need the reading tool back.
+    | Variant | Correct | Median tokens | Max tokens | Median time |
+    |---|---|---|---|---|
+    | botanix-lean (round 4), D1-D5 | 15/15 | 16.2K | 16.5K | 6.3s |
+    | botanix-quote, D1-D5 | 15/15 | 6.0K (-63% vs round 4, -96% vs baseline) | 6.2K | 3.5s (-44%) |
+    | botanix-quote, held-out H1-H3 | 9/9 | 6.0K | 6.1K | 3.4s |
