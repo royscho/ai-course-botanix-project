@@ -77,3 +77,34 @@ export function threadSummary(t: Thread, home = "botanix") {
   const status = t.messages.length === 1 ? "no reply" : outsideStarter && !homeReplied ? "no reply from us" : `${t.messages.length} messages`;
   return `${t.thread_id} ${first.sent_at.slice(0, 10)} "${t.subject}" from ${first.sender} to ${first.to.join(", ")} (${status})`;
 }
+
+/** The sentences of a body that contain the most query words (up to maxChars), joined by " … "; the full text stays in read_thread. */
+export function snippet(body: string, query: string, maxChars = 120): string {
+  const terms = new Set(tokenize(query));
+  const sentences = body.replace(/\s+/g, " ").match(/[^.!?]+[.!?]*/g)?.map((s) => s.trim()).filter(Boolean) ?? [body];
+  const ranked = sentences
+    .map((s, i) => ({ s, i, hits: tokenize(s).filter((t) => terms.has(t)).length }))
+    .sort((a, b) => b.hits - a.hits || a.i - b.i);
+  const picked: typeof ranked = [];
+  let length = 0;
+  for (const r of ranked) {
+    if (picked.length && (r.hits === 0 || length + r.s.length > maxChars)) break;
+    picked.push(r);
+    length += r.s.length;
+  }
+  picked.sort((a, b) => a.i - b.i);
+  const text = picked.map((p, n) => (n && p.i !== picked[n - 1].i + 1 ? `… ${p.s}` : p.s)).join(" ");
+  return `${picked[0].i > 0 ? "… " : ""}${text}${picked.at(-1)!.i < sentences.length - 1 ? " …" : ""}`;
+}
+
+const squash = (s: string) =>
+  s.replace(/[‘’]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, " ").trim().toLowerCase();
+
+/** Same rule as the benchmark checker: the message exists and the quote is word for word in its body. */
+export function checkQuote(messages: Map<string, Message>, id: string, quote: string) {
+  const message = messages.get(id.trim().toUpperCase());
+  if (!message) return { id, ok: false, problem: "no message with this id" };
+  const wanted = squash(quote).replace(/^(\.\.\.|…)|(\.\.\.|…)$/g, "").trim();
+  if (wanted && squash(message.body).includes(wanted)) return { id, ok: true };
+  return { id, ok: false, problem: "quote is not word for word in the message; copy it from this text", text: message.body };
+}

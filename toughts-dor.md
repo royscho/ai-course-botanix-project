@@ -146,3 +146,27 @@ task 2 - implementation (dor)
    - E3 is the weak spot, as the retrieval check predicted. The agent counted some threads from subject lines only and said its counts were approximate ("about 11", stockouts "about 7" vs 8). It is also the most expensive question. This is the first question to compare against graph event nodes.
    - E7 is expensive (19K) because the agent searches several ways before saying NOT FOUND. That is the right behaviour, but a cost to watch.
    - Open: the checker checks quotes and evidence coverage, not whether the conclusion is right beyond its key words. Read the answers in the report for that.
+7. Round 2 (2026-12-18; report agent/benchmark/results/email-qa/2026-12-18T12-08-09-677Z-report.md): two changes together.
+   - Changes:
+     - check_citations tool: the agent checks its own EVIDENCE lines with the same rule as check.mjs (id exists, quote word for word) and gets the message text back to fix a rejected quote.
+     - search_emails returns a snippet per hit (the sentences matching the query, ~120 chars) instead of the full body.
+   - The benchmark does not count check_citations outputs as "retrieved": checking a message is not finding it.
+   | Question | Round 1 | Round 2 |
+   |---|---|---|
+   | E1 | 3/3 · 6.8K · 3.1s | 3/3 · 15.2K · 5.1s |
+   | E2 | 3/3 · 12.9K · 7.3s | 3/3 · 28.2K · 11.3s |
+   | E3 | 2/3 · 18.4K · 12.6s | 3/3 · 25.6K · 13.1s |
+   | E4 | 3/3 · 13.4K · 9.0s | 3/3 · 25.7K · 11.6s |
+   | E5 | 3/3 · 7.2K · 4.3s | 3/3 · 11.7K · 5.5s |
+   | E6 | 3/3 · 7.6K · 5.1s | 3/3 · 16.2K · 7.6s |
+   | E7 | 3/3 · 19.1K · 5.0s | 3/3 · 30.5K · 8.0s |
+   | overall | 20/21 · 12.9K · 6.0s | 21/21 · 24.2K · 8.0s |
+   - Accuracy 21/21, but tokens almost doubled (+88%). Why:
+     - Cost is driven by model steps (~3.5K fixed context each), not tool-output size. Bodies average only 145 chars, so snippets save almost nothing per hit.
+     - Snippets made the agent open threads to get exact words for its quotes (E1: 1 tool call -> 3).
+     - check_citations adds one more model step to every question, including E7, whose answer is NOT FOUND.
+     - Median tool calls per run: 3 -> 4.
+   - Lesson (same as task 1): fewer model steps beats smaller tool outputs. Snippets pay off only with long emails.
+   - Next options, to decide:
+     - (a) Return full bodies again: they are short.
+     - (b) Move the citation check out of the model loop: verify in code after the answer and ask again only when a quote fails (~1 in 21 runs). The guarantee stays, without paying a step on every question.

@@ -23,8 +23,11 @@ async function ask(url, message, timeoutMs = 600_000) {
   const collector = createRunCollector();
   const rawOutputs = [];
   const addFact = collector.addFact.bind(collector);
+  const callNames = new Map();
   collector.addFact = (fact) => {
-    if (fact.type === "call.settled") rawOutputs.push(JSON.stringify(fact.data?.output ?? ""));
+    if (fact.type === "call.requested") callNames.set(fact.data?.callId, fact.data?.capability?.name);
+    // check_citations returns message text too, but checking is not retrieving: its outputs don't count as seen.
+    if (fact.type === "call.settled" && callNames.get(fact.data?.callId) !== "check_citations") rawOutputs.push(JSON.stringify(fact.data?.output ?? ""));
     addFact(fact);
   };
   let startIndex = 0;

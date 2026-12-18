@@ -1,12 +1,13 @@
-import { createIndex, loadThreads, type Thread } from "./emails.js";
+import { createIndex, loadThreads, type Message, type Thread } from "./emails.js";
 
-let cache: { threads: Thread[]; index: ReturnType<typeof createIndex> } | undefined;
+let cache: { threads: Thread[]; messages: Map<string, Message>; index: ReturnType<typeof createIndex> } | undefined;
 
-/** Emails and their search index, loaded once per server. */
+/** Emails, messages by id and their search index, loaded once per server. */
 export function store() {
   if (!cache) {
     const threads = loadThreads();
-    cache = { threads, index: createIndex(threads) };
+    const messages = new Map(threads.flatMap((t) => t.messages.map((m) => [m.message_id, m] as const)));
+    cache = { threads, messages, index: createIndex(threads) };
   }
   return cache;
 }
