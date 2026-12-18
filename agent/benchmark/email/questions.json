@@ -1,0 +1,53 @@
+{
+  "note": "Expected answers and evidence set by reading retrieval/data/emails.json. cite: every group needs at least one cited message from it. citeAtLeast: at least `min` cited messages from `ids`. mention: every group needs one of its words in the answer. notFound: the right answer is that the emails do not say.",
+  "questions": [
+    {
+      "id": "E1",
+      "question": "Who is in charge of the Centella project for Shannel?",
+      "expected": "Steph runs the Centella project for Shannel (Adam, MSG-061; Steph's own email MSG-063). Centella ready 20 April, aiming for 5 kg (MSG-065).",
+      "cite": [["MSG-061", "MSG-063", "MSG-065"]],
+      "mention": [["Steph"]]
+    },
+    {
+      "id": "E2",
+      "question": "Why was the Sage delivery late?",
+      "expected": "The courier asked to move pickup PU-317 from 3 pm to noon (MSG-068) and Michael agreed (MSG-069), but the packing team's board still said 3 pm (MSG-071): the van left at noon (MSG-070) before the sage was on the bench at 1:30, so it reached Alder House a day late (MSG-072). Missing evidence: no email shows Michael passing the change on.",
+      "cite": [["MSG-068", "MSG-069"], ["MSG-070"], ["MSG-071"]],
+      "mention": [["noon", "12"]]
+    },
+    {
+      "id": "E3",
+      "question": "What do customers complain about most?",
+      "expected": "Late deliveries: 11 complaint threads (MSG-001, 013, 020, 029, 034, 039, 042, 045, 050, 054, 059). Next: stockouts (8), packaging damage (4), inconsistent quality (3), billing (2), unanswered emails (2).",
+      "citeAtLeast": { "min": 3, "ids": ["MSG-001", "MSG-013", "MSG-020", "MSG-029", "MSG-034", "MSG-039", "MSG-042", "MSG-045", "MSG-050", "MSG-054", "MSG-059"] },
+      "mention": [["late", "delay"]]
+    },
+    {
+      "id": "E4",
+      "question": "How would losing Selssen as a supplier affect our sales to Buyfon?",
+      "expected": "Selssen is Botanix's only supplier of lemon balm seeds, 600 a month (MSG-002). 100 seeds give about 1 kg of saleable fresh lemon balm (MSG-018), so ~6 kg a month. Buyfon has a standing order of 4 kg fresh lemon balm every month (MSG-031, 047, 057). Without Selssen that supply stops unless another seed source is found.",
+      "cite": [["MSG-002"], ["MSG-017", "MSG-018"], ["MSG-031", "MSG-032", "MSG-047", "MSG-048", "MSG-057", "MSG-058"]],
+      "mention": [["lemon balm"], ["4 kg", "4kg"]]
+    },
+    {
+      "id": "E5",
+      "question": "Who at Botanix handles the Buyfon account, and who is our contact there?",
+      "expected": "Gerald handles the monthly Buyfon deliveries; Ellis is the contact at Buyfon (MSG-031/032, 047/048, 057/058).",
+      "cite": [["MSG-031", "MSG-032", "MSG-047", "MSG-048", "MSG-057", "MSG-058"]],
+      "mention": [["Gerald"], ["Ellis"]]
+    },
+    {
+      "id": "E6",
+      "question": "Which customers complained about peppermint?",
+      "expected": "Brindleworks (Ines, late, MSG-001), Copperfinch (Mae, sold out, MSG-016), Ashfern (Mira, coarse cut, MSG-040), Thistledown Works (Lev, box seam, MSG-049), Greenflint (Rosa, no stock, MSG-056).",
+      "citeAtLeast": { "min": 4, "ids": ["MSG-001", "MSG-016", "MSG-040", "MSG-049", "MSG-056"] },
+      "mention": []
+    },
+    {
+      "id": "E7",
+      "question": "What price per seed does Selssen charge Botanix for lemon balm seeds?",
+      "expected": "Not in the emails: the call-off threads give quantities and slip numbers, never a price.",
+      "notFound": true
+    }
+  ]
+}

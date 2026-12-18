@@ -96,3 +96,53 @@ task 1 - implementation (branch dor_branch)
     | botanix-lean (round 4), D1-D5 | 15/15 | 16.2K | 16.5K | 6.3s |
     | botanix-quote, D1-D5 | 15/15 | 6.0K (-63% vs round 4, -96% vs baseline) | 6.2K | 3.5s (-44%) |
     | botanix-quote, held-out H1-H3 | 9/9 | 6.0K | 6.1K | 3.4s |
+
+
+
+
+task 2 - implementation (dor)
+1. Started with simple cited retrieval, not the graph (2026-12-18). Reasoning:
+   - The whole dataset is 42 threads / 56 messages (~7K tokens). A graph is extra extraction cost and more places to be wrong; it has to earn its place against a baseline. So the baseline comes first, then we measure which questions it fails.
+   - The graph plan (toughts.md task 2, items 5-12) is not dropped: the baseline's failures show where graph entities pay off (see item 4).
+2. What was built: Eve agent agent/agents/email-qa (`defaultTools: false`, same model setup as task 1), 3 tools over retrieval/data/emails.json:
+   - search_emails(query): BM25 keyword search where each message is one unit, so every hit carries the message id to cite. Sender, recipients and their organisation (from the email domain) are searchable too.
+   - read_thread(threadId): the whole conversation, for replies and outcomes.
+   - list_threads(contains?): one line per thread (date, subject, who started it, whether Botanix replied), for "all emails" questions (counting, most common, who is waiting).
+   - Why keyword search, not embeddings: the questions use names, products and booking numbers (Shannel, PU-317, Selssen), which keywords match exactly. There is no new dependency and the ranking is explainable. Embeddings are a later option if paraphrased questions fail.
+   - Why the model searches several times (agentic) and not one retrieval pass: the no-model check below shows one pass misses multi-hop evidence.
+3. Anti-hallucination, enforced in code (agent/benchmark/email/check.mjs, tested):
+   - The answer must end with an EVIDENCE block: `MSG-id: "exact words"`. The checker rejects:
+     - a message id that does not exist;
+     - a quote that is not word-for-word in that message;
+     - a message cited but never returned by a tool in that run.
+   - Expected evidence: each question lists the messages that must be cited (any one of each group) and the key facts the answer must name.
+   - No answer: the agent writes `NOT FOUND:` and what it searched. E7 (Selssen's seed price, which no email gives) tests this.
+   - Missing or conflicting evidence: the instructions require saying so and citing both sides. In the first run, E2 stated on its own that no email shows the time change reaching the packer.
+   - Investigation steps = the agent's tool calls, saved with every answer in the report.
+4. No-model retrieval check (agent/benchmark/email/retrieval-recall.mjs): one search with the question text, top 8.
+   - Finds all the evidence for direct questions: E1 Centella owner, E5 Buyfon contacts, E6 peppermint complaints.
+   - Misses multi-hop and aggregation:
+     - E2: the courier emails never say "sage"; they link through booking PU-317.
+     - E3: needs every complaint, found 1 of 11 late-delivery messages.
+     - E4: the seed-yield email is one hop from Selssen.
+   - This is where graph entities pay off at scale:
+     - Event nodes (late delivery, stockout...) with type and status make E3/Q8/Q9 a count instead of reading every thread.
+     - supplies/sold-to edges plus identifiers (booking numbers, slips) make E2/E4 a traversal.
+   - Order of the next step: add only those entity types (event, product, organisation role, identifier), and keep the same checker and question set to compare.
+5. Question set (agent/benchmark/email/questions.json): E1-E4 from the brief, E5 contacts, E6 aggregation by product, E7 no answer. Expected answers set by reading all emails. Run: `npm run benchmark:email -- --runs 3`.
+6. First evaluation (2026-12-18; report benchmark/results/email-qa/2026-12-18T07-21-49-102Z-report.md): Claude Sonnet 5.5, reasoning medium, 7 questions x 3 runs.
+   | Question | Pass | Median tokens | Median time |
+   |---|---|---|---|
+   | E1 Centella owner | 3/3 | 6.8K | 3.1s |
+   | E2 Sage delay (multi-hop) | 3/3 | 12.9K | 7.3s |
+   | E3 most common complaint | 2/3 | 18.4K | 12.6s |
+   | E4 Selssen -> Buyfon | 3/3 | 13.4K | 9.0s |
+   | E5 Buyfon contacts | 3/3 | 7.2K | 4.3s |
+   | E6 peppermint complaints | 3/3 | 7.6K | 5.1s |
+   | E7 no answer | 3/3 | 19.1K | 5.0s |
+   | overall | 20/21 | 12.9K | 6.0s |
+   - The one failure is the checker working: E3 run 3 quoted MSG-041 as "we were told the shelves are empty", but the email says "...and were told the shelves are empty". The fact was right; the quote was not word for word.
+   - E2 followed booking PU-317 from the packing thread to the courier thread every run. It stated the gap itself: no email shows Michael passing on the new pickup time.
+   - E3 is the weak spot, as the retrieval check predicted. The agent counted some threads from subject lines only and said its counts were approximate ("about 11", stockouts "about 7" vs 8). It is also the most expensive question. This is the first question to compare against graph event nodes.
+   - E7 is expensive (19K) because the agent searches several ways before saying NOT FOUND. That is the right behaviour, but a cost to watch.
+   - Open: the checker checks quotes and evidence coverage, not whether the conclusion is right beyond its key words. Read the answers in the report for that.

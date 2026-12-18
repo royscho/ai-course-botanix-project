@@ -11,7 +11,8 @@
     "benchmark": "node benchmark/run.mjs",
     "benchmark:expected": "node benchmark/solver.mjs",
     "test": "node --test scripts/test/*.test.mjs supplier-site/test/*.test.mjs benchmark/test/*.test.mjs",
-    "typecheck": "tsc"
+    "typecheck": "tsc",
+    "benchmark:email": "node benchmark/email/run.mjs"
   },
   "dependencies": {
     "@agent-browser/eve": "0.41.0",
