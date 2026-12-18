@@ -49,13 +49,6 @@ test("thread index shows whether Botanix replied", () => {
   assert.match(threadSummary(threads[1]), /\(2 messages\)/);
 });
 
-test("snippet keeps the matching sentence and marks cuts", async () => {
-  const { snippet } = await import("../../agents/email-qa/lib/emails.ts");
-  const body = "Hi Jo. The courier booking is PU-317. They are expecting it that afternoon, so please be ready.";
-  assert.equal(snippet(body, "PU-317 courier", 40), "… The courier booking is PU-317. …");
-  assert.equal(snippet("Short.", "x"), "Short.");
-});
-
 test("agent-side quote check matches the benchmark rule", async () => {
   const { checkQuote } = await import("../../agents/email-qa/lib/emails.ts");
   const msgs = new Map([["MSG-041", { body: "We wanted to repeat our order today and were told the shelves are empty." }]]);
@@ -64,4 +57,14 @@ test("agent-side quote check matches the benchmark rule", async () => {
   assert.equal(bad.ok, false);
   assert.match(bad.text, /and were told/);
   assert.equal(checkQuote(msgs, "MSG-999", "x").problem, "no message with this id");
+});
+
+test("repairMessage gives the agent the message text for each failed quote", async () => {
+  const { repairMessage } = await import("../email/run.mjs");
+  const text = repairMessage([
+    { id: "MSG-041", quote: "we were told", text: "We called and were told the shelves are empty." },
+    { id: "MSG-999", problem: "no message with this id" },
+  ]);
+  assert.match(text, /MSG-041: you quoted "we were told"\. Message text: We called and were told/);
+  assert.match(text, /MSG-999: no message has this id/);
 });

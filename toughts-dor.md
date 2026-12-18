@@ -170,3 +170,18 @@ task 2 - implementation (dor)
    - Next options, to decide:
      - (a) Return full bodies again: they are short.
      - (b) Move the citation check out of the model loop: verify in code after the answer and ask again only when a quote fails (~1 in 21 runs). The guarantee stays, without paying a step on every question.
+8. Round 3 (2026-12-18; report agent/benchmark/results/email-qa/2026-12-18T13-46-02-414Z-report.md): both options (a) and (b).
+   - search_emails returns full message text again; snippet code removed.
+   - check_citations tool removed. The quote check now runs in code after the answer (benchmark/email/run.mjs, checkQuote from lib/emails.ts). Only when a quote fails does the agent get a second turn in the same session, with the message text, and rewrite the answer. Tokens and time count both turns. In a product, this check belongs in the layer that shows answers to users.
+   | Q | Round 1 | Round 2 | Round 3 |
+   |---|---|---|---|
+   | E1 | 3/3 · 6.8K · 3.1s | 3/3 · 15.2K · 5.1s | 3/3 · 6.8K · 3.1s |
+   | E2 | 3/3 · 12.9K · 7.3s | 3/3 · 28.2K · 11.3s | 3/3 · 12.9K · 7.3s |
+   | E3 | 2/3 · 18.4K · 12.6s | 3/3 · 25.6K · 13.1s | 3/3 · 28.2K · 17.8s (2 repairs) |
+   | E4 | 3/3 · 13.4K · 9.0s | 3/3 · 25.7K · 11.6s | 3/3 · 13.5K · 9.4s |
+   | E5 | 3/3 · 7.2K · 4.3s | 3/3 · 11.7K · 5.5s | 3/3 · 7.2K · 4.3s |
+   | E6 | 3/3 · 7.6K · 5.1s | 3/3 · 16.2K · 7.6s | 3/3 · 7.6K · 5.2s |
+   | E7 | 3/3 · 19.1K · 5.0s | 3/3 · 30.5K · 8.0s | 3/3 · 20.2K · 5.4s |
+   | overall | 20/21 · 12.9K · 6.0s | 21/21 · 24.2K · 8.0s | 21/21 · 12.9K · 5.5s |
+   - Round 1 cost with round 2 accuracy. 19 runs paid nothing for the check; 2 E3 runs misquoted MSG-041 again ("we were told" vs "were told") and were repaired, at about +10-13K tokens each.
+   - MSG-041 is a repeat offender: the model rewrites the sentence's subject. Next: a prompt nudge ("copy quotes from the middle of a sentence; don't add words") could avoid the repair, or the repair could swap the quote in code without the model.
