@@ -7,6 +7,7 @@ from pathlib import Path
 
 from aliases import lookup
 from facts import load_graph
+from hybrid import Routing, classify, local_model
 from graph import DATA, targets
 from normalization import combine_org_words, identifiers, matching, normalize
 
@@ -26,6 +27,8 @@ class Report:
     answer: str = "Insufficient evidence for this question."
     steps: list[str] = field(default_factory=list)
     emails: set[str] = field(default_factory=set)
+    unknown_intent: bool = False
+    routing: Routing | None = None
 
     def cite(self, g, node, detail):
         ids = [mid for mid in incoming(g, node, "SUPPORTS") if mid in g.nodes[node]["sources"]]
@@ -252,6 +255,7 @@ def route(g, raw, required_supplier=None):
     if "impact" in intents:
         intents.discard("order")
     if len(intents) != 1:
+        report.unknown_intent = not intents
         report.answer = "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path."
         return report
 
@@ -307,7 +311,8 @@ def route(g, raw, required_supplier=None):
     return report
 
 
-def ask(g, question):
+def ask(g, question, *, router=None):
+    """Inject local_model for fallback. Library callers default to deterministic rules."""
     report = route(g, question)
     # Try an alternative label only after ordinary routing fails. No recursive expansion.
     if not report.emails and (match := lookup(g, question)):
@@ -324,6 +329,15 @@ def ask(g, question):
         if prefix or report.emails:
             report.steps.insert(0, f"Alias {alias} for {owner} [{', '.join(sorted(sources))}]")
             report.emails.update(sources)
+    # Missing evidence, conflicts, known filters and multiple intents are terminal.
+    if (router and report.unknown_intent and not report.emails and not g.graph.get("unprocessed")
+            and not g.graph.get("cache_error")):
+        routing, plan = classify(g, question, router)
+        if plan:
+            canonical, supplier = plan
+            report = route(g, canonical, required_supplier=supplier)
+            report.steps.insert(0, f"Local intent: {routing.label}. Verified query: {canonical}")
+        report.routing = routing
     if report.answer.startswith("Insufficient") and not report.steps:
         report.steps.append("No verified match. Try an exact message ID or check the names and scope.")
     if g.graph.get("cache_error"):
@@ -339,9 +353,14 @@ if __name__ == "__main__":
     cli.add_argument("question")
     cli.add_argument("--cache", type=Path, default=DATA / "facts.json")
     cli.add_argument("--generate", action="store_true", help="Send retrieved evidence to the configured model.")
+    cli.add_argument("--rules-only", action="store_true", help="Disable on-device intent fallback.")
     args = cli.parse_args()
     graph = load_graph(cache=args.cache)
-    result = ask(graph, args.question)
+    result = ask(graph, args.question, router=None if args.rules_only else local_model)
+    if result.routing:
+        usage = result.routing
+        print(f"Local routing: {usage.status} | input tokens: {usage.input_tokens} "
+              f"| output tokens: {usage.output_tokens}")
     trace = result.render(graph)
     blocked = ("Insufficient", "Conflicting", "Incomplete", "Multiple", "Unsupported")
     if args.generate and result.emails and not result.answer.startswith(blocked):
