@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanix | Hybrid routing dashboard</title>
+<link rel="stylesheet" href="reports.css">
+<header>
+<nav><span>Botanix &nbsp; / &nbsp; GraphRAG</span>
+<a aria-current="page" href="index.html">Dashboard</a>
+<a href="benchmark.html">Evidence report</a>
+<a href="graph.html">Graph explorer →</a></nav>
+<h1>Did local routing improve retrieval?</h1>
+<p>Compare the same questions with rules alone and with an on-device fallback. Select a reference question to open its evidence.</p>
+</header>
+<main>
+<div class="stats" id="stats"></div>
+<div class="grid">
+<article><h2>Correct results</h2><div id="scores"></div><p id="comparison"></p></article>
+<article><h2>What counted as correct?</h2>
+<p>A paraphrase had to reproduce the original answer and source IDs. When a question lacked support, abstaining counted as a pass.</p>
+<p>We deliberately included difficult wording. The sample does not estimate production accuracy.</p></article>
+</div>
+<section>
+<h2>Inspect the questions</h2>
+<details style="margin:0 0 14px;border:0;padding:0">
+<summary>How do these results relate to the 93 automated tests?</summary>
+<p>The project test suite passed 93 checks, covering source validation, cache refresh, identity conflicts and safe routing. Run <code>python -m pytest -q</code> from <code>retrieval/</code> to check the code without calling a model. The table below is a separate saved run that used a local model for eligible questions.</p>
+</details>
+<div class="row" id="filters"><input id="filter" type="search" placeholder="Search questions…" aria-label="Search questions"></div>
+<p id="count" class="note" role="status"></p>
+<div class="scroll"><table>
+<thead><tr><th>#</th><th>Group</th><th>Question</th><th>Rules</th><th>Hybrid</th><th>Input</th><th>Output</th></tr></thead>
+<tbody id="rows"></tbody></table></div>
+</section>
+<footer>Saved Apple on-device run · Routing tokens only, including abstentions. Timing includes Swift startup.
+See <a href="../HYBRID.md">method and limitations</a> and the <a href="benchmark.html">four evidence checks</a>.</footer>
+</main>
+<script src="measurements.js"></script>
+<script>
+const get = id => document.getElementById(id);
+const runs = measurements.filter(r => r.elapsed_ms != null);
+const sum = (rows, k) => rows.reduce((n,r) => n + Number(r[k]),0);
+const num = n => n.toLocaleString('en-US');
+const elapsed = runs.map(r=>r.elapsed_ms).sort((a,b)=>a-b);
+const mid = (elapsed.length-1)/2;
+const median = (elapsed[Math.floor(mid)]+elapsed[Math.ceil(mid)])/2000;
+const total = measurements.length;
+const rules = sum(measurements,'rules'), hybrid = sum(measurements,'hybrid');
+const tokens = sum(runs,'input_tokens')+sum(runs,'output_tokens');
+const after = measurements.filter(r=>r.group==='check');
+const pp = 100*(hybrid-rules)/total;
+for (const [value,caption] of [
+  [(pp>0?'+':'')+pp.toFixed(1),'Percentage point change'],
+  [runs.length+' / '+total,'Questions sent to model'],
+  [num(tokens),'Routing tokens'],
+  [median.toFixed(2)+' s','Median time with model']
+]) {
+  const block = document.createElement('div');
+  for (const [tag,text] of [['strong',value],['span',caption]]) {
+    const el = document.createElement(tag);
+    el.textContent = text;
+    block.append(el);
+  }
+  get('stats').append(block);
+}
+for (const [name,n] of [['Rules',rules],['Hybrid',hybrid]]) {
+  const bar = document.createElement('div');
+  bar.className = 'score'+(name==='Hybrid'?' good':'');
+  bar.innerHTML = '<b>'+name+'</b><div class="track"><i style="width:'+100*n/total+'%"></i></div><strong>'+n+'/'+total+' · '+(100*n/total).toFixed(1)+'%</strong>';
+  get('scores').append(bar);
+}
+get('comparison').textContent = 'On '+after.length+' questions added after tuning, rules passed '+sum(after,'rules')+' and hybrid passed '+sum(after,'hybrid')+'.';
+const groups={reference:'Reference',regression:'Regression',paraphrase:'Paraphrase',negative:'Abstention',check:'After tuning'};
+const filters={
+  'All':()=>true, 'Improved':r=>!r.rules && r.hybrid, 'Missed':r=>!r.hybrid,
+  'Model calls':r=>r.elapsed_ms!=null, 'After tuning':r=>r.group==='check'
+};
+let mode='All';
+function render(){
+  const q = get('filter').value.trim().toLowerCase();
+  get('rows').replaceChildren();
+  let ref=0;
+  for(const [i,r] of measurements.entries()){
+    if(r.group==='reference') ref++;
+    if(!filters[mode](r)||!r.question.toLowerCase().includes(q)) continue;
+    const tr = get('rows').insertRow();
+    tr.insertCell().textContent=i+1;
+    tr.insertCell().textContent=groups[r.group];
+    const question=tr.insertCell();
+    question.className='question';
+    if(r.group==='reference'){
+      const link=document.createElement('a');
+      link.textContent=r.question;
+      link.href='benchmark.html#q'+ref;
+      question.append(link);
+    } else question.textContent=r.question;
+    for(const pass of [r.rules,r.hybrid]){
+      const cell=tr.insertCell();
+      cell.className=pass?'ok':'fail';
+      cell.textContent=pass?'Pass':'Miss';
+    }
+    tr.insertCell().textContent=r.input_tokens??0;
+    tr.insertCell().textContent=r.output_tokens??0;
+  }
+  get('count').textContent='Showing '+get('rows').rows.length+' of '+total+'. Select any reference question to trace the evidence.';
+  for(const b of get('filters').querySelectorAll('button')) b.setAttribute('aria-pressed',b.dataset.mode===mode);
+}
+for(const [name,keep] of Object.entries(filters)){
+  const b=document.createElement('button');
+  b.textContent=name+' · '+measurements.filter(keep).length;
+  b.dataset.mode=name;
+  b.onclick=()=>{mode=name;render()};
+  get('filters').insertBefore(b,get('filter'));
+}
+get('filter').oninput=render;
+render();
+</script>
+</html>

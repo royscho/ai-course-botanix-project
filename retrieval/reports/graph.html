@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanix | NetworkX graph explorer</title>
+<link rel="stylesheet" href="reports.css">
+<style>
+main{width:min(1500px,94%)}
+.row{margin-bottom:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(285px,28%);gap:14px}
+aside{overflow-wrap:anywhere;max-height:85vh;overflow:auto}
+aside button{display:block;width:100%;text-align:left;margin:6px 0;font-size:13px}
+aside p{font-size:14px}
+svg{display:block;width:100%;height:auto}
+svg text{pointer-events:none}
+g[role]{cursor:pointer}
+g[role]:hover circle,g[role]:focus circle{stroke:#f49b31;stroke-width:4}
+#legend span{font-size:12px}
+#legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:4px}
+#zoom{overflow:auto}
+select{width:min(355px,100%)}
+@media(max-width:800px){.layout{grid-template-columns:100%}aside{max-height:none}article{padding:7px}}
+</style>
+<header>
+<nav><span>Botanix &nbsp; / &nbsp; GraphRAG</span>
+<a href="index.html">Dashboard</a>
+<a href="benchmark.html">Evidence report</a>
+<a aria-current="page" href="graph.html">Graph explorer</a></nav>
+<h1>Follow a fact to its source</h1>
+<p id="stats"></p></header>
+<main>
+<div class="row" id="quick"></div>
+<div class="row">
+<input id="filter" type="search" placeholder="Find a name or ID…" aria-label="Find a node">
+<select id="nodes" aria-label="Select node"></select>
+<button id="back">← Back</button><button id="plus">Zoom +</button><button id="minus">Zoom −</button>
+</div>
+<div class="layout">
+<article>
+<div class="row" id="legend"></div>
+<div id="zoom"><svg id="net" viewBox="0 0 940 710" aria-label="NetworkX graph"></svg></div>
+<p class="note">Choose a dot to see its neighbors. Arrows show the saved edge direction. In the side panel, follow a link in either direction.</p>
+</article>
+<aside id="detail" aria-live="polite"></aside>
+</div>
+<footer>Export of the bundled NetworkX graph. Search the <a href="../data/emails.json">original dataset</a> by message ID to read an email. This export omits message bodies and addresses.</footer>
+</main>
+<script src="evidence.js"></script>
+<script>
+const D=evidence.graph, $=id=>document.getElementById(id);
+const ns=new Map(D.nodes.map(n=>[n.id,n]));
+const colors={Person:'#256aa2',Organization:'#13776a',Project:'#7c3a99',Product:'#497600',
+  Complaint:'#b24937',Claim:'#714fda',Booking:'#b35f05',Delivery:'#325095',Email:'#486378',SupplyAgreement:'#a2366f'};
+const historyIds=[];
+const title=n=>n.kind==='Email'?n.id:n.name||n.slip||n.action||n.categories?.join(' / ')||n.predicate||n.id;
+const label=n=>title(n)+(n.sources?' · '+n.sources.join(', '):n.kind==='Person'?' · '+n.id:'');
+function el(tag,parent,value){
+  const element=document.createElement(tag);
+  if(value!==undefined) element.textContent=value;
+  parent.append(element);
+  return element;
+}
+function btn(parent,title,onClick){
+  const button=el('button',parent,title);
+  button.onclick=onClick;
+}
+$('stats').textContent=D.nodes.length+' nodes · '+D.edges.length+' directed links · '+D.nodes.filter(n=>n.kind==='Email').length+' emails';
+for(const kind of Object.keys(colors)){
+  const tag=el('span',$('legend'));
+  el('i',tag).style.background=colors[kind];
+  tag.append(kind+' '+D.nodes.filter(n=>n.kind===kind).length);
+}
+function list(){
+  const select=$('nodes'), q=$('filter').value.trim().toLowerCase();
+  const matches=D.nodes.filter(n=>JSON.stringify(n).toLowerCase().includes(q));
+  const exact=n=>title(n).toLowerCase()===q;
+  matches.sort((a,b)=>Number(exact(b))-Number(exact(a)));
+  select.replaceChildren(new Option(matches.length?'Choose a node':'No matching node',''));
+  for(const n of matches) select.add(new Option(n.kind+' · '+label(n),n.id));
+}
+list();
+$('filter').oninput=list;
+$('filter').onkeydown=e=>{if(e.key==='Enter' && $('nodes').options.length>1) show($('nodes').options[1].value)};
+$('nodes').onchange=e=>{if(e.target.value) show(e.target.value)};
+let scale=100;
+function zoom(d){
+  scale=Math.max(100,Math.min(400,scale+d));
+  $('net').style.width=scale+'%';
+}
+$('plus').onclick=()=>zoom(40);
+$('minus').onclick=()=>zoom(-40);
+function svg(tag,attrs={},parent=$('net'),value){
+  const n=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const [key,v] of Object.entries(attrs)) n.setAttribute(key,v);
+  if(value!==undefined) n.textContent=value;
+  parent.append(n);
+  return n;
+}
+function text(x,y,t,size=13,color='#183650',weight=500){
+  svg('text',{x,y,'text-anchor':'middle','font-size':size,'font-weight':weight,fill:color,
+    'paint-order':'stroke',stroke:'white','stroke-width':4,'stroke-linejoin':'round'},$('net'),t);
+}
+function show(id,push=true){
+  if(push && historyIds.at(-1)!==id) historyIds.push(id);
+  const n=ns.get(id), panel=$('detail'), pos=new Map();
+  const links=D.edges.filter(e=>!n||e.source===id||e.target===id);
+  $('net').replaceChildren();
+  panel.replaceChildren();
+  panel.scrollTop=0;
+  $('filter').value='';
+  list();
+  $('nodes').value=id;
+  $('back').disabled=historyIds.length<2;
+  zoom(-400);
+  const place=(k,x,y,r)=>pos.set(k,{x,y,r});
+  if(n){
+    const neighbors=[...new Set(links.flatMap(e=>[e.source,e.target]))].filter(k=>k!==id);
+    place(id,470,355,24);
+    neighbors.forEach((k,i)=>{
+      const a=i*2*Math.PI/neighbors.length-Math.PI/2;
+      place(k,470+323*Math.cos(a),355+267*Math.sin(a),neighbors.length>18?7:14);
+    });
+    el('small',panel,n.kind+' / '+links.length+' links');
+    el('h2',panel,title(n));
+    for(const [k,v] of Object.entries(n)){
+      if(!['id','kind','name'].includes(k)) el('p',panel,k.replaceAll('_',' ')+' · '+v);
+    }
+    if(n.kind==='Email'){
+      for(const [i,r] of evidence.cases.entries()){
+        if(r.retrieved.includes(n.id)){
+          const a=el('a',panel,'View evidence check '+(i+1)+' →');
+          a.href='benchmark.html#q'+(i+1);
+        }
+      }
+    }
+    el('h3',panel,'Follow a link');
+    for(const edge of links){
+      const out=edge.source===id, next=ns.get(out?edge.target:edge.source);
+      const relation=edge.key+(edge.inferred?' (inferred)':'');
+      btn(panel,(out?'→ ':'← ')+relation+' · '+label(next),()=>show(next.id));
+    }
+  }else{
+    Object.keys(colors).forEach((kind,i)=>{
+      const a=i*2*Math.PI/10-Math.PI/2, x=470+351*Math.cos(a), y=355+245*Math.sin(a);
+      D.nodes.filter(n=>n.kind===kind).forEach((n,j)=>{
+        const rad=8*Math.sqrt(j);
+        place(n.id,x+rad*Math.cos(j*2.4),y+rad*Math.sin(j*2.4),4);
+      });
+    });
+    el('h2',panel,'All node types');
+    el('p',panel,'Select a type to browse its nodes, or choose a dot. Try a booking, then a claim and a SUPPORTS link.');
+    for(const kind of Object.keys(colors)){
+      btn(panel,kind,()=>{
+        const select=$('nodes');
+        select.replaceChildren(new Option('Choose a '+kind,''));
+        for(const n of D.nodes.filter(n=>n.kind===kind)) select.add(new Option(label(n),n.id));
+        select.focus();
+      });
+    }
+  }
+  for(const e of links){
+    const a=pos.get(e.source),b=pos.get(e.target);
+    const angle=Math.atan2(b.y-a.y,b.x-a.x), x=b.x-(b.r+1)*Math.cos(angle), y=b.y-(b.r+1)*Math.sin(angle);
+    svg('line',{x1:a.x,y1:a.y,x2:x,y2:y,stroke:n?'#7191a5':'#63859b','stroke-width':n?1.8:0.9,opacity:n?1:0.2});
+    if(n){
+      const points=[[x,y],...[angle-0.42,angle+0.42].map(t=>[x-11*Math.cos(t),y-11*Math.sin(t)])];
+      svg('polygon',{points:points.map(v=>v.join(',')).join(' '),fill:'#31566d'});
+      if(pos.size<14) text((a.x+b.x)/2,(a.y+b.y)/2-5,e.key,13,'#396278',600);
+    }
+  }
+  if(!n) Object.keys(colors).forEach((k,i)=>{
+    const angle=i*2*Math.PI/10-Math.PI/2;
+    text(470+397*Math.cos(angle),359+328*Math.sin(angle),k,15,colors[k],700);
+  });
+  for(const [key,{x,y,r}] of pos){
+    const item=ns.get(key);
+    const group=svg('g',{role:'button',tabindex:0,'aria-label':label(item)});
+    svg('title',{},group,label(item));
+    svg('circle',{cx:x,cy:y,r,fill:colors[item.kind],stroke:'white','stroke-width':1},group);
+    group.onclick=()=>show(key);
+    group.onkeydown=e=>{if(e.key==='Enter') show(key)};
+    if(n && (pos.size<18||id===key)){
+      const t=title(item);
+      text(x,y+r+20,t.length>24?t.slice(0,23)+'…':t,id===key?19:15,colors[item.kind],700);
+      text(x,y+r+37,item.kind,12);
+    }
+  }
+}
+$('back').onclick=()=>{historyIds.pop();show(historyIds.at(-1),false)};
+btn($('quick'),'Entire graph',()=>show(''));
+for(const [name,kind,value] of [['Centella','Project','Centella for Shannel'],['Sage booking','Booking','PU-317'],
+  ['Complaint','Email','MSG-011'],['Selssen','Organization','selssen'],['Lemon balm','Product','lemon balm seeds']]){
+  const item=D.nodes.find(n=>n.kind===kind && title(n).toLowerCase()===value.toLowerCase());
+  if(item) btn($('quick'),name,()=>show(item.id));
+}
+const start=location.hash.slice(1);
+show(ns.has(start)?start:D.nodes.find(n=>n.kind==='Booking')?.id||'');
+</script>
+</html>

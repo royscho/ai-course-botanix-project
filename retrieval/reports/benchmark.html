@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanix | Evidence report</title>
+<link rel="stylesheet" href="reports.css">
+<header id="top">
+<nav><span>Botanix &nbsp; / &nbsp; GraphRAG</span>
+<a href="index.html">Dashboard</a>
+<a aria-current="page" href="benchmark.html">Evidence report</a>
+<a href="graph.html">Graph explorer →</a></nav>
+<h1>Which emails support each answer?</h1>
+<p>Four reference questions · Choose a question, expand the reasoning, then open any message in the graph.</p>
+</header>
+<main>
+<div class="stats" id="stats"></div>
+<div class="grid">
+<article>
+<h2>Required evidence found</h2>
+<div id="bars"></div>
+<p>Recall is the fraction of required sources retrieved. Keyword search receives the same number of results as the graph for each question. Extra sources are outside the minimum set and may still be relevant.</p>
+</article>
+<article>
+<h2>Separate test of extraction cost</h2>
+<p>In an earlier offline estimate, shortening the repeated schema reduced the input for 42 threads by 75.7%.</p>
+<div class="score"><b>Full</b><div class="track"><i style="width:100%"></i></div><strong>77,040 tokens</strong></div>
+<div class="score good"><b>Compact</b><div class="track"><i style="width:24.28%"></i></div><strong>18,702 tokens</strong></div>
+<p class="note">Historical o200k_base text counts. Extraction quality was tested with replayed outputs. These are separate from the dashboard’s measured routing tokens.</p>
+</article>
+</div>
+<section><h2>Compare the evidence paths</h2>
+<div class="scroll"><table><thead><tr><th>Question</th><th>Graph</th><th>Keyword</th><th>Extra graph sources</th></tr></thead>
+<tbody id="comparison"></tbody></table></div>
+<p class="note">Graph and keyword columns show required source IDs found out of the minimum set. The comparison uses the bundled facts and local rules.</p>
+</section>
+<div id="cases"></div>
+<footer>Read the original email by matching the source ID in <a href="../data/emails.json">the repository dataset</a>. <a href="#top">Back to the top ↑</a></footer>
+</main>
+<script src="evidence.js"></script>
+<script>
+const el=(tag,parent,text)=>{
+  const child=document.createElement(tag);
+  if(text!==undefined) child.textContent=text;
+  parent.append(child);
+  return child;
+};
+const count=f=>evidence.cases.reduce((a,r)=>a+f(r),0);
+const graph=r=>r.required.length-r.missing.length;
+const lexical=r=>r.required.filter(id=>r.lexical.includes(id)).length;
+const total=count(r=>r.required.length);
+const passed=r=>r.contains_expected && !r.missing.length;
+for(const [n,s] of [
+  [count(passed)+' / '+evidence.cases.length,'Reference checks passed'],
+  [count(graph)+' / '+total,'Required emails found'],
+  [count(r=>r.additional.length),'Additional emails'],
+  [evidence.graph.nodes.length,'Graph nodes']
+]){
+  const card=el('div',document.getElementById('stats'));
+  el('strong',card,n);
+  el('span',card,s);
+}
+for(const [method,n] of [['Keyword',count(lexical)],['Graph',count(graph)]]){
+  const row=el('div',document.getElementById('bars'));
+  row.className='score'+(method==='Graph'?' good':'');
+  el('b',row,method);
+  const track=el('div',row);
+  track.className='track';
+  el('i',track).style.width=100*n/total+'%';
+  el('strong',row,n+'/'+total+' · '+(100*n/total).toFixed(1)+'%');
+}
+function chips(parent,ids,extra=false){
+  for(const id of ids){
+    const a=el('a',parent,id);
+    a.href='graph.html#'+encodeURIComponent(id);
+    a.className='chip'+(extra?' extra':'');
+  }
+}
+for(const [i,r] of evidence.cases.entries()){
+  const tr=document.getElementById('comparison').insertRow();
+  const q=tr.insertCell();
+  q.className='question';
+  el('a',q,r.question).href='#q'+(i+1);
+  for(const n of [graph(r),lexical(r)]) tr.insertCell().textContent=n+'/'+r.required.length;
+  tr.insertCell().textContent=r.additional.length;
+  const section=el('section',document.getElementById('cases'));
+  section.id='q'+(i+1);
+  el('small',section,'Check 0'+(i+1)+' / '+(passed(r)?'Passed':'Needs review'));
+  el('h2',section,r.question);
+  el('p',section,r.answer).className='answer';
+  el('h3',section,'Required sources found');
+  chips(section,r.required.filter(id=>r.retrieved.includes(id)));
+  if(r.additional.length){
+    el('h3',section,'Other sources retrieved');
+    chips(section,r.additional,true);
+  }
+  if(r.missing.length) el('p',section,'Missing '+r.missing.join(', ')).className='fail';
+  const details=el('details',section);
+  el('summary',details,'Investigation steps ('+r.steps.length+')');
+  const steps=el('ol',details);
+  for(const step of r.steps) el('li',steps,step);
+  const compare=el('details',section);
+  el('summary',compare,'Compare keyword results');
+  el('p',compare,'Keyword search retrieved these messages at the same result limit.');
+  chips(compare,r.lexical);
+}
+if(location.hash) document.getElementById(location.hash.slice(1))?.scrollIntoView();
+</script>
+</html>
