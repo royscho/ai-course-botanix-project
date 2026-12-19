@@ -1,0 +1,54 @@
+{
+ "thread": "THR-025",
+ "key": "56d6e41a5cc5f075f26c34253303533829bd7b79c6bc4a3895d8850a7227fa76",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-039",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "Luis of redbridgebotanicals reports that the chamomile arrived at half past three, after the trial team had packed up.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "redbridgebotanicals",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "chamomile",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-02-07",
+     "clock": "15:30",
+     "words": "at half past three"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "The chamomile reached us at half past three, after the trial team had packed up. We'd agreed a morning delivery. I'm frustrated that we lost that session.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1433,
+  "cached": 0,
+  "output": 643,
+  "reasoning": 0
+ },
+ "seconds": 2.6
+}

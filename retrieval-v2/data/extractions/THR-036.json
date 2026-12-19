@@ -1,0 +1,66 @@
+{
+ "thread": "THR-036",
+ "key": "295a391b859cea37426df26761867caa8869393dbe34636eff50a40d5f961504",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-052",
+    "type": "goods_sent",
+    "complaint": "no",
+    "summary": "Liv sent the lemon balm seeds.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "selssen",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "seeds"
+     }
+    ],
+    "references": [
+     "S-154"
+    ],
+    "quantity": {
+     "value": 600,
+     "unit": "seeds",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-03-02",
+     "clock": null,
+     "words": "today's"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "It's there already. I have the signed delivery slip S-154 for all 600 lemon balm seeds.",
+    "context": [
+     {
+      "message_id": "MSG-051",
+      "quote": "Liv, did the March lemon balm envelope go on today's van?"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 1680,
+  "cached": 0,
+  "output": 762,
+  "reasoning": 0
+ },
+ "seconds": 2.73
+}

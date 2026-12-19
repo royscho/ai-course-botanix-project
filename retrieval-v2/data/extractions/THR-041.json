@@ -1,0 +1,131 @@
+{
+ "thread": "THR-041",
+ "key": "4533283f0a97dfc33dae5b29b8c4aaabb91b7d93f3eb91c8afa1f3153608a53f",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-058",
+    "predicate": "standing_order",
+    "subject": {
+     "kind": "organization",
+     "name": "buyfon",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "fresh"
+    },
+    "quantity": {
+     "value": 4,
+     "unit": "kg",
+     "per_value": 1,
+     "per_unit": "month"
+    },
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "carry on with the standing monthly order",
+    "context": [
+     {
+      "message_id": "MSG-057",
+      "quote": "4 kg of fresh lemon balm"
+     }
+    ]
+   }
+  ],
+  "events": [
+   {
+    "message_id": "MSG-057",
+    "type": "goods_sent",
+    "complaint": "no",
+    "summary": "Gerald of botanix handed over the March delivery at your blending room.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "buyfon",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "fresh"
+     }
+    ],
+    "references": [],
+    "quantity": {
+     "value": 4,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-03-26",
+     "clock": "09:10",
+     "words": "March"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "We've handed over the March delivery at your blending room. My invoice shows 4 kg of fresh lemon balm.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-058",
+    "type": "goods_received",
+    "complaint": "no",
+    "summary": "Ellis of buyfon received 4 kg received.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "buyfon",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "fresh"
+     }
+    ],
+    "references": [],
+    "quantity": {
+     "value": 4,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-03-26",
+     "clock": "12:25",
+     "words": "Yes"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Yes, 4 kg received.",
+    "context": [
+     {
+      "message_id": "MSG-057",
+      "quote": "4 kg of fresh lemon balm"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 2123,
+  "cached": 0,
+  "output": 1706,
+  "reasoning": 0
+ },
+ "seconds": 4.55
+}

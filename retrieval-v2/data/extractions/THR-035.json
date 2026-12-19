@@ -1,0 +1,54 @@
+{
+ "thread": "THR-035",
+ "key": "46b24b6a732e3288f5c26707a16da804f0e1439e8d39b0b66380457d89323e92",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-050",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "fernwharf complains that the lemon balm delivery arrived at four instead of in the morning.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "fernwharf",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-02-28",
+     "clock": "16:00",
+     "words": "at four"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "It arrived at four. An entire shift waiting for an agreed morning delivery is unacceptable.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1395,
+  "cached": 0,
+  "output": 584,
+  "reasoning": 0
+ },
+ "seconds": 2.73
+}

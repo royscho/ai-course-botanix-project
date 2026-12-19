@@ -1,0 +1,145 @@
+{
+ "thread": "THR-047",
+ "key": "22b2dc86a095a74fe46063b35ae11199c5f28a4bcb37cf1648ca4bb4de08057a",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-068",
+    "type": "pickup_change_requested",
+    "complaint": "no",
+    "summary": "Lee of courier requests to move Tuesday pickup at Botanix booking PU-317 from 3 pm to noon.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Lee",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "courier",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Michael",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [
+     "PU-317"
+    ],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "12:00",
+     "words": "noon"
+    },
+    "cause": "I need the van back at the depot earlier than usual.",
+    "uncertainty": null,
+    "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-069",
+    "type": "pickup_change_accepted",
+    "complaint": "no",
+    "summary": "Michael of botanix agrees that noon works for Tuesday pickup.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Michael",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Lee",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "courier",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "12:00",
+     "words": "noon"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Yes, noon works for Tuesday pickup. Thanks for letting me know.",
+    "context": [
+     {
+      "message_id": "MSG-068",
+      "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week?"
+     }
+    ]
+   },
+   {
+    "message_id": "MSG-070",
+    "type": "pickup_completed",
+    "complaint": "no",
+    "summary": "Lee of courier reports their van left Botanix at noon today.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Lee",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "courier",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Michael",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "12:00",
+     "words": "at noon today"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "our van left Botanix at noon today.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 2453,
+  "cached": 0,
+  "output": 1975,
+  "reasoning": 0
+ },
+ "seconds": 4.63
+}

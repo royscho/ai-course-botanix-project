@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanix V2 | Graph explorer</title>
+<link rel="stylesheet" href="reports.css">
+<style>
+main{width:min(1500px,94%)}
+.row{margin-bottom:12px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,30%);gap:14px}
+aside{overflow-wrap:anywhere;max-height:88vh;overflow:auto}
+aside button{display:block;width:100%;text-align:left;margin:6px 0;font-size:13px;font-weight:500}
+aside p{font-size:14px}
+#net{display:block;width:100%;height:min(72vh,760px);touch-action:none;cursor:grab;background:#fbfdfe;border:1px solid var(--border);border-radius:10px}
+#net.moving{cursor:grabbing}
+#net text{pointer-events:none;paint-order:stroke;stroke:white;stroke-width:4px;stroke-linejoin:round}
+.node{cursor:pointer;outline:none}
+.node:hover .shape,.node:focus .shape{stroke:#f49b31;stroke-width:4}
+.edge{cursor:pointer}
+.edge:hover .seen{stroke:#d97706;stroke-width:3}
+.boxes{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;margin:6px 0}
+.boxes label{display:inline-flex;align-items:center;gap:5px;cursor:pointer}
+.boxes input{padding:0;margin:0;width:15px;height:15px}
+.boxes svg{width:13px;height:13px}
+#found{list-style:none;margin:4px 0 0;padding:0;max-height:210px;overflow:auto;border:1px solid var(--border);border-radius:9px;background:white}
+#found li{margin:0}#found button{border:0;border-radius:0;width:100%;text-align:left;font-weight:500}
+#found:empty{display:none}
+@media(max-width:900px){.layout{grid-template-columns:100%}aside{max-height:none}article{padding:9px}#net{height:62vh}}
+</style>
+<a class="skip" href="#detail">Skip to the details</a>
+<header>
+<nav aria-label="Reports"><span>Botanix &nbsp; / &nbsp; GraphRAG V2</span>
+<a href="index.html">Dashboard</a>
+<a href="benchmark.html">Comparison</a>
+<a aria-current="page" href="graph.html">Graph explorer</a>
+<a href="investigation.html">Investigations</a></nav>
+<h1>Follow a fact to its source</h1>
+<p id="stats"></p></header>
+<main>
+<div class="row" id="quick" role="group" aria-label="Examples"></div>
+<div class="layout">
+<article>
+<div class="row" style="align-items:end">
+<label class="field" style="flex:1;min-width:210px">Find a name, message or booking<input id="search" type="search" placeholder="PU-317, MSG-061, Steph, peppermint…" autocomplete="off"></label>
+<label class="field">Around the selection<select id="depth"><option value="1">1 step</option><option value="2">2 steps</option></select></label>
+<button id="back">← Back</button>
+<button id="plus" aria-label="Zoom in">+</button><button id="minus" aria-label="Zoom out">−</button><button id="reset">Reset</button>
+</div>
+<ul id="found" aria-label="Matches"></ul>
+<svg id="net" tabindex="0" role="group" aria-label="Graph. Arrow keys move the view, plus and minus zoom."></svg>
+<p class="note">Drag to move, scroll or pinch to zoom. Choose a shape or a line for its evidence. Circles are people, companies, products and bookings. Squares are what a message says. Cards are messages and threads.</p>
+<fieldset style="border:0;padding:0;margin:0"><legend class="eyebrow" style="font-size:12px;font-weight:700;color:var(--sub)">Show nodes</legend><div class="boxes" id="kinds"></div></fieldset>
+<details><summary>Show links</summary><div class="row" style="margin-top:8px"><button id="all-links">All</button><button id="no-links">None</button></div><div class="boxes" id="types"></div></details>
+</article>
+<aside id="detail" aria-live="polite" tabindex="-1"></aside>
+</div>
+<footer>The graph of V2, read from 56 emails. It shows the quoted words that prove each fact, not the full messages. For a full message use <code>npm run email -- MSG-061</code> or <a href="../../retrieval/data/emails.json">the dataset</a>.</footer>
+</main>
+<script src="measurements.js"></script>
+<script src="evidence.js"></script>
+<script src="common.js"></script>
+<script>
+const G = evidence.graph, messages = evidence.messages;
+const nodes = new Map(G.nodes.map(n => [n.id, n]));
+const links = new Map(G.nodes.map(n => [n.id, []]));
+for(const e of G.edges){ links.get(e.from).push(e); if(e.from !== e.to) links.get(e.to).push(e); }
+// Color and shape together, because nine colors alone cannot be told apart by everybody.
+const kinds = {
+  person: ['People', '#256aa2', 'circle'], organization: ['Companies', '#13776a', 'circle'], product: ['Products', '#497600', 'circle'], project: ['Projects', '#7c3a99', 'circle'], reference: ['Booking and slip numbers', '#b35f05', 'circle'],
+  event: ['Events', '#b24937', 'square'], claim: ['Claims', '#714fda', 'square'], message: ['Messages', '#486378', 'card'], thread: ['Threads', '#7d8f9c', 'card']
+};
+const shape = (kind, r) => kinds[kind][2] === 'circle' ? ['circle', {r}] : kinds[kind][2] === 'square' ? ['rect', {x: -r * .9, y: -r * .9, width: r * 1.8, height: r * 1.8, rx: 2}] : ['rect', {x: -r * 1.25, y: -r * .8, width: r * 2.5, height: r * 1.6, rx: 3}];
+const title = n => n.kind === 'message' ? n.id : n.kind === 'thread' ? 'Thread: ' + n.name : n.name;
+const cut = (t, n) => t.length > n ? t.slice(0, n - 1) + '…' : t;
+$('stats').textContent = num(G.nodes.length) + ' nodes and ' + num(G.edges.length) + ' links from ' + Object.keys(messages).length + ' emails. Each link names the messages that prove it.';
+
+const shownKinds = new Set(Object.keys(kinds)), types = [...new Set(G.edges.map(e => e.type))].sort(), shownTypes = new Set(types);
+for(const [kind, [text, color]] of Object.entries(kinds)){
+  const label = el('label', $('kinds')), box = el('input', label);
+  box.type = 'checkbox'; box.checked = true; box.value = kind;
+  box.onchange = () => { box.checked ? shownKinds.add(kind) : shownKinds.delete(kind); draw(); };
+  const icon = svg('svg', {viewBox: '-13 -13 26 26', 'aria-hidden': true}, label), [tag, size] = shape(kind, 10);
+  svg(tag, {...size, fill: color}, icon);
+  label.append(text + ' ' + G.nodes.filter(n => n.kind === kind).length);
+}
+for(const type of types){
+  const label = el('label', $('types')), box = el('input', label);
+  box.type = 'checkbox'; box.checked = true; box.value = type;
+  box.onchange = () => { box.checked ? shownTypes.add(type) : shownTypes.delete(type); draw(); };
+  label.append(words(type) + ' ' + G.edges.filter(e => e.type === type).length);
+}
+const setTypes = on => { for(const b of $('types').querySelectorAll('input')){ b.checked = on; on ? shownTypes.add(b.value) : shownTypes.delete(b.value); } draw(); };
+$('all-links').onclick = () => setTypes(true);
+$('no-links').onclick = () => setTypes(false);
+
+// The view is a window on the drawing. Moving and zooming only change the window.
+const net = $('net');
+let view = {x: 0, y: 0, w: 1400, h: 1000}, home = {...view}, selected = '', past = [], positions = new Map();
+const apply = () => net.setAttribute('viewBox', [view.x, view.y, view.w, view.h].join(' '));
+function zoom(factor, cx = view.x + view.w / 2, cy = view.y + view.h / 2){
+  const w = Math.min(home.w * 3, Math.max(home.w / 14, view.w * factor)), f = w / view.w;
+  view = {x: cx - (cx - view.x) * f, y: cy - (cy - view.y) * f, w, h: view.h * f};
+  apply();
+}
+const point = event => { const p = new DOMPoint(event.clientX, event.clientY).matrixTransform(net.getScreenCTM().inverse()); return [p.x, p.y]; };
+$('plus').onclick = () => zoom(.75);
+$('minus').onclick = () => zoom(1.33);
+$('reset').onclick = () => { for(const b of document.querySelectorAll('#kinds input,#types input')) b.checked = true; for(const k of Object.keys(kinds)) shownKinds.add(k); for(const t of types) shownTypes.add(t); $('depth').value = '1'; $('search').value = ''; $('found').replaceChildren(); select(''); };
+net.addEventListener('wheel', event => { event.preventDefault(); zoom(event.deltaY > 0 ? 1.12 : .89, ...point(event)); }, {passive: false});
+net.addEventListener('keydown', event => {
+  if(event.target !== net) return;
+  const move = {ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1]}[event.key];
+  if(move){ view.x += move[0] * view.w / 10; view.y += move[1] * view.h / 10; apply(); event.preventDefault(); }
+  else if(event.key === '+' || event.key === '=') zoom(.8);
+  else if(event.key === '-') zoom(1.25);
+});
+const fingers = new Map();
+let dragged = 0;
+net.addEventListener('pointerdown', event => { fingers.set(event.pointerId, [event.clientX, event.clientY]); dragged = 0; });
+addEventListener('pointermove', event => {
+  const before = fingers.get(event.pointerId);
+  if(!before) return;
+  const now = [event.clientX, event.clientY];
+  dragged += Math.hypot(now[0] - before[0], now[1] - before[1]);
+  if(dragged < 5) return;
+  net.classList.add('moving');
+  if(fingers.size === 1){
+    const unit = 1 / net.getScreenCTM().a;
+    view.x -= (now[0] - before[0]) * unit; view.y -= (now[1] - before[1]) * unit;
+    apply();
+  }else{
+    const other = [...fingers].find(([id]) => id !== event.pointerId)[1];
+    const size = p => Math.hypot(p[0] - other[0], p[1] - other[1]);
+    zoom(size(before) / Math.max(1, size(now)));
+  }
+  fingers.set(event.pointerId, now);
+});
+for(const name of ['pointerup', 'pointercancel']) addEventListener(name, event => { fingers.delete(event.pointerId); net.classList.remove('moving'); });
+
+/** The neighborhood in rings around the selection, or everything at its saved place. */
+function place(){
+  positions = new Map();
+  const visible = n => shownKinds.has(n.kind), usable = e => shownTypes.has(e.type);
+  if(!selected){
+    for(const n of G.nodes) if(visible(n)) positions.set(n.id, {x: n.at[0], y: n.at[1], r: ['message', 'thread', 'claim', 'event'].includes(n.kind) ? 6 : 9});
+    return {x: -60, y: -60, w: 1520, h: 1120};
+  }
+  const rings = [[selected]], seen = new Set([selected]);
+  for(let depth = 1; depth <= Number($('depth').value); depth++){
+    const ring = [];
+    for(const id of rings.at(-1)) for(const e of links.get(id)) if(usable(e)) for(const other of [e.from, e.to]) if(!seen.has(other) && visible(nodes.get(other))){ seen.add(other); ring.push(other); }
+    rings.push(ring);
+  }
+  positions.set(selected, {x: 0, y: 0, r: 22});
+  let radius = 0;
+  rings.slice(1).forEach((ring, depth) => {
+    const r = ring.length > 40 ? 8 : ring.length > 18 ? 10 : 14;
+    radius = Math.max(radius + 170, ring.length * (r * 2.6 + 12) / (2 * Math.PI));
+    // Two rows keep the labels of a full ring apart.
+    ring.forEach((id, i) => { const a = i * 2 * Math.PI / ring.length - Math.PI / 2, d = radius + (ring.length > 14 && i % 2 ? 62 : 0); positions.set(id, {x: 1.35 * d * Math.cos(a), y: d * Math.sin(a), r}); });
+    if(ring.length > 14) radius += 62;
+  });
+  const reach = Math.max(radius, 150) + 70;
+  return {x: -1.35 * reach, y: -reach, w: 2.7 * reach, h: 2 * reach};
+}
+function draw(keep = false){
+  home = place();
+  if(!keep) view = {...home};
+  apply();
+  net.replaceChildren();
+  const focus = Boolean(selected), small = positions.size < 34;
+  const lines = G.edges.filter(e => shownTypes.has(e.type) && positions.has(e.from) && positions.has(e.to) && (!focus || $('depth').value === '2' || e.from === selected || e.to === selected));
+  for(const e of lines){
+    const a = positions.get(e.from), b = positions.get(e.to), angle = Math.atan2(b.y - a.y, b.x - a.x), x = b.x - (b.r + 3) * Math.cos(angle), y = b.y - (b.r + 3) * Math.sin(angle);
+    const group = svg('g', {class: 'edge'}, net);
+    const inferred = e.source === 'inferred' || e.basis;
+    svg('line', {x1: a.x, y1: a.y, x2: x, y2: y, stroke: 'transparent', 'stroke-width': 12}, group);
+    svg('line', {class: 'seen', x1: a.x, y1: a.y, x2: x, y2: y, stroke: '#7191a5', 'stroke-width': focus ? 1.8 : 1, opacity: focus ? 1 : .35, ...(inferred && {'stroke-dasharray': '6 5'})}, group);
+    if(focus) svg('polygon', {points: [[x, y], ...[angle - .42, angle + .42].map(t => [x - 11 * Math.cos(t), y - 11 * Math.sin(t)])].map(p => p.join(',')).join(' '), fill: '#31566d'}, group);
+    if(focus && lines.length < 16) svg('text', {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 - 5, 'text-anchor': 'middle', 'font-size': 13, 'font-weight': 600, fill: '#396278'}, group, words(e.type));
+    hover(group, [words(e.type), title(nodes.get(e.from)) + ' → ' + title(nodes.get(e.to)), 'Proof: ' + (e.messages.join(', ') || 'none, inferred')]);
+    group.addEventListener('click', () => { if(dragged < 5) showEdge(e); });
+  }
+  for(const [id, {x, y, r}] of positions){
+    const n = nodes.get(id), group = svg('g', {class: 'node', transform: 'translate(' + x + ' ' + y + ')', tabindex: focus || kinds[n.kind][2] === 'circle' ? 0 : -1, role: 'button', 'aria-label': kinds[n.kind][0] + ': ' + title(n)}, net);
+    const [tag, size] = shape(n.kind, r);
+    svg(tag, {...size, class: 'shape', fill: kinds[n.kind][1], stroke: 'white', 'stroke-width': 2}, group);
+    if(id === selected) svg('text', {y: r + 24, 'text-anchor': 'middle', 'font-size': 20, 'font-weight': 700, fill: '#102e44'}, group, cut(title(n), 46));
+    else if(focus && small) svg('text', {y: r + 19, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: '#102e44'}, group, cut(title(n), 24));
+    else if(!focus && n.kind !== 'message' && kinds[n.kind][2] === 'circle' && links.get(id).length > 11) svg('text', {y: r + 16, 'text-anchor': 'middle', 'font-size': 15, 'font-weight': 600, fill: '#102e44'}, group, cut(title(n), 24));
+    hover(group, [kinds[n.kind][0] + ': ' + cut(title(n), 120), plural(links.get(id).length, 'link')]);
+    group.addEventListener('click', () => { if(dragged < 5) select(id); });
+    group.addEventListener('keydown', event => { if(event.key === 'Enter' || event.key === ' '){ event.preventDefault(); select(id); } });
+  }
+  if(!positions.size) svg('text', {x: home.x + home.w / 2, y: home.y + home.h / 2, 'text-anchor': 'middle', 'font-size': 22, fill: '#476076'}, net, 'Everything is filtered out. Choose Reset.');
+}
+
+const panel = $('detail');
+function button(parent, text, action){ const b = el('button', parent, text); b.onclick = action; return b; }
+function quotes(parent, list){ for(const [id, words_] of list){ const q = el('blockquote', parent); link(q, id, graphLink(id), 'chip'); q.append(' “' + words_.replace(/\s+/g, ' ') + '”'); } }
+const citing = id => Object.entries(evidence.answers).filter(([key, a]) => measurements.rows.some(r => r.key === key && r.mode === 'live' && r.data === 'original' && r.repeat === 1) && [...a.findings, ...a.conflicts].some(f => f.evidence.some(e => e.message_id === id)));
+function select(id, push = true){
+  if(push && selected !== id) past.push(selected);
+  selected = id;
+  $('back').disabled = past.length === 0;
+  if(push) history.replaceState(null, '', id ? graphLink(id) : location.pathname.split('/').pop());
+  draw();
+  panel.replaceChildren();
+  panel.scrollTop = 0;
+  const n = nodes.get(id);
+  if(!n){
+    el('h2', panel, 'The entire graph');
+    el('p', panel, 'Search for a name, or choose a shape. Filters below the graph hide kinds of nodes and links.');
+    el('h3', panel, 'Messages that disagree');
+    if(!G.conflicts.length) el('p', panel, 'None.');
+    for(const c of G.conflicts){
+      el('p', panel, cut(c.kind, 80) + '. ' + c.why);
+      for(const s of c.sides) button(panel, s.says, () => select(s.item));
+    }
+    el('h3', panel, 'Bookings and slips');
+    for(const r of G.nodes.filter(n => n.kind === 'reference')) button(panel, r.name, () => select(r.id));
+    return;
+  }
+  const mine = links.get(id);
+  el('small', panel, kinds[n.kind][0] + ' / ' + plural(mine.length, 'link'));
+  auto(el('h2', panel, title(n)));
+  const m = messages[id];
+  if(m){
+    el('p', panel, m.subject);
+    el('p', panel, m.from + ' to ' + m.to.join(', ') + ', ' + m.date);
+    el('h3', panel, 'Quoted from this message');
+    if(m.excerpts.length) for(const q of m.excerpts) el('blockquote', panel, '“' + q + '”');
+    else el('p', panel, 'No claim or event came from this message. Text search still finds it.');
+  }
+  const facts = {type: n.type && words(n.type), amount: n.amount, when: n.when, date: m ? null : n.date, certainty: n.certainty, complaint: n.complaint && n.complaint !== 'no' ? n.complaint : null, 'cause given': n.cause, 'can be': n.may_be?.map(p => title(nodes.get(p))).join(', ')};
+  for(const [k, v] of Object.entries(facts)) if(v) el('p', panel, k + ': ' + v);
+  if(n.quotes){ el('h3', panel, 'Evidence'); quotes(panel, n.quotes); }
+  if(m){
+    const used = citing(id);
+    if(used.length){ el('h3', panel, 'Answers that cite it'); for(const [key, a] of used) el('div', panel).append(auto(link(null, cut(a.question, 90), answerLink(key)))); }
+  }
+  el('h3', panel, 'Follow a link');
+  const shown = mine.filter(e => shownTypes.has(e.type)), first = shown.slice(0, 30);
+  const row = e => { const out = e.from === id, other = nodes.get(out ? e.to : e.from); button(panel, (out ? '→ ' : '← ') + words(e.type) + (e.amount ? ' ' + e.amount : '') + ' · ' + cut(title(other), 90) + (e.source === 'inferred' || e.basis ? ' (inferred)' : ''), () => select(other.id)).title = 'Proof: ' + (e.messages.join(', ') || e.basis); };
+  first.forEach(row);
+  if(shown.length > 30){ const more = button(panel, 'Show ' + (shown.length - 30) + ' more', () => { more.remove(); shown.slice(30).forEach(row); }); }
+}
+function showEdge(e){
+  panel.replaceChildren();
+  el('small', panel, 'Link / ' + (e.source === 'inferred' ? 'inferred by code' : 'from ' + e.source));
+  el('h2', panel, words(e.type));
+  button(panel, 'From: ' + title(nodes.get(e.from)), () => select(e.from));
+  button(panel, 'To: ' + title(nodes.get(e.to)), () => select(e.to));
+  for(const [k, v] of Object.entries({amount: e.amount, when: e.when, certainty: e.certainty, sent: e.date, 'why code made the link': e.basis})) if(v) el('p', panel, k + ': ' + v);
+  el('h3', panel, 'Proof');
+  if(!e.messages.length) el('p', panel, 'No message says this. Treat it as a hint.');
+  for(const id of e.messages){
+    const p = el('p', panel);
+    link(p, id, graphLink(id), 'chip');
+    p.append(' ' + messages[id].subject);
+    for(const q of messages[id].excerpts.slice(0, 4)) el('blockquote', panel, '“' + q + '”');
+  }
+}
+
+const searchable = G.nodes.map(n => [n, (n.id + ' ' + n.name + ' ' + (n.type ?? '') + ' ' + (messages[n.id]?.from ?? '')).toLowerCase()]);
+const order = Object.keys(kinds);
+function matches(){
+  const q = $('search').value.trim().toLowerCase();
+  if(!q) return [];
+  const rank = n => (title(n).toLowerCase() === q || n.id.toLowerCase() === q ? 0 : title(n).toLowerCase().startsWith(q) ? 1 : 2);
+  return searchable.filter(([, text]) => q.split(/\s+/).every(w => text.includes(w))).map(([n]) => n).sort((a, b) => rank(a) - rank(b) || order.indexOf(a.kind) - order.indexOf(b.kind));
+}
+$('search').oninput = () => {
+  $('found').replaceChildren();
+  const list = matches();
+  for(const n of list.slice(0, 25)) button(el('li', $('found')), kinds[n.kind][0] + ' · ' + cut(title(n), 90) + (n.kind === 'message' ? ' · ' + n.name : ''), () => { $('found').replaceChildren(); select(n.id); });
+  if($('search').value.trim() && !list.length) el('li', $('found'), 'Nothing found.').style.padding = '8px 12px';
+};
+$('search').onkeydown = event => { if(event.key === 'Enter' && matches()[0]){ $('found').replaceChildren(); select(matches()[0].id); } else if(event.key === 'Escape') $('found').replaceChildren(); };
+$('depth').onchange = () => draw();
+$('back').onclick = () => { const before = past.pop() ?? ''; select(before, false); history.replaceState(null, '', before ? graphLink(before) : 'graph.html'); $('back').disabled = past.length === 0; };
+
+/** A first name is enough when only one person has it. */
+function onlyPerson(q){ const people = G.nodes.filter(n => n.kind === 'person' && n.name.toLowerCase().startsWith(q + ' (')); return people.length === 1 ? people[0].id : null; }
+/** A link can name an id, a booking number or any exact name. */
+function resolve(text){
+  if(nodes.has(text)) return text;
+  const q = text.toLowerCase();
+  return G.nodes.find(n => n.id.toLowerCase() === q || n.name.toLowerCase() === q || n.id.toLowerCase().endsWith(':' + q))?.id ?? onlyPerson(q);
+}
+for(const [text, id] of [['Sage booking PU-317', 'PU-317'], ['Centella project', G.nodes.find(n => n.kind === 'project')?.id], ['Selssen', 'organization:selssen'], ['Lemon balm', 'product:lemon balm'], ['Message MSG-071', 'MSG-071']]){
+  const target = id && resolve(id);
+  if(target) button($('quick'), text, () => select(target));
+}
+button($('quick'), 'Entire graph', () => select(''));
+const open = () => { const hash = decodeURIComponent(location.hash.slice(1)), id = hash && resolve(hash); select(id ?? '', false); if(hash && id === null) panel.prepend(el('p', null, 'There is no "' + hash + '" in the graph.', 'fail')); };
+addEventListener('hashchange', () => { past.push(selected); open(); });
+location.hash ? open() : select(resolve('PU-317') ?? '', false);
+</script>
+</html>

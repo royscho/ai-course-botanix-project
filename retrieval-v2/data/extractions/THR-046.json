@@ -1,0 +1,190 @@
+{
+ "thread": "THR-046",
+ "key": "be7fab48605da5dde0821a613c8fa7a00a760b8ac67fa68125c1fb93f050910d",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-067",
+    "predicate": "project_for",
+    "subject": {
+     "kind": "project",
+     "name": "Alder House sage",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Alder House",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "Alder House",
+    "context": []
+   },
+   {
+    "message_id": "MSG-067",
+    "predicate": "project_product",
+    "subject": {
+     "kind": "project",
+     "name": "Alder House sage",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "sage",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "sage",
+    "context": []
+   },
+   {
+    "message_id": "MSG-067",
+    "predicate": "ready_on",
+    "subject": {
+     "kind": "project",
+     "name": "Alder House sage",
+     "form": null
+    },
+    "object": null,
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": null,
+     "words": "Tuesday"
+    },
+    "certainty": "request",
+    "detail": null,
+    "quote": "could you get the Alder House sage ready for Tuesday pickup?",
+    "context": []
+   }
+  ],
+  "events": [
+   {
+    "message_id": "MSG-067",
+    "type": "pickup_scheduled",
+    "complaint": "no",
+    "summary": "Anna booked the courier PU-317 for Tuesday afternoon.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Anna",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [
+     "PU-317"
+    ],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": null,
+     "words": "Tuesday"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "The courier booking is PU-317. They’re expecting it that afternoon.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-071",
+    "type": "goods_ready",
+    "complaint": "no",
+    "summary": "Diego had the sage packed and on the loading bench by 1:30 this afternoon.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Diego",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "sage",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "13:30",
+     "words": "1:30 this afternoon"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-071",
+    "type": "schedule_shown",
+    "complaint": "no",
+    "summary": "The board said the courier was coming at 3.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "15:00",
+     "words": "at 3"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Our board said the courier was coming at 3.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-071",
+    "type": "late_delivery",
+    "complaint": "no",
+    "summary": "The Alder House box is still here.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "Alder House",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [
+     "PU-317"
+    ],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "The Alder House box is still here.",
+    "context": [
+     {
+      "message_id": "MSG-067",
+      "quote": "The courier booking is PU-317."
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 2423,
+  "cached": 0,
+  "output": 2428,
+  "reasoning": 0
+ },
+ "seconds": 5.35
+}

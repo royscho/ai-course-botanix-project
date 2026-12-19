@@ -1,0 +1,44 @@
+{
+ "thread": "THR-016",
+ "key": "dbc48db83bb3c6760c02cb848d92c821924514807aa92b5caf15c658ff15f706",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-027",
+    "type": "billing_problem",
+    "complaint": "yes",
+    "summary": "Hana of kestrelhouse reported that the rate on their January invoice is higher than confirmed.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "kestrelhouse",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Anna, the rate on our January invoice is higher than the rate you confirmed in writing. I shouldn't have to dispute an agreed price.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1346,
+  "cached": 0,
+  "output": 384,
+  "reasoning": 0
+ },
+ "seconds": 2.1
+}

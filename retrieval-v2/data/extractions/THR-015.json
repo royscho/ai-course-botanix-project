@@ -1,0 +1,50 @@
+{
+ "thread": "THR-015",
+ "key": "f79f604105d3c288e03754c50628dce0316d6e86718149aa38e1b7840fc49edf",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-022",
+    "type": "out_of_stock",
+    "complaint": "yes",
+    "summary": "Omar of dunefield complained to Michael of botanix that calendula is out of stock.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "dunefield",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "calendula",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Michael, I tried to order calendula for our next run. Your desk says every bag is spoken for.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1406,
+  "cached": 0,
+  "output": 565,
+  "reasoning": 0
+ },
+ "seconds": 2.44
+}

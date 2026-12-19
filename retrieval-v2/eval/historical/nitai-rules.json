@@ -1,0 +1,838 @@
+{
+ "source": "retrieval/ of this repository, rules with the on-device router of Apple",
+ "files": {
+  "investigate.py": "0db50a50727e43331945f6db990d3507e7e4a8c4e94706247aee9e1cad9cf3ca",
+  "hybrid.py": "cbce67dfe790daa2106e8339783af55a27ee5abdedad38e5fb7ca0b9c32c2943",
+  "facts.py": "fc78eda09f06f2e0090f4c98086516c2036cb3ab026c651a04a74e11745eff54",
+  "graph.py": "db7feb7cd6515d091e67517f9e52f08763ca83678a40190aaadf43b18642b846",
+  "data/facts.json": "585b9ca75d3f258a2583f65a1d09e2fecd31bc83f7569b2ae591710738d18ed4"
+ },
+ "model": "rules, on-device router",
+ "note": "Run again for this report on the same questions. It answers the question types it has rules for and says so for all others. Its on-device model was switched on and was used for 0 of 24 questions: its own rules decide when to ask it.",
+ "rows": [
+  {
+   "run": "first-version",
+   "id": "Q1",
+   "repeat": 1,
+   "question": "Who is in charge of the Centella project for Shannel?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Reported lead — Centella for Shannel: Steph.",
+    "steps": [
+     {
+      "finding": "Steph MANAGES Centella for Shannel [MSG-061]",
+      "emails": []
+     },
+     {
+      "finding": "Diego OFFERS_TO_HELP Centella for Shannel [MSG-063, MSG-064]",
+      "emails": []
+     },
+     {
+      "finding": "Emails shown with the answer",
+      "emails": [
+       "MSG-061",
+       "MSG-063",
+       "MSG-064"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.001,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q2",
+   "repeat": 1,
+   "question": "Why was the Sage delivery late?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Likely missed pickup. The van left at 12:00 after a schedule change, but packing still expected 15:00. The emails do not establish who saw the change.",
+    "steps": [
+     {
+      "finding": "Follow booking PU-317 and its replies. Customer mail is matched by product and client.",
+      "emails": []
+     },
+     {
+      "finding": "Tuesday delivery promised to Alder House. [MSG-066]",
+      "emails": []
+     },
+     {
+      "finding": "Courier asked to move Tuesday pickup from 15:00 to noon. [MSG-068]",
+      "emails": []
+     },
+     {
+      "finding": "Michael agreed to noon. [MSG-069]",
+      "emails": []
+     },
+     {
+      "finding": "MSG-069 replies to MSG-068",
+      "emails": []
+     },
+     {
+      "finding": "Courier reported leaving at noon on Tuesday. [MSG-070]",
+      "emails": []
+     },
+     {
+      "finding": "MSG-070 replies to MSG-069",
+      "emails": []
+     },
+     {
+      "finding": "The packing board still showed 15:00. Packed by 13:30, the box was still there at 15:10. [MSG-067, MSG-071]",
+      "emails": []
+     },
+     {
+      "finding": "MSG-071 replies to MSG-067",
+      "emails": []
+     },
+     {
+      "finding": "Alder House reported arrival on Wednesday. [MSG-072]",
+      "emails": []
+     },
+     {
+      "finding": "MSG-072 replies to MSG-066",
+      "emails": []
+     },
+     {
+      "finding": "Emails shown with the answer",
+      "emails": [
+       "MSG-066",
+       "MSG-067",
+       "MSG-068",
+       "MSG-069",
+       "MSG-070",
+       "MSG-071",
+       "MSG-072"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q3",
+   "repeat": 1,
+   "question": "What do customers complain about most?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Late delivery: 11 | Out of stock: 8 | Packaging: 4 | Quality: 3 | Billing: 2 | Slow response: 2",
+    "steps": [
+     {
+      "finding": "Count each incident once per category. 1 uncertain.",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-001]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-006]",
+      "emails": []
+     },
+     {
+      "finding": "Packaging [MSG-011]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-013]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-016]",
+      "emails": []
+     },
+     {
+      "finding": "Quality [MSG-019]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-020]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-022]",
+      "emails": []
+     },
+     {
+      "finding": "Billing [MSG-027]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-029]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-030]",
+      "emails": []
+     },
+     {
+      "finding": "Packaging [MSG-033]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-034]",
+      "emails": []
+     },
+     {
+      "finding": "Slow response [MSG-037]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-038]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-039]",
+      "emails": []
+     },
+     {
+      "finding": "Quality [MSG-040]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-041]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-042]",
+      "emails": []
+     },
+     {
+      "finding": "Packaging [MSG-043]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-044]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-045]",
+      "emails": []
+     },
+     {
+      "finding": "Billing [MSG-046]",
+      "emails": []
+     },
+     {
+      "finding": "Packaging [MSG-049]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-050]",
+      "emails": []
+     },
+     {
+      "finding": "Quality [MSG-053]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-054]",
+      "emails": []
+     },
+     {
+      "finding": "Slow response [MSG-055]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-056]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-059]",
+      "emails": []
+     },
+     {
+      "finding": "Excluded ambiguous report of Late delivery [MSG-072]",
+      "emails": []
+     },
+     {
+      "finding": "Emails shown with the answer",
+      "emails": [
+       "MSG-001",
+       "MSG-006",
+       "MSG-011",
+       "MSG-013",
+       "MSG-016",
+       "MSG-019",
+       "MSG-020",
+       "MSG-022",
+       "MSG-027",
+       "MSG-029",
+       "MSG-030",
+       "MSG-033",
+       "MSG-034",
+       "MSG-037",
+       "MSG-038",
+       "MSG-039",
+       "MSG-040",
+       "MSG-041",
+       "MSG-042",
+       "MSG-043",
+       "MSG-044",
+       "MSG-045",
+       "MSG-046",
+       "MSG-049",
+       "MSG-050",
+       "MSG-053",
+       "MSG-054",
+       "MSG-055",
+       "MSG-056",
+       "MSG-059",
+       "MSG-072"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q4",
+   "repeat": 1,
+   "question": "How would losing Selssen as a supplier affect our sales to Buyfon?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Reported sole supplier. Buyfon's 4 kg monthly order could be at risk. That is 66.7% of the estimated 6 kg from a month's seeds. Inventory, replacement supply and prices are unknown. Timing and lost revenue cannot be determined.",
+    "steps": [
+     {
+      "finding": "Selssen supplies 600 lemon balm seeds monthly [MSG-002, MSG-005]",
+      "emails": []
+     },
+     {
+      "finding": "Inferred match by supplier and product. Receipt S-101: 600 seeds [MSG-005]",
+      "emails": []
+     },
+     {
+      "finding": "Inferred match by supplier and product. Receipt S-127: 600 seeds [MSG-035, MSG-036]",
+      "emails": []
+     },
+     {
+      "finding": "Inferred match by supplier and product. Receipt S-154: 600 seeds [MSG-051, MSG-052]",
+      "emails": []
+     },
+     {
+      "finding": "Planning yield: 1 kg of fresh lemon balm per 100 seeds [MSG-017, MSG-018]",
+      "emails": []
+     },
+     {
+      "finding": "Buyfon orders 4 kg monthly [MSG-031, MSG-032]",
+      "emails": []
+     },
+     {
+      "finding": "Emails shown with the answer",
+      "emails": [
+       "MSG-002",
+       "MSG-005",
+       "MSG-017",
+       "MSG-018",
+       "MSG-031",
+       "MSG-032",
+       "MSG-035",
+       "MSG-036",
+       "MSG-051",
+       "MSG-052"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q5",
+   "repeat": 1,
+   "question": "Which plants did we run out of, and who couldn't buy them?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q6",
+   "repeat": 1,
+   "question": "When will Shannel's Centella be ready, and is 5 kg guaranteed?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q7",
+   "repeat": 1,
+   "question": "How much lemon balm is left each month after Buyfon's order?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Insufficient evidence or unrecognized filter. Please specify one known entity and question.",
+    "steps": [
+     {
+      "finding": "No verified match. Try an exact message ID or check the names and scope.",
+      "emails": []
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q8",
+   "repeat": 1,
+   "question": "What problems did customers have with lemon balm?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Late delivery: 2 | Out of stock: 1",
+    "steps": [
+     {
+      "finding": "Count each incident once per category. 0 uncertain.",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-020]",
+      "emails": []
+     },
+     {
+      "finding": "Out of stock [MSG-038]",
+      "emails": []
+     },
+     {
+      "finding": "Late delivery [MSG-050]",
+      "emails": []
+     },
+     {
+      "finding": "Emails shown with the answer",
+      "emails": [
+       "MSG-020",
+       "MSG-038",
+       "MSG-050"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q9",
+   "repeat": 1,
+   "question": "If Michael leaves, which contacts are affected?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Insufficient evidence or unrecognized filter. Please specify one known entity and question.",
+    "steps": [
+     {
+      "finding": "No verified match. Try an exact message ID or check the names and scope.",
+      "emails": []
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "Q10",
+   "repeat": 1,
+   "question": "Why was Brindleworks' peppermint late?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Insufficient evidence for this question.",
+    "steps": [
+     {
+      "finding": "No verified match. Try an exact message ID or check the names and scope.",
+      "emails": []
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "N1",
+   "repeat": 1,
+   "question": "Why did the Alder House sage miss Tuesday's delivery, and when did it reach them?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "N2",
+   "repeat": 1,
+   "question": "In January, how many customer complaints in these emails say a delivery arrived later than planned? For each one, give the plant if the customer named it; flag any where they didn't.",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Insufficient evidence or unrecognized filter. Please specify one known entity and question.",
+    "steps": [
+     {
+      "finding": "No verified match. Try an exact message ID or check the names and scope.",
+      "emails": []
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "N3",
+   "repeat": 1,
+   "question": "Which specific cultivation bed or bed number is growing Centella for Shannel's trial?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C01",
+   "repeat": 1,
+   "question": "מי מוביל את פרויקט הסנטלה עבור Shannel, ומתי הצמחים יהיו מוכנים?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C02",
+   "repeat": 1,
+   "question": "Which customer complaints sent in February 2020 were not about a late delivery? Name each customer and the problem.",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C03",
+   "repeat": 1,
+   "question": "Which customers had a problem with peppermint, what was it, and who at Botanix did each of them write to?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Insufficient evidence or unrecognized filter. Please specify one known entity and question.",
+    "steps": [
+     {
+      "finding": "No verified match. Try an exact message ID or check the names and scope.",
+      "emails": []
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C04",
+   "repeat": 1,
+   "question": "If Selssen delivered only 450 lemon balm seeds a month, could we still fill Buyfon's standing order, and how much would be left over?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Insufficient evidence for this question.",
+    "steps": [
+     {
+      "finding": "No verified match. Try an exact message ID or check the names and scope.",
+      "emails": []
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C05",
+   "repeat": 1,
+   "question": "How much do we pay Selssen each month for the lemon balm seeds?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C06",
+   "repeat": 1,
+   "question": "Did the courier collect the Alder House sage at 3 pm on Tuesday?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C07",
+   "repeat": 1,
+   "question": "How long after the van had left was the Alder House sage packed and ready?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C08",
+   "repeat": 1,
+   "question": "How many lemon balm seeds did Selssen confirm as delivered in January, February and March 2020 together, and what are the slip numbers?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C09",
+   "repeat": 1,
+   "question": "על אילו צמחים התלוננו לקוחות גם בגלל איחור במשלוח וגם בגלל חוסר במלאי?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Unsupported or ambiguous question. Ask about one project, shipment, complaint trend or supply path.",
+    "steps": [],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C10",
+   "repeat": 1,
+   "question": "Did any customer send more than one complaint?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Insufficient evidence or unrecognized filter. Please specify one known entity and question.",
+    "steps": [
+     {
+      "finding": "No verified match. Try an exact message ID or check the names and scope.",
+      "emails": []
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  },
+  {
+   "run": "first-version",
+   "id": "C18",
+   "repeat": 1,
+   "question": "Which other supplier could sell us lemon balm seeds if Selssen stopped?",
+   "passedThen": null,
+   "answer": {
+    "status": "no_answer",
+    "conclusion": "Insufficient evidence or unrecognized filter. Please specify one known entity and question.",
+    "steps": [
+     {
+      "finding": "No verified match. Try an exact message ID or check the names and scope.",
+      "emails": []
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [],
+   "input": 0,
+   "cached": 0,
+   "output": 0,
+   "seconds": 0.0,
+   "error": null
+  }
+ ]
+}

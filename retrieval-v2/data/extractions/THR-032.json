@@ -1,0 +1,54 @@
+{
+ "thread": "THR-032",
+ "key": "e9841f2a6493f88087732c0739cb9e702af9cbf4fc7769ee25f7f951b4517b46",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-046",
+    "type": "billing_problem",
+    "complaint": "yes",
+    "summary": "Sam of maplequill reports that the same freight charge appears twice on their invoice and will hold payment until corrected.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Sam",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "maplequill",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Anna",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Anna, the same freight charge appears twice on our invoice. We're unhappy about the overcharge and will hold payment until you correct it.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1387,
+  "cached": 0,
+  "output": 462,
+  "reasoning": 0
+ },
+ "seconds": 2.07
+}

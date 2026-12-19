@@ -1,0 +1,48 @@
+{
+ "thread": "THR-021",
+ "key": "227728ce33facaac05d47fcdd8002a31d3b27c29a46d3a572d6462bcb3705149",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-034",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "Sara of flintlane reports that the delivery didn't arrive until Friday instead of Wednesday.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "flintlane",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-01-31",
+     "clock": null,
+     "words": "until today, Friday"
+    },
+    "cause": null,
+    "uncertainty": "the product is not named",
+    "quote": "I booked our receiving crew for Wednesday and the delivery didn't arrive until today, Friday.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1369,
+  "cached": 0,
+  "output": 528,
+  "reasoning": 0
+ },
+ "seconds": 2.47
+}

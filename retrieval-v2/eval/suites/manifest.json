@@ -1,0 +1,49 @@
+{
+ "frozenAt": "2026-12-19T13:50:45.151Z",
+ "note": "Frozen before the agent answered any question, except for the files in writtenLater. Self-authored cases are not an independent blind test: their author had read the emails.",
+ "writtenLater": {
+  "eval/suites/shared-rubric.json": "The second scoring of the shared questions. Written after development runs on these questions, before any recorded run.",
+  "eval/suites/extraction-gold.json": "Labels for the reading of the emails. They were used to improve the reading prompt, so this score is not a blind test."
+ },
+ "files": {
+  "eval/suites/assignment.json": "2335c2207597dd6bc993563ac920607167c83d338875877ffe502e58db48522f",
+  "eval/suites/roy-main.json": "b15f80963d18ba73fea0900806b83da1ed492c7b494915faf6c22863c397a50a",
+  "eval/suites/roy-new.json": "804faec7f9c650b1a08d2f02456bdf26f0d31d6db55ba4858a4f08139f1241d1",
+  "eval/suites/challenge.json": "52ba05a2cc1d9c3e320d97ad4df83b3761167ee9cdcaf03e20b3929d7d8f662d",
+  "eval/mutate.ts": "cf1e80adbb4f2e6468c4277bee28216db47f9b9a1a0eaf67e3875582648194c0",
+  "eval/suites/shared-rubric.json": "e0d6d3cc5e9755d738fb429186b96a3b7326d15e0c5e356f86159869eef7d1d1",
+  "eval/suites/extraction-gold.json": "64f508a2a6a51ea2ca417c55d506b7aada1d5c4cde2b656bbf5984fcfe75b6c8"
+ },
+ "datasets": {
+  "original": "2ebfd3e7c37ddc352cfd991fdcab9631f1d33b8032bafcec1143bd10d23b322a",
+  "quantities": "f86cee4157061502576615f27d416edee848459f25ea1951cf57344983ebd919",
+  "disputed": "f0c87ebdfc7730bc7e51b93729b7d02ca5ee18c62b570a97afd8af14ccc4426f",
+  "renamed": "a9eaaa82f1c74e85c19c264a706369e512b9b3d2da6e17e973457762aa5249f1"
+ },
+ "history": [
+  {
+   "at": "2026-12-19T14:19:36.415Z",
+   "reason": "Added the second scoring of the shared questions and the extraction labels to the list. The challenge suite, the changed emails and the questions of Roy did not change.",
+   "files": {
+    "eval/suites/assignment.json": "2335c2207597dd6bc993563ac920607167c83d338875877ffe502e58db48522f",
+    "eval/suites/roy-main.json": "b15f80963d18ba73fea0900806b83da1ed492c7b494915faf6c22863c397a50a",
+    "eval/suites/roy-new.json": "804faec7f9c650b1a08d2f02456bdf26f0d31d6db55ba4858a4f08139f1241d1",
+    "eval/suites/challenge.json": "52ba05a2cc1d9c3e320d97ad4df83b3761167ee9cdcaf03e20b3929d7d8f662d",
+    "eval/mutate.ts": "cf1e80adbb4f2e6468c4277bee28216db47f9b9a1a0eaf67e3875582648194c0"
+   }
+  },
+  {
+   "at": "2026-12-19T14:46:40.294Z",
+   "reason": "Two rules of the second scoring of the shared questions refused correct saved answers of solution-roy: Q4 read a denied claim (\"do not establish that sales would definitely stop\") as a claim, and Q9 wanted the word customer even when the customers were listed by name. Both now accept them. No score of V2 changed. The challenge suite, the changed emails and the questions of Roy did not change.",
+   "files": {
+    "eval/suites/assignment.json": "2335c2207597dd6bc993563ac920607167c83d338875877ffe502e58db48522f",
+    "eval/suites/roy-main.json": "b15f80963d18ba73fea0900806b83da1ed492c7b494915faf6c22863c397a50a",
+    "eval/suites/roy-new.json": "804faec7f9c650b1a08d2f02456bdf26f0d31d6db55ba4858a4f08139f1241d1",
+    "eval/suites/challenge.json": "52ba05a2cc1d9c3e320d97ad4df83b3761167ee9cdcaf03e20b3929d7d8f662d",
+    "eval/mutate.ts": "cf1e80adbb4f2e6468c4277bee28216db47f9b9a1a0eaf67e3875582648194c0",
+    "eval/suites/shared-rubric.json": "2fe0c7b892f27eea2df3ea954042aa9f431556ee4d45e367bc342374fe886a35",
+    "eval/suites/extraction-gold.json": "64f508a2a6a51ea2ca417c55d506b7aada1d5c4cde2b656bbf5984fcfe75b6c8"
+   }
+  }
+ ]
+}

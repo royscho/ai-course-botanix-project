@@ -1,0 +1,55 @@
+{
+ "thread": "THR-007",
+ "key": "2105cc8dbee0d740c15724bde41bfe5e3548aa066a010e6c0220e5d6b24a49be",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-011",
+    "type": "packaging_problem",
+    "complaint": "yes",
+    "summary": "Nia of larkspurlab reports a split calendula bag and loose petals inside the box.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "larkspurlab",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Nia",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "calendula",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "There was a split down the seam of the calendula bag. Loose petals went everywhere when I opened the box.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1294,
+  "cached": 0,
+  "output": 483,
+  "reasoning": 0
+ },
+ "seconds": 2.73
+}

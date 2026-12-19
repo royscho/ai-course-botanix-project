@@ -1,0 +1,54 @@
+{
+ "thread": "THR-014",
+ "key": "a9221001d91da96cee7022a047025fed9cb32ea6422310cdda072ebf65dee60c",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-020",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "Beth of willowarch reports that the lemon balm delivery arrived today instead of yesterday.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "willowarch",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-01-16",
+     "clock": null,
+     "words": "yesterday"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "We booked someone to receive the lemon balm yesterday and it only turned up today.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1404,
+  "cached": 0,
+  "output": 606,
+  "reasoning": 0
+ },
+ "seconds": 2.76
+}

@@ -1,0 +1,54 @@
+{
+ "thread": "THR-017",
+ "key": "f2ddd97559730f7941cd640dec6ff7325a489dfc07166df9f9889b3318b2f6b0",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-029",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "The basil arrived this morning, a day after we needed it.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "morningkiln",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "basil",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-01-24",
+     "clock": null,
+     "words": "this morning"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "The basil arrived this morning, a day after we needed it. We ran the batch without it. A delivery the morning after production costs us real money.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1401,
+  "cached": 0,
+  "output": 594,
+  "reasoning": 0
+ },
+ "seconds": 2.45
+}

@@ -1,0 +1,54 @@
+{
+ "thread": "THR-011",
+ "key": "91c7d619ffa325abe18d368219d4b3334eaca9a23e4e929eae8b71516c793f04",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-016",
+    "type": "out_of_stock",
+    "complaint": "yes",
+    "summary": "Mae of copperfinch reports that peppermint is sold out.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "copperfinch",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "peppermint",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-01-13",
+     "clock": null,
+     "words": "this morning"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Anna, I'm disappointed to find peppermint sold out again. I went to place our regular order this morning and had to take the work elsewhere.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1391,
+  "cached": 0,
+  "output": 592,
+  "reasoning": 0
+ },
+ "seconds": 2.7
+}

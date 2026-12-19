@@ -1,0 +1,60 @@
+{
+ "thread": "THR-026",
+ "key": "461639d7735e614f7cff6b22b3e28c58ebf1c45ae25e36209787dc31a5ddf95c",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-040",
+    "type": "quality_problem",
+    "complaint": "yes",
+    "summary": "Mira of ashfern reports that the chopped peppermint in the new lot is much coarser than the sample they approved.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "ashfern",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Mira",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Anna",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "peppermint",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Anna, the chopped peppermint in the new lot is much coarser than the sample we approved. My team has had to sieve the whole lot. Can you put this right?",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1284,
+  "cached": 0,
+  "output": 511,
+  "reasoning": 0
+ },
+ "seconds": 2.44
+}

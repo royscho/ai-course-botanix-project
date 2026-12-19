@@ -1,0 +1,19 @@
+[
+ {"id":"N1","question":"Why did the Alder House sage miss Tuesday's delivery, and when did it reach them?","status":"answered",
+  "answer":"The courier changed booking PU-317 from 3 pm to noon, and Michael agreed. Diego's board still showed a 3 pm pickup; he put the box on the loading bench at 1:30, after the van had already left at noon. Jo reported that the sage arrived Wednesday.",
+  "path":["Sage delivery -> pickup PU-317 -> moved to noon"],
+  "evidence":["MSG-066","MSG-067","MSG-068","MSG-069","MSG-070","MSG-071","MSG-072"],
+  "mustSay":["\\bnoon\\b|12(:00)? ?p\\.?m","1:30","\\b3(:00)? ?p\\.?m","Wednesday|1 April|April 1"],
+  "mustCite":["MSG-068","MSG-069","MSG-070","MSG-071","MSG-072"]},
+ {"id":"N2","question":"In January, how many customer complaints in these emails say a delivery arrived later than planned? For each one, give the plant if the customer named it; flag any where they didn't.","status":"answered",
+  "answer":"Five complaints. MSG-001: peppermint; MSG-013: basil; MSG-020: lemon balm; MSG-029: basil; MSG-034: the product is not named.",
+  "path":["January complaints -> late delivery -> plant"],
+  "evidence":["MSG-001","MSG-013","MSG-020","MSG-029","MSG-034"],
+  "mustSay":["\\b5\\b|\\bfive\\b","peppermint","basil","lemon balm"],
+  "mustCite":["MSG-001","MSG-013","MSG-020","MSG-029","MSG-034"]},
+ {"id":"N3","question":"Which specific cultivation bed or bed number is growing Centella for Shannel's trial?","status":"no_answer",
+  "answer":"The emails identify Steph as running the Centella project and say the crop is expected on 20 April, aiming for 5 kg, but do not identify the bed or bed number.",
+  "path":["Shannel -> Centella project -> no bed"],
+  "evidence":["MSG-060","MSG-061","MSG-065"],
+  "mustSay":[],"mustCite":[]}
+]

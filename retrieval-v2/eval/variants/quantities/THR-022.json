@@ -1,0 +1,66 @@
+{
+ "thread": "THR-022",
+ "key": "6c2b71edc7f1b80f48747796629c8581f3215b032300d369747b514f002bdc1c",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-036",
+    "type": "goods_received",
+    "complaint": "no",
+    "summary": "Liv of selssen reports that Michael of botanix team signed for 800 lemon balm seeds at 09:40 this morning under slip number S-127.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "selssen",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "seeds"
+     }
+    ],
+    "references": [
+     "S-127"
+    ],
+    "quantity": {
+     "value": 800,
+     "unit": "seeds",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-02-03",
+     "clock": "09:40",
+     "words": "at 09:40 this morning"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "S-127. Your team signed for 800 lemon balm seeds at 09:40 this morning.",
+    "context": [
+     {
+      "message_id": "MSG-035",
+      "quote": "February's lemon balm seeds"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 1529,
+  "cached": 0,
+  "output": 660,
+  "reasoning": 0
+ },
+ "seconds": 2.52
+}

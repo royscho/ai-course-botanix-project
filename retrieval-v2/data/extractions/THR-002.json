@@ -1,0 +1,146 @@
+{
+ "thread": "THR-002",
+ "key": "f0ff409d0d2b9f86a46b902ea59474140eeed8b67aa8b93b262f1366a6b8bb15",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-002",
+    "predicate": "standing_order",
+    "subject": {
+     "kind": "organization",
+     "name": "botanix",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "seeds"
+    },
+    "quantity": {
+     "value": 600,
+     "unit": "seeds",
+     "per_value": 1,
+     "per_unit": "month"
+    },
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "I'd like to keep a fixed delivery of 600 seeds each month",
+    "context": []
+   },
+   {
+    "message_id": "MSG-002",
+    "predicate": "sole_supplier_of",
+    "subject": {
+     "kind": "organization",
+     "name": "selssen",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "seeds"
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "Selssen is our only supplier for these seeds",
+    "context": [
+     {
+      "message_id": "MSG-002",
+      "quote": "lemon balm"
+     }
+    ]
+   },
+   {
+    "message_id": "MSG-005",
+    "predicate": "standing_order",
+    "subject": {
+     "kind": "organization",
+     "name": "botanix",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "seeds"
+    },
+    "quantity": {
+     "value": 600,
+     "unit": "seeds",
+     "per_value": 1,
+     "per_unit": "month"
+    },
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "The same quantity is booked for next month.",
+    "context": [
+     {
+      "message_id": "MSG-002",
+      "quote": "600 seeds"
+     },
+     {
+      "message_id": "MSG-005",
+      "quote": "lemon balm"
+     }
+    ]
+   }
+  ],
+  "events": [
+   {
+    "message_id": "MSG-005",
+    "type": "goods_sent",
+    "complaint": "no",
+    "summary": "Liv of selssen delivered 600 lemon balm seeds on slip S-101.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "selssen",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "seeds"
+     }
+    ],
+    "references": [
+     "S-101"
+    ],
+    "quantity": {
+     "value": 600,
+     "unit": "seeds",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-01-06",
+     "clock": null,
+     "words": "this morning"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Our driver delivered the January envelope this morning, 600 lemon balm seeds on slip S-101.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 2341,
+  "cached": 0,
+  "output": 1961,
+  "reasoning": 0
+ },
+ "seconds": 4.76
+}

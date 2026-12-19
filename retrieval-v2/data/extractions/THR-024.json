@@ -1,0 +1,60 @@
+{
+ "thread": "THR-024",
+ "key": "bd0c4bb760cc9acba534b2c30727a3369f03358d5545ed77cb3f1b8cac3ff772",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-038",
+    "type": "out_of_stock",
+    "complaint": "yes",
+    "summary": "Joan of hazelcourt reports that Anna of botanix had no stock of lemon balm to sell.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Joan",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "hazelcourt",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Anna",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": "you had no stock to sell us",
+    "uncertainty": null,
+    "quote": "Anna, we had to drop the lemon balm from our new blend because you had no stock to sell us. That's a disappointing way to find out we can't run the recipe.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1390,
+  "cached": 0,
+  "output": 615,
+  "reasoning": 0
+ },
+ "seconds": 2.5
+}

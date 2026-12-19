@@ -1,0 +1,147 @@
+{
+ "thread": "THR-745",
+ "key": "db092a3e58aea86ab8054e36865e1de3f630c38ccf1196af54edbc321acb120c",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-766",
+    "predicate": "supplies",
+    "subject": {
+     "kind": "organization",
+     "name": "botanix",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "thyme",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday.",
+    "context": []
+   }
+  ],
+  "events": [
+   {
+    "message_id": "MSG-766",
+    "type": "delivery_promised",
+    "complaint": "no",
+    "summary": "Anna of botanix promised to deliver the thyme to Juniper Hall on Tuesday.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "juniperhall",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "thyme",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": null,
+     "words": "tomorrow, Tuesday"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-772",
+    "type": "late_delivery",
+    "complaint": "unclear",
+    "summary": "Jo of juniperhall reported that the thyme arrived today instead of yesterday.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "juniperhall",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "thyme",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-04-01",
+     "clock": null,
+     "words": "yesterday"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "the thyme just arrived here at Juniper Hall. What happened yesterday?",
+    "context": [
+     {
+      "message_id": "MSG-766",
+      "quote": "confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday."
+     }
+    ]
+   },
+   {
+    "message_id": "MSG-772",
+    "type": "goods_received",
+    "complaint": "unclear",
+    "summary": "The thyme arrived at Juniper Hall.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "juniperhall",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "thyme",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-04-01",
+     "clock": null,
+     "words": "just"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "the thyme just arrived here at Juniper Hall.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 2232,
+  "cached": 0,
+  "output": 1934,
+  "reasoning": 0
+ },
+ "seconds": 4.47
+}

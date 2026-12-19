@@ -1,0 +1,6 @@
+{
+ "20261219-1423-gemini-3.5-flash-lite-all": { "role": "stopped", "title": "First run, stopped by the daily quota" },
+ "20261219-1449-gemini-3.1-flash-lite-all": { "role": "compared", "title": "Second run, compared with Roy's solution" },
+ "20261219-1528-gemini-3.1-flash-lite-all": { "role": "recheck", "title": "Third run, recheck after fixes" },
+ "20261219-1540-gemini-3-flash-preview-shared": { "role": "recheck", "title": "One question with a third model" }
+}

@@ -1,0 +1,44 @@
+{
+ "thread": "THR-020",
+ "key": "03312d3e30ceb8b9d568778e355b3fdf76315af47dc60da2006c42fb24f88e6e",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-033",
+    "type": "packaging_problem",
+    "complaint": "yes",
+    "summary": "Remy of ochreleaf reports that both cartons collapsed under the strapping.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "ochreleaf",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": "under the strapping",
+    "uncertainty": null,
+    "quote": "both cartons collapsed under the strapping",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1310,
+  "cached": 0,
+  "output": 418,
+  "reasoning": 0
+ },
+ "seconds": 2.47
+}

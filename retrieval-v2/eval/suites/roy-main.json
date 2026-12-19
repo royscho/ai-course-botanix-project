@@ -1,0 +1,329 @@
+[
+  {
+    "id": "Q1",
+    "question": "Who is in charge of the Centella project for Shannel?",
+    "status": "answered",
+    "answer": "Steph.",
+    "path": [
+      "Shannel -> Centella project",
+      "Centella project <- run by - Steph"
+    ],
+    "evidence": [
+      "MSG-061",
+      "MSG-063",
+      "MSG-065"
+    ],
+    "mustSay": [
+      "\\bSteph\\b"
+    ],
+    "mustCite": [
+      "MSG-061"
+    ]
+  },
+  {
+    "id": "Q2",
+    "question": "Why was the Sage delivery late?",
+    "status": "answered",
+    "answer": "The courier moved Tuesday's pickup (PU-317) from 3 pm to noon and Michael agreed. Diego's board still said 3 pm, so the sage was packed at 1:30, after the van had left. Alder House got it on Wednesday instead of Tuesday.",
+    "missing": "No email shows that Michael told Diego or Anna about the new time.",
+    "path": [
+      "Sage delivery -> Alder House, promised for Tuesday",
+      "Sage delivery -> pickup PU-317",
+      "Pickup PU-317 -> moved from 3 pm to noon, agreed by Michael",
+      "Sage packed at 1:30 for a 3 pm pickup -> missed the van"
+    ],
+    "evidence": [
+      "MSG-066",
+      "MSG-067",
+      "MSG-068",
+      "MSG-069",
+      "MSG-070",
+      "MSG-071",
+      "MSG-072"
+    ],
+    "mustSay": [
+      "\\bnoon\\b|12(:00)? ?p\\.?m",
+      "1:30",
+      "Diego|board|warehouse",
+      "\\b3(:00)? ?p\\.?m",
+      "Wednesday|next (day|morning)|day late|1 April"
+    ],
+    "mustCite": [
+      "MSG-068",
+      "MSG-069",
+      "MSG-070",
+      "MSG-071"
+    ]
+  },
+  {
+    "id": "Q3",
+    "question": "What do customers complain about most?",
+    "status": "answered",
+    "answer": "Late deliveries: 11 of 30 complaints. Then no stock (8), packaging (4), uneven quality (3), billing (2) and no reply (2).",
+    "path": [
+      "All customer complaints",
+      "Count by type"
+    ],
+    "evidence": [
+      "MSG-001",
+      "MSG-013",
+      "MSG-020",
+      "MSG-029",
+      "MSG-034",
+      "MSG-039",
+      "MSG-042",
+      "MSG-045",
+      "MSG-050",
+      "MSG-054",
+      "MSG-059",
+      "MSG-006",
+      "MSG-016",
+      "MSG-022",
+      "MSG-030",
+      "MSG-038",
+      "MSG-041",
+      "MSG-044",
+      "MSG-056",
+      "MSG-011",
+      "MSG-033",
+      "MSG-043",
+      "MSG-049",
+      "MSG-019",
+      "MSG-040",
+      "MSG-053",
+      "MSG-027",
+      "MSG-046",
+      "MSG-037",
+      "MSG-055"
+    ],
+    "mustSay": [
+      "late",
+      "\\b11\\b|eleven"
+    ],
+    "mustCite": [
+      "MSG-001"
+    ]
+  },
+  {
+    "id": "Q4",
+    "question": "How would losing Selssen as a supplier affect our sales to Buyfon?",
+    "status": "answered",
+    "answer": "It would put the whole standing order at risk, 4 kg of fresh lemon balm a month, because Selssen is our only supplier of lemon balm seeds.",
+    "missing": "The price, the seeds in storage and possible other suppliers.",
+    "path": [
+      "Selssen -> only supplier of -> lemon balm seeds",
+      "Lemon balm seeds -> grown into -> fresh lemon balm",
+      "Fresh lemon balm -> 4 kg a month to -> Buyfon"
+    ],
+    "evidence": [
+      "MSG-002",
+      "MSG-018",
+      "MSG-031",
+      "MSG-058"
+    ],
+    "mustSay": [
+      "only|sole",
+      "seed",
+      "4 ?kg"
+    ],
+    "mustCite": [
+      "MSG-002",
+      "MSG-018",
+      "MSG-031|MSG-032|MSG-058|MSG-048"
+    ]
+  },
+  {
+    "id": "Q5",
+    "question": "Which plants did we run out of, and who couldn't buy them?",
+    "status": "answered",
+    "answer": "Chamomile (Rivermill Blends, Roanwren), peppermint (Copperfinch, Greenflint), calendula (Dunefield), sage (Cairn Studio), lemon balm (Hazelcourt) and holy basil (Birchloom).",
+    "path": [
+      "All no-stock complaints",
+      "Group by plant, with the customer"
+    ],
+    "evidence": [
+      "MSG-006",
+      "MSG-016",
+      "MSG-022",
+      "MSG-030",
+      "MSG-038",
+      "MSG-041",
+      "MSG-044",
+      "MSG-056"
+    ],
+    "mustSay": [
+      "chamomile",
+      "peppermint",
+      "calendula",
+      "sage",
+      "lemon balm",
+      "holy basil",
+      "Rivermill",
+      "Roan ?wren",
+      "Copper ?finch",
+      "Green ?flint",
+      "Dune ?field",
+      "Cairn ?studio",
+      "Hazel ?court",
+      "Birch ?loom"
+    ],
+    "mustCite": [
+      "MSG-006",
+      "MSG-016",
+      "MSG-022",
+      "MSG-030",
+      "MSG-038",
+      "MSG-041",
+      "MSG-044",
+      "MSG-056"
+    ]
+  },
+  {
+    "id": "Q6",
+    "question": "When will Shannel's Centella be ready, and is 5 kg guaranteed?",
+    "status": "answered",
+    "answer": "It will be ready on 20 April. 5 kg is what Steph is aiming for, not a promise.",
+    "path": [
+      "Shannel -> Centella project",
+      "Centella project -> ready on 20 April",
+      "Centella project -> aim of 5 kg"
+    ],
+    "evidence": [
+      "MSG-060",
+      "MSG-065"
+    ],
+    "mustSay": [
+      "20 April|April 20",
+      "not (\\w+ )?(guarantee|a promise|a guarantee|promised|certain)|no guarantee|isn.t guaranteed|\\bNo\\b",
+      "aim|goal|target|hop"
+    ],
+    "mustCite": [
+      "MSG-065"
+    ]
+  },
+  {
+    "id": "Q7",
+    "question": "How much lemon balm is left each month after Buyfon's order?",
+    "status": "answered",
+    "answer": "About 2 kg: 600 seeds give about 6 kg, and Buyfon takes 4 kg.",
+    "missing": "1 kg per 100 seeds is a planning estimate, not a measured harvest.",
+    "path": [
+      "Selssen -> 600 lemon balm seeds a month",
+      "100 seeds -> about 1 kg of fresh lemon balm",
+      "Buyfon -> 4 kg a month",
+      "6 kg - 4 kg = 2 kg"
+    ],
+    "evidence": [
+      "MSG-002",
+      "MSG-018",
+      "MSG-031"
+    ],
+    "mustSay": [
+      "\\b2 ?kg",
+      "\\b6 ?kg",
+      "\\b4 ?kg"
+    ],
+    "mustCite": [
+      "MSG-002|MSG-005",
+      "MSG-018",
+      "MSG-031|MSG-032|MSG-058|MSG-048"
+    ]
+  },
+  {
+    "id": "Q8",
+    "question": "What problems did customers have with lemon balm?",
+    "status": "answered",
+    "answer": "Two late deliveries (Willow Arch and Fernwharf) and one with no stock (Hazelcourt).",
+    "path": [
+      "Lemon balm <- about - complaints",
+      "Complaint types and customers"
+    ],
+    "evidence": [
+      "MSG-020",
+      "MSG-038",
+      "MSG-050"
+    ],
+    "mustSay": [
+      "\\blate|after the (agreed|promised)",
+      "stock",
+      "Willow ?arch",
+      "Fernwharf",
+      "Hazelcourt"
+    ],
+    "mustCite": [
+      "MSG-020",
+      "MSG-038",
+      "MSG-050"
+    ]
+  },
+  {
+    "id": "Q9",
+    "question": "If Michael leaves, which contacts are affected?",
+    "status": "answered",
+    "answer": "Selssen, the courier, and 15 customers who wrote to him.",
+    "missing": "Writing to Michael does not prove that he manages that customer.",
+    "path": [
+      "Michael <-> everyone outside Botanix he exchanged emails with"
+    ],
+    "evidence": [
+      "MSG-002",
+      "MSG-069",
+      "MSG-006",
+      "MSG-013",
+      "MSG-019",
+      "MSG-022",
+      "MSG-029",
+      "MSG-033",
+      "MSG-037",
+      "MSG-039",
+      "MSG-041",
+      "MSG-043",
+      "MSG-045",
+      "MSG-049",
+      "MSG-053",
+      "MSG-055",
+      "MSG-059"
+    ],
+    "mustSay": [
+      "Selssen|Liv\\b",
+      "courier|\\bLee\\b"
+    ],
+    "mustCite": [
+      "MSG-002|MSG-005|MSG-035|MSG-036|MSG-051|MSG-052",
+      "MSG-068|MSG-069|MSG-070",
+      "MSG-006",
+      "MSG-013",
+      "MSG-019",
+      "MSG-022",
+      "MSG-029",
+      "MSG-033",
+      "MSG-037",
+      "MSG-039",
+      "MSG-041",
+      "MSG-043",
+      "MSG-045",
+      "MSG-049",
+      "MSG-053",
+      "MSG-055",
+      "MSG-059"
+    ]
+  },
+  {
+    "id": "Q10",
+    "question": "Why was Brindleworks' peppermint late?",
+    "status": "no_answer",
+    "answer": "The emails do not say. Only the complaint exists.",
+    "missing": "Any explanation of the delay.",
+    "path": [
+      "Brindleworks -> complaint about late peppermint",
+      "Complaint -> no cause found"
+    ],
+    "evidence": [
+      "MSG-001"
+    ],
+    "mustSay": [],
+    "mustCite": [
+      "MSG-001"
+    ]
+  }
+]

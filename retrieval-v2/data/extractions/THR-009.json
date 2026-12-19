@@ -1,0 +1,64 @@
+{
+ "thread": "THR-009",
+ "key": "9937d8219864c2fc03b387532d1576c673ba677905b381f87c5d76db292ae28d",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-013",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "Ivo of northquaymixing reports that the van with basil turned up this morning instead of yesterday by four.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Ivo",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "northquaymixing",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Michael",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "basil",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-01-10",
+     "clock": null,
+     "words": "this morning"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "We stayed open an extra hour for the basil you said would be here by four. The van finally turned up this morning. That's a wasted evening for my team, Michael.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1475,
+  "cached": 0,
+  "output": 732,
+  "reasoning": 0
+ },
+ "seconds": 2.53
+}

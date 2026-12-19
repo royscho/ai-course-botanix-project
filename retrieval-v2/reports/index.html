@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanix V2 | Dashboard</title>
+<link rel="stylesheet" href="reports.css">
+<style>
+#runs th{white-space:normal;vertical-align:bottom;min-width:74px}
+#runs th:first-child,#runs th:nth-child(2){min-width:150px}
+#runs th:nth-child(3){min-width:210px}
+</style>
+<a class="skip" href="#answers">Skip to the answers</a>
+<header>
+<nav aria-label="Reports"><span>Botanix &nbsp; / &nbsp; GraphRAG V2</span>
+<a aria-current="page" href="index.html">Dashboard</a>
+<a href="benchmark.html">Comparison</a>
+<a href="graph.html">Graph explorer</a>
+<a href="investigation.html">Investigations</a></nav>
+<h1>Can you trust the answers?</h1>
+<p>An agent asks tools on a graph of 56 emails and has to prove each answer with exact quotes. Here is how often it was right, what it cited and where it failed.</p>
+</header>
+<main>
+<div class="stats" id="stats"></div>
+<p class="note" id="stats-note"></p>
+<div class="grid">
+<article><h2 id="bars-title">Shared questions answered correctly</h2><div id="bars"></div><p class="note" id="bars-note"></p></article>
+<article><h2>How an answer is scored</h2>
+<p><b>Correct</b> means the right status, every required fact and no forbidden claim. Equivalent wordings count. <b>Sources</b> are scored apart: how many of the required messages are cited.</p>
+<p><b>Invalid quotes</b> are quotes that are not in the message word for word, or come from a message no tool returned. <b>Unsupported claims</b> need a reader, so a person or an assistant has to look.</p>
+<p id="frozen"></p></article>
+</div>
+<section id="matched" hidden>
+<h2>V2 and Roy's solution with the same model</h2>
+<p id="matched-intro"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="V2 and Roy's solution on the same questions"><table><thead><tr><th>Questions</th><th>System</th><th class="number">Correct</th><th class="number">Sources</th><th class="number">No accepted answer</th><th class="number">Tool calls</th><th class="number">Input tokens</th><th class="number">Median time</th><th>Right only here</th></tr></thead><tbody id="matched-rows"></tbody></table></div>
+<p class="note" id="matched-note"></p>
+</section>
+<section id="runs">
+<h2>All runs</h2>
+<p>One line for each run and question set. Live runs, saved runs of earlier authors and scripted checks are never added together.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table of all runs"><table><thead><tr><th>System</th><th>Kind</th><th>Questions</th><th class="number">Correct</th><th class="number">Roy's score</th><th class="number">Sources</th><th class="number">Invalid quotes</th><th class="number">Said "not in the emails" correctly</th><th class="number">Unsupported claims</th><th class="number">Tool calls</th><th class="number">Input tokens</th><th class="number">Median time</th><th class="number">95% within</th><th class="number">Failed</th></tr></thead><tbody id="run-rows"></tbody></table></div>
+<p class="note">Tool calls, tokens and times are medians per answer. Time is the model's own response time plus the tools, without waiting for a free slot in the quota. Failed means no accepted answer, with the number of times the model was not available in brackets.</p>
+</section>
+<section id="answers">
+<h2>Inspect every answer</h2>
+<div class="row" style="align-items:end">
+<label class="field">Search<input id="search" type="search" placeholder="Question or ID"></label>
+<label class="field">Run<select id="run"></select></label>
+<label class="field">Questions<select id="suite"></select></label>
+<label class="field">Status<select id="status"></select></label>
+<label class="field">Cites message<select id="source"></select></label>
+</div>
+<div class="row" id="results" style="margin-top:12px" role="group" aria-label="Result"></div>
+<p id="count" class="note" role="status"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Table of answers"><table><thead><tr><th>ID</th><th>Question</th><th>Run</th><th>Result</th><th>Status</th><th class="number">Sources</th><th class="number">Tool calls</th><th class="number">Input tokens</th><th class="number">Time</th></tr></thead><tbody id="rows"></tbody></table></div>
+<p class="row"><button id="more">Show more</button></p>
+</section>
+<div class="grid">
+<article id="reading"><h2>What was read from the emails</h2></article>
+<article id="offline"><h2>Checks without a model</h2></article>
+</div>
+<section id="open"><h2>What was not checked</h2><ul id="gaps"></ul></section>
+<footer>Everything on these pages comes from <a href="results.json">results.json</a> and the files in <code>runs/</code>. Method and limits: <a href="../docs/EVALUATION.md">EVALUATION.md</a>. Results: <a href="../docs/RESULTS.md">English</a>, <a href="../docs/RESULTS.he.md" lang="he">עברית</a>.</footer>
+</main>
+<script src="measurements.js"></script>
+<script src="common.js"></script>
+<script>
+const M = measurements;
+const runOf = new Map(M.runs.map(r => [r.id, r]));
+const of = (mode, suite, run) => M.summaries.filter(s => s.mode === mode && s.suite === suite && (!run || s.run === run));
+const main = suite => of('live', suite, M.about.headline).at(-1);
+const shared = main('shared'), challenge = main('challenge');
+const rechecks = M.runs.filter(r => r.role === 'recheck');
+const name = s => s.system + ', ' + modes[s.mode][0].toLowerCase();
+
+const repeats = shared && Math.max(...M.rows.filter(r => r.run === shared.run).map(r => r.repeat));
+if(shared) stat($('stats'), share(shared.correct, shared.scored), 'Shared questions correct (' + plural(shared.cases, 'question') + ', asked ' + (repeats === 1 ? 'once' : 'up to ' + repeats + ' times') + ')');
+if(challenge) stat($('stats'), share(challenge.correct, challenge.scored), 'Challenge questions correct');
+const both = [shared, challenge].filter(Boolean);
+const sum = pick => both.reduce((n, s) => n + pick(s), 0);
+if(both.length){
+  stat($('stats'), share(sum(s => s.sources.found), sum(s => s.sources.of)), 'Required sources cited');
+  stat($('stats'), share(sum(s => s.citations.invalid), sum(s => s.citations.total)), 'Invalid quotes');
+  const run = runOf.get(shared?.run ?? challenge.run);
+  $('stats-note').textContent = run.title + ': ' + run.model + ', ' + run.settings + ', ' + run.finished?.slice(0, 10) + '.' + (M.about.code === run.code ? '' : ' The code was improved after this run' + (rechecks.length ? ', and the table of all runs has a recheck. A recheck shows whether the changes work and is not used as the score' : '') + '. The recorded answers of all runs were checked again with the code of today: ' + share(M.replay.accepted, M.replay.checked) + ' still pass.');
+}else{
+  stat($('stats'), 'none', 'Live runs');
+  $('stats-note').textContent = 'No model has been asked yet. The graph, the scripted checks and the saved runs below work without one.';
+}
+
+// One bar per system on the questions all of them were asked.
+const savedRun = 'roy-saved-final-graph-5';
+const bars = [shared, ...of('same-model', 'shared').slice(-1), ...of('rules', 'shared').slice(-1), ...of('historical', 'shared', savedRun)].filter(Boolean);
+for(const s of bars){
+  const row = el('div', $('bars'), undefined, 'score' + (s.system === 'V2' ? ' good' : ''));
+  el('b', row, name(s));
+  const track = el('div', row, undefined, 'track');
+  const fill = el('i', track);
+  fill.style.width = 100 * s.correct / s.scored + '%';
+  el('strong', row, share(s.correct, s.scored));
+  track.tabIndex = 0;
+  track.setAttribute('role', 'img');
+  track.setAttribute('aria-label', name(s) + ': ' + s.correct + ' of ' + s.scored + ' answers correct');
+  hover(track, [name(s), s.correct + ' of ' + s.scored + ' answers correct (' + Math.round(100 * s.correct / s.scored) + '%)', plural(s.cases, 'question')]);
+}
+$('bars-note').textContent = 'The saved run has 10 of the 13 questions and used another model, so its bar is not a like-for-like comparison. The first version also has a separate test of 91 questions about choosing a rule: ' + share(M.v1.hybrid, M.v1.of) + ' with its local model and ' + share(M.v1.rules, M.v1.of) + ' with rules alone. That test does not score answers.';
+$('frozen').textContent = (M.frozen ? 'The question sets match the hashes that were saved before the first recorded run.' : 'The question sets changed after they were saved.') + ' The challenge questions were written by the author of V2, so they are not an independent blind test.';
+
+if(M.matched.length){
+  const roy = M.runs.find(r => r.mode === 'same-model');
+  $('matched').hidden = false;
+  $('matched-intro').textContent = 'Both ran with ' + roy.model + ' on the same day and are scored by the same code. Only questions that both were asked are counted here.';
+  for(const m of M.matched) for(const [s, only] of [[m.v2, m.only_v2], [m.roy, m.only_roy]]){
+    const tr = $('matched-rows').insertRow();
+    tr.insertCell().textContent = m.suite + ' · ' + m.questions.length;
+    el('b', tr.insertCell(), s.system);
+    for(const value of [share(s.correct, s.scored), share(s.sources.found, s.sources.of), s.limits, num(s.calls), num(s.input), secs(s.seconds)]){
+      const td = tr.insertCell();
+      td.className = 'number';
+      td.textContent = value;
+    }
+    const cell = tr.insertCell();
+    for(const id of only){ link(cell, id, 'benchmark.html#' + id, 'chip'); cell.append(' '); }
+    if(!only.length) cell.textContent = '–';
+  }
+  const small = M.matched.reduce((n, m) => n + m.questions.length, 0);
+  $('matched-note').textContent = 'These are ' + small + ' questions, asked once each, so a difference of one or two answers can be chance. Roy built his agent for another, stronger model. His own saved runs are in the next table.';
+}
+
+for(const s of [...M.summaries].sort((a, b) => Object.keys(modes).indexOf(a.mode) - Object.keys(modes).indexOf(b.mode))){
+  const tr = $('run-rows').insertRow();
+  const first = tr.insertCell();
+  el('b', first, s.system);
+  el('div', first, runOf.get(s.run).model, 'note');
+  modeTag(tr.insertCell(), s.mode);
+  const cell = tr.insertCell();
+  el('div', cell, s.suite + ' · ' + s.cases);
+  el('div', cell, runOf.get(s.run).title ?? s.run, 'note');
+  for(const value of [share(s.correct, s.scored), s.roy ? share(s.roy.passed, s.roy.of) : 'other set', share(s.sources.found, s.sources.of), s.citations ? share(s.citations.invalid, s.citations.total) : 'no quotes', share(s.abstain.right, s.abstain.of) + (s.abstain.wrongly ? ' (' + s.abstain.wrongly + ' wrongly)' : ''), s.unsupported ? s.unsupported.claims + ' in ' + plural(s.unsupported.answers, 'answer') : 'not read', num(s.calls), num(s.input), secs(s.seconds), secs(s.seconds_p95), s.limits + (s.outages ? ' (' + s.outages + ')' : '')]){
+    const td = tr.insertCell();
+    td.className = 'number';
+    td.textContent = value;
+    if(/^(not|no|other) /.test(value)) td.classList.add('muted');
+  }
+}
+
+options($('run'), M.runs.filter(r => M.rows.some(a => a.run === r.id)).map(r => [r.id, r.system + ' · ' + modes[r.mode][0] + ' · ' + r.id]), 'All runs');
+options($('suite'), [['shared', 'Shared'], ['challenge', 'Challenge']], 'All');
+options($('status'), [...new Set(M.rows.map(r => r.status))].sort().map(s => [s, words(s)]), 'Any');
+options($('source'), [...new Set(M.rows.flatMap(r => r.cited))].sort().map(s => [s, s]), 'Any');
+const results = {All: () => true, Correct: r => r.correct && !r.outage, Wrong: r => !r.correct && !r.outage, 'Missing a source': r => r.missing.length > 0 && !r.outage, 'Failed': r => r.error !== null, 'Unsupported claims': r => r.unsupported > 0};
+let result = 'All', limit = 40;
+const wanted = new URLSearchParams(location.hash.slice(1));
+for(const id of ['run', 'suite', 'status', 'source', 'search']) if(wanted.get(id)) $(id).value = wanted.get(id);
+if(!$('run').value && shared && !location.hash) $('run').value = shared.run;
+function rowsFor(test){
+  const q = $('search').value.trim().toLowerCase();
+  return M.rows.filter(r => test(r) && (!$('run').value || r.run === $('run').value) && (!$('suite').value || r.suite === $('suite').value) && (!$('status').value || r.status === $('status').value) && (!$('source').value || r.cited.includes($('source').value)) && (r.question + ' ' + r.id).toLowerCase().includes(q));
+}
+function render(){
+  $('results').replaceChildren();
+  for(const [label, test] of Object.entries(results)){
+    const b = el('button', $('results'), label + ' · ' + rowsFor(test).length);
+    b.setAttribute('aria-pressed', label === result);
+    b.onclick = () => { result = label; limit = 40; render(); [...$('results').children].find(x => x.textContent.startsWith(label)).focus(); };
+  }
+  const list = rowsFor(results[result]);
+  $('rows').replaceChildren();
+  for(const r of list.slice(0, limit)){
+    const tr = $('rows').insertRow();
+    tr.insertCell().textContent = r.id + ' #' + r.repeat;
+    const question = tr.insertCell();
+    question.className = 'question';
+    auto(link(question, r.question, answerLink(r.key)));
+    if(r.data !== 'original') el('div', question, 'Changed emails: ' + r.data, 'note');
+    if(r.problems.length && !r.outage) el('div', question, r.problems.join('; '), 'note');
+    const kind = tr.insertCell();
+    el('div', kind, r.system);
+    modeTag(kind, r.mode);
+    verdict(tr.insertCell(), r);
+    tr.insertCell().textContent = words(r.status);
+    for(const value of [r.found + '/' + r.required, num(r.calls), num(r.input), secs(r.seconds)]){
+      const td = tr.insertCell();
+      td.className = 'number';
+      td.textContent = value;
+    }
+  }
+  $('count').textContent = 'Showing ' + Math.min(limit, list.length) + ' of ' + list.length + ' answers. Choose a question to see the steps and quotes.';
+  $('more').hidden = list.length <= limit;
+}
+for(const id of ['search', 'run', 'suite', 'status', 'source']) $(id).oninput = () => { limit = 40; render(); };
+$('more').onclick = () => { limit += 100; render(); };
+render();
+
+const list = (parent, lines) => { const ul = el('ul', parent); for(const line of lines) el('li', ul, line); return ul; };
+const R = M.reading, X = M.extraction;
+list($('reading'), [
+  R.read + ' of ' + R.messages + ' messages in ' + R.threads + ' threads were read by ' + R.models.join(', ') + '.',
+  R.claims + ' claims and ' + R.events + ' events were kept. ' + R.rejected + ' had no exact quote or a number that is not in the text, and was left out.',
+  'Graph: ' + num(R.nodes) + ' nodes, ' + num(R.edges) + ' links, ' + R.complaints + ' separate complaints, ' + R.conflicts + ' conflicts.',
+  X.found + ' of ' + X.labels + ' facts labelled by hand were found. ' + (X.missing.length ? 'Not found: ' + X.missing.join(', ') + '. ' : '') + 'The labels were used to improve the reading, so this is not a blind test.',
+  'Reading cost, separate from answering: ' + num(R.input_tokens) + ' input and ' + num(R.output_tokens) + ' output tokens.'
+]);
+const none = el('p', $('reading'), 'No claim or event came from ');
+chips(none, R.nothing_found);
+none.append('. Text search still finds these messages.');
+el('p', $('reading'), 'Changed copies for the challenge: ' + M.changed_data.map(d => d.data + ' (' + d.read + ' of ' + d.messages + ' messages read)').join(', ') + '.', 'note');
+
+const passed = M.tests?.tests.filter(t => t.ok).length;
+list($('offline'), [
+  M.tests ? passed + ' of ' + M.tests.tests.length + ' automated tests pass. They cover wrong quotes, stale and damaged files, cut results, instructions hidden in emails, a missing model, broken replies and timeouts.' : 'Automated tests: not recorded here. Run npm test.',
+  M.scripted.filter(s => s.correct).length + ' of ' + M.scripted.length + ' scripted investigations give the expected answer with the real tools.',
+  M.replay.checked ? M.replay.accepted + ' of ' + M.replay.checked + ' recorded live answers still pass when their tool calls are repeated without a model.' : 'There are no recorded live answers to repeat.'
+]);
+const scripted = el('p', $('offline'), 'Open a scripted investigation: ');
+for(const s of M.scripted){ link(scripted, s.id, answerLink(s.key), 'chip'); scripted.append(' '); }
+if(M.tests){
+  const details = el('details', $('offline'));
+  el('summary', details, 'All ' + M.tests.tests.length + ' tests');
+  list(details, M.tests.tests.map(t => (t.ok ? '✓ ' : '✗ ') + t.name));
+}
+
+const gaps = [];
+for(const run of M.runs.filter(r => r.mode === 'live')){
+  const answered = new Set(M.rows.filter(r => r.run === run.id && !r.outage).map(r => r.suite + r.id + r.repeat)).size;
+  if(answered < run.planned) gaps.push(run.title + ': ' + (run.planned - answered) + ' of ' + run.planned + ' planned answers are missing, because the daily quota of the free tier was used up.');
+}
+const roySame = M.runs.find(r => r.mode === 'same-model');
+if(roySame) gaps.push(roySame.note);
+if(!of('same-model', 'shared').length) gaps.push("Roy's solution was not run with the model of V2, so there is no like-for-like comparison of accuracy with it.");
+if(challenge && challenge.asked === challenge.cases) gaps.push('Each challenge question was asked once per run, so nothing is known about how much those answers vary.');
+gaps.push('The mailbox has 56 messages. Nothing here shows how the system behaves with thousands of messages.');
+gaps.push('Code checks that sources, quotes, numbers, dates and names are real. Whether a sentence means what its quote says still needs a reader' + (M.about.reviewer ? '. Reading was done by ' + M.about.reviewer.name + '.' : '.'));
+gaps.push('V2 answered with ' + [...new Set(M.runs.filter(r => r.mode === 'live').map(r => r.model))].join(' and ') + '. The emails were read by ' + M.reading.models.join(' and ') + '. Other models were not measured.');
+list($('open'), gaps);
+$('gaps').remove();
+</script>
+</html>

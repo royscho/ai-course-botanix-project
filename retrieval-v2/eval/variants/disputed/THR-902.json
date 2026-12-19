@@ -1,0 +1,78 @@
+{
+ "thread": "THR-902",
+ "key": "6d420c3d9cee6520bb05400ad8a9a98b6e88bebbb7674c3304c651020a101ea0",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-902",
+    "predicate": "leads",
+    "subject": {
+     "kind": "person",
+     "name": "Diego",
+     "form": null
+    },
+    "object": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "He's running the Centella project for Shannel.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-902",
+    "predicate": "project_for",
+    "subject": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Shannel",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "He's running the Centella project for Shannel.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-902",
+    "predicate": "project_product",
+    "subject": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "Centella",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "Centella project",
+    "context": []
+   }
+  ],
+  "events": []
+ },
+ "usage": {
+  "input": 1553,
+  "cached": 0,
+  "output": 908,
+  "reasoning": 0
+ },
+ "seconds": 2.9
+}

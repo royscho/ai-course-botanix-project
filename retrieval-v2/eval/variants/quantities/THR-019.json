@@ -1,0 +1,141 @@
+{
+ "thread": "THR-019",
+ "key": "ddce150a39951d6d05ce492674702a94a8da0f48c61ca0e0becf6dbe4af05a8a",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-031",
+    "predicate": "standing_order",
+    "subject": {
+     "kind": "organization",
+     "name": "buyfon",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "fresh"
+    },
+    "quantity": {
+     "value": 4500,
+     "unit": "g",
+     "per_value": 1,
+     "per_unit": "month"
+    },
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "The delivery note is for your standing order of 4500 g of fresh lemon balm every month.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-032",
+    "predicate": "standing_order",
+    "subject": {
+     "kind": "organization",
+     "name": "buyfon",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": null
+    },
+    "quantity": {
+     "value": 4500,
+     "unit": "g",
+     "per_value": 1,
+     "per_unit": "month"
+    },
+    "time": null,
+    "certainty": "request",
+    "detail": "for February",
+    "quote": "Please keep the same quantity for February.",
+    "context": [
+     {
+      "message_id": "MSG-031",
+      "quote": "4500 g of fresh lemon balm"
+     }
+    ]
+   }
+  ],
+  "events": [
+   {
+    "message_id": "MSG-031",
+    "type": "goods_sent",
+    "complaint": "no",
+    "summary": "Gerald of botanix sent today's cut to Ellis of buyfon.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "buyfon",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-01-28",
+     "clock": null,
+     "words": "today"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Ellis, today's cut is on its way.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-032",
+    "type": "goods_received",
+    "complaint": "no",
+    "summary": "Ellis of buyfon received the goods and weighed 4500 g.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "buyfon",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": {
+     "value": 4500,
+     "unit": "g",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "cause": null,
+    "uncertainty": "product form is not repeated in message MSG-032",
+    "quote": "Received and weighed. The full 4500 g is here.",
+    "context": [
+     {
+      "message_id": "MSG-031",
+      "quote": "4500 g of fresh lemon balm"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 2267,
+  "cached": 0,
+  "output": 1924,
+  "reasoning": 0
+ },
+ "seconds": 4.87
+}

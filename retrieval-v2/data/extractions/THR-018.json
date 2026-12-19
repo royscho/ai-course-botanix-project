@@ -1,0 +1,50 @@
+{
+ "thread": "THR-018",
+ "key": "0b2cbd8743c872fef0254e4e548cc502bd2474db2edd603ee1251b849434bbe3",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-030",
+    "type": "out_of_stock",
+    "complaint": "yes",
+    "summary": "Ada of cairnstudio reports that common sage is out of stock.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "cairnstudio",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "common sage",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "I'm unhappy that common sage is out of stock yet again.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1351,
+  "cached": 0,
+  "output": 496,
+  "reasoning": 0
+ },
+ "seconds": 2.45
+}

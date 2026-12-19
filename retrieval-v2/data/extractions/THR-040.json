@@ -1,0 +1,50 @@
+{
+ "thread": "THR-040",
+ "key": "92f2d19f707c7c7411ce258d998485a0bb80280cb25dd2b92907db60f51f48fa",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-056",
+    "type": "out_of_stock",
+    "complaint": "yes",
+    "summary": "Rosa of greenflint complains that botanix declined their whole peppermint line because there wasn't any left to sell.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "greenflint",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "peppermint",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": "there wasn't any left to sell",
+    "uncertainty": null,
+    "quote": "Anna, your team declined our whole peppermint line because there wasn't any left to sell.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1271,
+  "cached": 0,
+  "output": 443,
+  "reasoning": 0
+ },
+ "seconds": 2.55
+}

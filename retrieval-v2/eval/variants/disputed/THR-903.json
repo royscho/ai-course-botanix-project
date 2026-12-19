@@ -1,0 +1,17 @@
+{
+ "thread": "THR-903",
+ "key": "b3217a50959453d7dbb6b29d04b3879dd686a32969b2c5eab46d75e3efb74f20",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": []
+ },
+ "usage": {
+  "input": 1114,
+  "cached": 0,
+  "output": 30,
+  "reasoning": 0
+ },
+ "seconds": 1.54
+}

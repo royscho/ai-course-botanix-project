@@ -1,0 +1,65 @@
+{
+ "thread": "THR-013",
+ "key": "a8c65fe4fb10abee9ae0f525c479bb70f26aed2186002f31759f120d9e4c1255",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-019",
+    "type": "quality_problem",
+    "complaint": "yes",
+    "summary": "Raul of elmglass reports that the two sage bags have varying cuts, with one full of coarse stems.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Raul",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "elmglass",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Michael",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "sage",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": {
+     "value": 2,
+     "unit": "bags",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Michael, we opened the two sage bags side by side. One is mostly even leaves and the other is full of coarse stems. We can't use them interchangeably.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1494,
+  "cached": 0,
+  "output": 742,
+  "reasoning": 0
+ },
+ "seconds": 2.59
+}

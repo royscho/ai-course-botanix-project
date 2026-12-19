@@ -1,0 +1,48 @@
+{
+ "thread": "THR-042",
+ "key": "9da53827a8f98223f40430952575871e1767a628f6a6ba346a850cf00cb06f39",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-059",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "The driver from botanix came at two after the receiving desk closed at noon.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "quietorchard",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-27",
+     "clock": "14:00",
+     "words": "at two"
+    },
+    "cause": "the delivery was late",
+    "uncertainty": null,
+    "quote": "our receiving desk closed at noon as agreed and your driver came at two.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1383,
+  "cached": 0,
+  "output": 552,
+  "reasoning": 0
+ },
+ "seconds": 2.92
+}

@@ -1,0 +1,170 @@
+{
+ "thread": "THR-746",
+ "key": "100d09ac8d034e07822619b6a83a22bcf6415937b87ec52278aa5c32c8d5d1c8",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-767",
+    "predicate": "project_for",
+    "subject": {
+     "kind": "project",
+     "name": "Juniper Hall thyme",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Juniper Hall",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "Juniper Hall thyme",
+    "context": []
+   },
+   {
+    "message_id": "MSG-767",
+    "predicate": "project_product",
+    "subject": {
+     "kind": "project",
+     "name": "Juniper Hall thyme",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "thyme",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "Juniper Hall thyme",
+    "context": []
+   },
+   {
+    "message_id": "MSG-767",
+    "predicate": "ready_on",
+    "subject": {
+     "kind": "project",
+     "name": "Juniper Hall thyme",
+     "form": null
+    },
+    "object": null,
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": null,
+     "words": "Tuesday"
+    },
+    "certainty": "request",
+    "detail": null,
+    "quote": "get the Juniper Hall thyme ready for Tuesday pickup",
+    "context": []
+   }
+  ],
+  "events": [
+   {
+    "message_id": "MSG-771",
+    "type": "goods_ready",
+    "complaint": "no",
+    "summary": "Wanda had the thyme packed and on the loading bench.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Wanda",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "thyme",
+      "form": null
+     }
+    ],
+    "references": [
+     "PU-842"
+    ],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "14:15",
+     "words": "by 2:15 this afternoon"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon.",
+    "context": [
+     {
+      "message_id": "MSG-767",
+      "quote": "Juniper Hall thyme"
+     }
+    ]
+   },
+   {
+    "message_id": "MSG-771",
+    "type": "schedule_shown",
+    "complaint": "no",
+    "summary": "The board said the courier was coming at 4.",
+    "participants": [],
+    "products": [],
+    "references": [
+     "PU-842"
+    ],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "16:00",
+     "words": "at 4"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Our board said the courier was coming at 4.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-771",
+    "type": "late_delivery",
+    "complaint": "no",
+    "summary": "The Juniper Hall box is still here.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "Juniper Hall",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [
+     "PU-842"
+    ],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": null,
+     "words": "this afternoon"
+    },
+    "cause": null,
+    "uncertainty": "The product is not explicitly named in this sentence.",
+    "quote": "The Juniper Hall box is still here.",
+    "context": [
+     {
+      "message_id": "MSG-767",
+      "quote": "Juniper Hall thyme"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 2499,
+  "cached": 0,
+  "output": 2356,
+  "reasoning": 0
+ },
+ "seconds": 5.01
+}

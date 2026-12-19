@@ -1,0 +1,92 @@
+{
+ "thread": "THR-904",
+ "key": "72182422e31675e800d03f54a278aa654c166a6d2fe8328b79ac0780c722a842",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-904",
+    "type": "delivery_promised",
+    "complaint": "no",
+    "summary": "Anna of botanix states that the sage for Marlow Kitchen goes out on Tuesday with booking PU-318 and is collected by the courier at 9 am.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "marlowkitchen",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "sage",
+      "form": null
+     }
+    ],
+    "references": [
+     "PU-318"
+    ],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "09:00",
+     "words": "Tuesday ... at 9 am"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "the sage for Marlow Kitchen goes out on Tuesday with booking PU-318. The courier collects it at 9 am.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-905",
+    "type": "goods_received",
+    "complaint": "no",
+    "summary": "Jo of marlowkitchen reports that the sage reached Marlow Kitchen at 11 this morning.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "marlowkitchen",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "sage",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "11:00",
+     "words": "at 11 this morning"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "the sage reached Marlow Kitchen at 11 this morning, right on time.",
+    "context": [
+     {
+      "message_id": "MSG-904",
+      "quote": "the sage for Marlow Kitchen"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 1874,
+  "cached": 0,
+  "output": 1214,
+  "reasoning": 0
+ },
+ "seconds": 3.78
+}

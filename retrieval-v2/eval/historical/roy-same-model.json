@@ -1,0 +1,867 @@
+{
+ "source": "solution-roy 8374a904bfe1, run in a temporary copy on 2026-12-19, reasoning high, at most 100000 input tokens for each question",
+ "files": {
+  "results.jsonl": "13fc3bbc9ad908a2457be81f296bdb81d72e92ed4ed9543bdf84c6b10043c1c8"
+ },
+ "model": "gemini-3.1-flash-lite",
+ "note": "His code, instructions, tools, limits and saved readings, with the model of the second run of V2. 19 questions once each, 186 requests. Not asked because the daily quota was shared: C07 to C10 and C18. How it was run is in docs/EVALUATION.md.",
+ "rows": [
+  {
+   "run": "roy-same-model",
+   "id": "Q1",
+   "repeat": 1,
+   "question": "Who is in charge of the Centella project for Shannel?",
+   "passedThen": null,
+   "answer": null,
+   "calls": [
+    "find",
+    "connections",
+    "connections",
+    "connections",
+    "find",
+    "connections",
+    "connections",
+    "connections",
+    "events",
+    "connections",
+    "connections",
+    "find",
+    "connections",
+    "connections",
+    "events",
+    "connections",
+    "find",
+    "find",
+    "connections",
+    "find"
+   ],
+   "input": 100646,
+   "cached": 41803,
+   "output": 6025,
+   "seconds": 32.227,
+   "error": "The agent stopped with no checked answer."
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q2",
+   "repeat": 1,
+   "question": "Why was the Sage delivery late?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "The sage delivery was late because of a communication failure regarding the pickup time. The courier, Lee, requested to move the pickup from 3 PM to noon, and Michael agreed, but this information was not passed to Diego, who was responsible for the packing. Consequently, Diego was still working to the 3 PM deadline, meaning the package was not ready when the courier arrived at noon.",
+    "steps": [
+     {
+      "finding": "The courier requested to change the pickup time for booking PU-317 from 3:00 PM to 12:00 PM, and Michael (Botanix) agreed.",
+      "emails": [
+       "MSG-068",
+       "MSG-069"
+      ]
+     },
+     {
+      "finding": "Diego (Botanix) was not informed of this change and was still expecting the courier at 3:00 PM, resulting in the package not being ready for the 12:00 PM pickup.",
+      "emails": [
+       "MSG-071"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "events",
+    "events",
+    "read_emails",
+    "connections",
+    "read_emails",
+    "connections",
+    "read_emails",
+    "submit_answer"
+   ],
+   "input": 28641,
+   "cached": 1992,
+   "output": 1893,
+   "seconds": 11.67,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q3",
+   "repeat": 1,
+   "question": "What do customers complain about most?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Customers complain about late deliveries more than any other issue, with 11 complaints recorded.",
+    "steps": [
+     {
+      "finding": "The most frequent customer complaint type is late_delivery, with 11 reported instances.",
+      "emails": [
+       "MSG-001",
+       "MSG-013",
+       "MSG-020",
+       "MSG-029",
+       "MSG-034",
+       "MSG-039",
+       "MSG-042",
+       "MSG-045",
+       "MSG-050",
+       "MSG-054",
+       "MSG-059"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "count_events",
+    "submit_answer"
+   ],
+   "input": 4145,
+   "cached": 0,
+   "output": 634,
+   "seconds": 2.656,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q4",
+   "repeat": 1,
+   "question": "How would losing Selssen as a supplier affect our sales to Buyfon?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Losing Selssen as a supplier would stop our supply of lemon balm seeds, which is necessary to grow the fresh lemon balm that we sell to Buyfon. As Selssen is our only supplier for these seeds, we would be unable to produce the 4 kg of fresh lemon balm that Buyfon buys from us each month.",
+    "steps": [
+     {
+      "finding": "Selssen is our only supplier of lemon balm seeds.",
+      "emails": [
+       "MSG-002"
+      ]
+     },
+     {
+      "finding": "Lemon balm seeds grow into fresh lemon balm with a yield of 1 kg per 100 seeds sown.",
+      "emails": [
+       "MSG-018"
+      ]
+     },
+     {
+      "finding": "We receive 600 lemon balm seeds from Selssen each month.",
+      "emails": [
+       "MSG-002",
+       "MSG-005",
+       "MSG-036",
+       "MSG-052"
+      ]
+     },
+     {
+      "finding": "Buyfon has a standing monthly order for 4 kg of fresh lemon balm.",
+      "emails": [
+       "MSG-031",
+       "MSG-032",
+       "MSG-048",
+       "MSG-058"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "connections",
+    "connections",
+    "find",
+    "connections",
+    "connections",
+    "submit_answer"
+   ],
+   "input": 25746,
+   "cached": 2007,
+   "output": 1965,
+   "seconds": 10.266,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q5",
+   "repeat": 1,
+   "question": "Which plants did we run out of, and who couldn't buy them?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Botanix ran out of several plants, which affected the following customers: Rivermillblends (chamomile), Copperfinch (peppermint), Dunefield (calendula), Cairnstudio (sage), Hazelcourt (lemon balm), Birchloom (holy basil), Roanwren (German chamomile), and Greenflint (peppermint).",
+    "steps": [
+     {
+      "finding": "Botanix ran out of chamomile, affecting Rivermillblends.",
+      "emails": [
+       "MSG-006"
+      ]
+     },
+     {
+      "finding": "Botanix ran out of peppermint, affecting Copperfinch.",
+      "emails": [
+       "MSG-016"
+      ]
+     },
+     {
+      "finding": "Botanix ran out of calendula, affecting Dunefield.",
+      "emails": [
+       "MSG-022"
+      ]
+     },
+     {
+      "finding": "Botanix ran out of sage, affecting Cairnstudio.",
+      "emails": [
+       "MSG-030"
+      ]
+     },
+     {
+      "finding": "Botanix ran out of lemon balm, affecting Hazelcourt.",
+      "emails": [
+       "MSG-038"
+      ]
+     },
+     {
+      "finding": "Botanix ran out of holy basil, affecting Birchloom.",
+      "emails": [
+       "MSG-041"
+      ]
+     },
+     {
+      "finding": "Botanix ran out of German chamomile, affecting Roanwren.",
+      "emails": [
+       "MSG-044"
+      ]
+     },
+     {
+      "finding": "Botanix ran out of peppermint, affecting Greenflint.",
+      "emails": [
+       "MSG-056"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "events",
+    "submit_answer"
+   ],
+   "input": 4173,
+   "cached": 0,
+   "output": 539,
+   "seconds": 2.754,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q6",
+   "repeat": 1,
+   "question": "When will Shannel's Centella be ready, and is 5 kg guaranteed?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Shannel's Centella is scheduled to be ready on April 20, 2020. The 5 kg quantity is not guaranteed, as it is only a goal for the project.",
+    "steps": [
+     {
+      "finding": "The Centella project for Shannel is scheduled to be ready on April 20, 2020.",
+      "emails": [
+       "MSG-065"
+      ]
+     },
+     {
+      "finding": "The 5 kg quantity of Centella is explicitly stated as a goal, not a guarantee.",
+      "emails": [
+       "MSG-060",
+       "MSG-065"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "connections",
+    "connections",
+    "find",
+    "events",
+    "connections",
+    "find",
+    "connections",
+    "connections",
+    "connections",
+    "submit_answer"
+   ],
+   "input": 34579,
+   "cached": 1987,
+   "output": 2258,
+   "seconds": 12.26,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q7",
+   "repeat": 1,
+   "question": "How much lemon balm is left each month after Buyfon's order?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Botanix plans to produce 6 kg of fresh lemon balm each month based on their monthly purchase of 600 seeds and a planning yield of 1 kg per 100 seeds. Since Buyfon has a standing monthly order for 4 kg, there is an estimated 2 kg of fresh lemon balm remaining each month.",
+    "steps": [
+     {
+      "finding": "Botanix has a standing order for 600 lemon balm seeds each month.",
+      "emails": [
+       "MSG-002",
+       "MSG-005",
+       "MSG-036",
+       "MSG-052"
+      ]
+     },
+     {
+      "finding": "The planning yield for fresh lemon balm is 1 kg per 100 seeds sown, which amounts to 6 kg of fresh lemon balm per month based on the 600 seeds.",
+      "emails": [
+       "MSG-018"
+      ]
+     },
+     {
+      "finding": "Buyfon has a standing monthly order for 4 kg of fresh lemon balm.",
+      "emails": [
+       "MSG-031",
+       "MSG-032",
+       "MSG-048",
+       "MSG-058"
+      ]
+     },
+     {
+      "finding": "Based on the planning yield of 6 kg per month and Buyfon's standing order of 4 kg, there is an estimated 2 kg of fresh lemon balm remaining each month.",
+      "emails": [
+       "MSG-018"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "connections",
+    "connections",
+    "events",
+    "connections",
+    "read_emails",
+    "connections",
+    "submit_answer"
+   ],
+   "input": 26224,
+   "cached": 2002,
+   "output": 1548,
+   "seconds": 36.412,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q8",
+   "repeat": 1,
+   "question": "What problems did customers have with lemon balm?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Customers reported two main problems with lemon balm: late deliveries and stock shortages. Willowarch experienced a late delivery on 2020-01-17 (MSG-020), and Fernwharf also received a late delivery, which arrived in the afternoon instead of the morning, causing operational delays (MSG-050). Additionally, Hazelcourt reported that Botanix had no lemon balm in stock, forcing them to remove it from their blend (MSG-038).",
+    "steps": [
+     {
+      "finding": "Willowarch reported a late delivery of lemon balm on 2020-01-17.",
+      "emails": [
+       "MSG-020"
+      ]
+     },
+     {
+      "finding": "Fernwharf reported a late delivery of lemon balm, receiving it in the afternoon instead of the scheduled morning delivery.",
+      "emails": [
+       "MSG-050"
+      ]
+     },
+     {
+      "finding": "Hazelcourt complained about a stock shortage of lemon balm, which required them to remove it from their blend.",
+      "emails": [
+       "MSG-038"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "events",
+    "events",
+    "events",
+    "submit_answer"
+   ],
+   "input": 6019,
+   "cached": 0,
+   "output": 679,
+   "seconds": 3.799,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q9",
+   "repeat": 1,
+   "question": "If Michael leaves, which contacts are affected?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "If Michael leaves, all of his external contacts would be affected, as he is a central point of contact for Botanix. These include customers (Rivermillblends, Northquaymixing, Elmglass, Dunefield, Morningkiln, Ochreleaf, Fenlight, Redbridgebotanicals, Birchloom, Indigofold, Brookspire, Thistledown Works, Millstoneatelier, Reedwick, and Quietorchard), the supplier Selssen, and the courier Lee. Many of these contacts have active, unresolved business, including delivery, product quality, and scheduling issues.",
+    "steps": [
+     {
+      "finding": "Michael is a primary contact at Botanix, with numerous ongoing email communications with external organizations.",
+      "emails": [
+       "MSG-002"
+      ]
+     },
+     {
+      "finding": "Many of these contacts have active or unresolved issues, such as product quality, late deliveries, or pickup changes, which would be impacted if he were to leave.",
+      "emails": [
+       "MSG-006",
+       "MSG-013",
+       "MSG-033",
+       "MSG-037",
+       "MSG-043",
+       "MSG-055",
+       "MSG-059",
+       "MSG-068"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "connections",
+    "find",
+    "connections",
+    "read_emails",
+    "find",
+    "find",
+    "find",
+    "find",
+    "submit_answer",
+    "submit_answer",
+    "submit_answer"
+   ],
+   "input": 74566,
+   "cached": 32208,
+   "output": 6342,
+   "seconds": 77.255,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "Q10",
+   "repeat": 1,
+   "question": "Why was Brindleworks' peppermint late?",
+   "passedThen": null,
+   "answer": null,
+   "calls": [
+    "find",
+    "events",
+    "connections",
+    "connections",
+    "connections",
+    "read_emails",
+    "events",
+    "find",
+    "connections",
+    "connections",
+    "connections",
+    "events",
+    "events",
+    "find",
+    "connections",
+    "connections",
+    "read_emails",
+    "connections",
+    "events",
+    "connections",
+    "connections",
+    "events"
+   ],
+   "input": 104778,
+   "cached": 39707,
+   "output": 2952,
+   "seconds": 58.351,
+   "error": "The agent stopped with no checked answer."
+  },
+  {
+   "run": "roy-same-model",
+   "id": "N1",
+   "repeat": 1,
+   "question": "Why did the Alder House sage miss Tuesday's delivery, and when did it reach them?",
+   "passedThen": null,
+   "answer": null,
+   "calls": [
+    "find",
+    "events",
+    "connections",
+    "connections",
+    "read_emails",
+    "events",
+    "read_emails"
+   ],
+   "input": 22636,
+   "cached": 1992,
+   "output": 1472,
+   "seconds": 9.208,
+   "error": "The agent stopped with no checked answer."
+  },
+  {
+   "run": "roy-same-model",
+   "id": "N2",
+   "repeat": 1,
+   "question": "In January, how many customer complaints in these emails say a delivery arrived later than planned? For each one, give the plant if the customer named it; flag any where they didn't.",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "In January, there were 5 customer complaints regarding late deliveries: Brindleworks (peppermint), Northquaymixing (basil), Willowarch (lemon balm), Morningkiln (basil), and Flintlane (no plant named). The complaint from Flintlane is flagged as not naming a plant.",
+    "steps": [
+     {
+      "finding": "There were 5 customer complaints about late deliveries in January 2020: Brindleworks on January 3rd, Northquaymixing on January 10th, Willowarch on January 17th, Morningkiln on January 24th, and Flintlane on January 31st.",
+      "emails": [
+       "MSG-001",
+       "MSG-013",
+       "MSG-020",
+       "MSG-029",
+       "MSG-034"
+      ]
+     },
+     {
+      "finding": "The customers named the plants in four of the complaints: Brindleworks (peppermint), Northquaymixing (basil), Willowarch (lemon balm), and Morningkiln (basil).",
+      "emails": [
+       "MSG-001",
+       "MSG-013",
+       "MSG-020",
+       "MSG-029"
+      ]
+     },
+     {
+      "finding": "Flintlane did not name a plant in their late delivery complaint.",
+      "emails": [
+       "MSG-034"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "events",
+    "submit_answer"
+   ],
+   "input": 4567,
+   "cached": 0,
+   "output": 1947,
+   "seconds": 6.161,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "N3",
+   "repeat": 1,
+   "question": "Which specific cultivation bed or bed number is growing Centella for Shannel's trial?",
+   "passedThen": null,
+   "answer": null,
+   "calls": [
+    "find",
+    "connections",
+    "connections",
+    "events",
+    "find",
+    "connections",
+    "find",
+    "find",
+    "count_events",
+    "find",
+    "connections",
+    "find",
+    "connections",
+    "connections",
+    "read_emails",
+    "connections",
+    "read_emails",
+    "events",
+    "connections",
+    "find",
+    "connections",
+    "find",
+    "find"
+   ],
+   "input": 102287,
+   "cached": 33625,
+   "output": 2946,
+   "seconds": 33.147,
+   "error": "The agent stopped with no checked answer."
+  },
+  {
+   "run": "roy-same-model",
+   "id": "C01",
+   "repeat": 1,
+   "question": "מי מוביל את פרויקט הסנטלה עבור Shannel, ומתי הצמחים יהיו מוכנים?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "סטף (Steph) מוביל את פרויקט הסנטלה (Centella) עבור חברת Shannel, והצמחים יהיו מוכנים ב-20 באפריל.",
+    "steps": [
+     {
+      "finding": "סטף מנהל את פרויקט הסנטלה עבור Shannel.",
+      "emails": [
+       "MSG-061"
+      ]
+     },
+     {
+      "finding": "סטף מסר שהסנטלה יהיה מוכן ב-20 באפריל.",
+      "emails": [
+       "MSG-065"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "connections",
+    "connections",
+    "events",
+    "find",
+    "find",
+    "find",
+    "find",
+    "connections",
+    "read_emails",
+    "submit_answer"
+   ],
+   "input": 32594,
+   "cached": 3963,
+   "output": 2111,
+   "seconds": 12.115,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "C02",
+   "repeat": 1,
+   "question": "Which customer complaints sent in February 2020 were not about a late delivery? Name each customer and the problem.",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "In February 2020, there were nine customer complaints not related to late deliveries: Fenlight (no reply), Hazelcourt (no stock), Ashfern (uneven quality), Birchloom (no stock), Claybrook (billing), Indigofold (packaging), Roanwren (no stock), Maplequill (billing), and Thistledown Works (packaging).",
+    "steps": [
+     {
+      "finding": "Identified all non-late-delivery complaints in February 2020 from the events list.",
+      "emails": [
+       "MSG-037",
+       "MSG-038",
+       "MSG-040",
+       "MSG-041",
+       "MSG-042",
+       "MSG-043",
+       "MSG-044",
+       "MSG-046",
+       "MSG-049"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "events",
+    "submit_answer"
+   ],
+   "input": 5918,
+   "cached": 0,
+   "output": 2635,
+   "seconds": 7.276,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "C03",
+   "repeat": 1,
+   "question": "Which customers had a problem with peppermint, what was it, and who at Botanix did each of them write to?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "The customers who had issues with peppermint are:\n- Brindleworks (Ines): late delivery, wrote to Anna.\n- Copperfinch (Mae): no stock, wrote to Anna.\n- Ashfern (Mira): uneven quality (chopped peppermint too coarse), wrote to Anna.\n- Thistledown Works (Lev): packaging (bottom seam of box gave way), wrote to Michael.\n- Greenflint (Rosa): no stock, wrote to Anna.",
+    "steps": [
+     {
+      "finding": "The customers had the following issues: Brindleworks (late delivery), Copperfinch (no stock), Ashfern (uneven quality), Thistledown Works (packaging), and Greenflint (no stock).",
+      "emails": [
+       "MSG-001",
+       "MSG-016",
+       "MSG-040",
+       "MSG-049",
+       "MSG-056"
+      ]
+     },
+     {
+      "finding": "Brindleworks, Copperfinch, Ashfern, and Greenflint wrote to Anna at Botanix regarding their peppermint issues. Thistledown Works wrote to Michael at Botanix regarding their packaging issue.",
+      "emails": [
+       "MSG-001",
+       "MSG-016",
+       "MSG-040",
+       "MSG-049",
+       "MSG-056"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "events",
+    "count_events",
+    "connections",
+    "events",
+    "read_emails",
+    "submit_answer"
+   ],
+   "input": 17347,
+   "cached": 0,
+   "output": 1633,
+   "seconds": 10.173,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "C04",
+   "repeat": 1,
+   "question": "If Selssen delivered only 450 lemon balm seeds a month, could we still fill Buyfon's standing order, and how much would be left over?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "Yes, Buyfon's standing order can still be filled if Selssen delivers 450 lemon balm seeds a month. Buyfon's standing order is for 4 kg of fresh lemon balm per month (MSG-031), and with a yield of 1 kg of fresh lemon balm per 100 seeds sown (MSG-018), 400 seeds are required to produce the 4 kg, leaving 50 seeds leftover.",
+    "steps": [
+     {
+      "finding": "Buyfon's standing order is for 4 kg of fresh lemon balm per month.",
+      "emails": [
+       "MSG-031"
+      ]
+     },
+     {
+      "finding": "The production yield for lemon balm is 1 kg of fresh lemon balm per 100 seeds sown.",
+      "emails": [
+       "MSG-018"
+      ]
+     },
+     {
+      "finding": "To meet the 4 kg standing order, 400 seeds must be sown (4 kg * 100 seeds/kg). If Selssen delivers 450 seeds, the requirement is met with 50 seeds remaining.",
+      "emails": [
+       "MSG-018",
+       "MSG-031"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "connections",
+    "connections",
+    "read_emails",
+    "read_emails",
+    "submit_answer"
+   ],
+   "input": 19226,
+   "cached": 2006,
+   "output": 1895,
+   "seconds": 11.025,
+   "error": null
+  },
+  {
+   "run": "roy-same-model",
+   "id": "C05",
+   "repeat": 1,
+   "question": "How much do we pay Selssen each month for the lemon balm seeds?",
+   "passedThen": null,
+   "answer": null,
+   "calls": [
+    "find",
+    "connections",
+    "connections",
+    "find",
+    "events",
+    "find",
+    "connections",
+    "find",
+    "connections",
+    "find",
+    "connections",
+    "count_events",
+    "read_emails",
+    "count_events",
+    "read_emails",
+    "find",
+    "connections",
+    "count_events",
+    "count_events",
+    "find",
+    "events",
+    "connections",
+    "connections"
+   ],
+   "input": 104297,
+   "cached": 29694,
+   "output": 3887,
+   "seconds": 40.077,
+   "error": "The agent stopped with no checked answer."
+  },
+  {
+   "run": "roy-same-model",
+   "id": "C06",
+   "repeat": 1,
+   "question": "Did the courier collect the Alder House sage at 3 pm on Tuesday?",
+   "passedThen": null,
+   "answer": {
+    "status": "answered",
+    "conclusion": "No, the courier did not collect the Alder House sage at 3 pm on Tuesday, March 31, 2020. Although the courier was expected at 3 pm, the sage remained on the loading bench after that time.",
+    "steps": [
+     {
+      "finding": "A pickup for the Alder House sage was scheduled for Tuesday, March 31, 2020.",
+      "emails": [
+       "MSG-067"
+      ]
+     },
+     {
+      "finding": "The sage was packed by 1:30 pm, but it was still on the loading bench after the expected 3 pm courier arrival time.",
+      "emails": [
+       "MSG-071"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": []
+   },
+   "calls": [
+    "find",
+    "events",
+    "connections",
+    "events",
+    "read_emails",
+    "submit_answer"
+   ],
+   "input": 13454,
+   "cached": 0,
+   "output": 871,
+   "seconds": 6.169,
+   "error": null
+  }
+ ]
+}

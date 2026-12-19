@@ -1,0 +1,60 @@
+{
+ "thread": "THR-037",
+ "key": "893064c6cb2f93f9051242a727cbff30db061750f84264b20e3704ac64fd3222",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-053",
+    "type": "quality_problem",
+    "complaint": "yes",
+    "summary": "Clem of millstoneatelier reports that the colour of the calendula varies between two bags.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Clem",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "millstoneatelier",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Michael",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "calendula",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "The colour of the calendula varies so much between these two bags that we can't get the batches to match.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1454,
+  "cached": 0,
+  "output": 666,
+  "reasoning": 0
+ },
+ "seconds": 2.42
+}

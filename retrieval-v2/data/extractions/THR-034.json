@@ -1,0 +1,60 @@
+{
+ "thread": "THR-034",
+ "key": "f00c2cba37c858804af3349f043d8faf995e1f9415f1d91a1bc779c36e7425ec",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-049",
+    "type": "packaging_problem",
+    "complaint": "yes",
+    "summary": "Lev reports that the bottom seam of the peppermint box gave way when lifted off the pallet.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Lev",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "thistledownworks",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Michael",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "peppermint",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Michael, the bottom seam of the peppermint box gave way when we lifted it off the pallet.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1479,
+  "cached": 0,
+  "output": 680,
+  "reasoning": 0
+ },
+ "seconds": 2.64
+}

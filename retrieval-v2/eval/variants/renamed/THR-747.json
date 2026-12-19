@@ -1,0 +1,145 @@
+{
+ "thread": "THR-747",
+ "key": "b27068ba930b83b212c5e2981d1929d4bf2b8d316339457580ffcc176c4f8bfa",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-768",
+    "type": "pickup_change_requested",
+    "complaint": "no",
+    "summary": "Lee of courier requests to move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Lee",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "courier",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Tomas",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [
+     "PU-842"
+    ],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "10:00",
+     "words": "10 am this week"
+    },
+    "cause": "I need the van back at the depot earlier than usual.",
+    "uncertainty": null,
+    "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?",
+    "context": []
+   },
+   {
+    "message_id": "MSG-769",
+    "type": "pickup_change_accepted",
+    "complaint": "no",
+    "summary": "Tomas of botanix agrees that 10 am works for Tuesday pickup.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Tomas",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Lee",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "courier",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "10:00",
+     "words": "10 am"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Yes, 10 am works for Tuesday pickup.",
+    "context": [
+     {
+      "message_id": "MSG-768",
+      "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?"
+     }
+    ]
+   },
+   {
+    "message_id": "MSG-770",
+    "type": "pickup_completed",
+    "complaint": "no",
+    "summary": "Lee of courier reports their van left Botanix at 10 am today.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Lee",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "courier",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Tomas",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": "10:00",
+     "words": "at 10 am today"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "our van left Botanix at 10 am today.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 2486,
+  "cached": 0,
+  "output": 2006,
+  "reasoning": 0
+ },
+ "seconds": 4.87
+}

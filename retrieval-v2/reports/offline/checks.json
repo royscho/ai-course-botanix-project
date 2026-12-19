@@ -1,0 +1,3230 @@
+{
+ "mode": "offline",
+ "note": "No model was asked. Scripts fix the order of the tool calls. Their results check the data, the tools and the answer checks. They say nothing about how well a model finds its way.",
+ "suites": [],
+ "extraction": {
+  "labels": 59,
+  "found": 57,
+  "missing": [
+   "MSG-002 supplies",
+   "MSG-064 offers_help"
+  ],
+  "wrongFields": [
+   "MSG-069#e1 reference",
+   "MSG-070#e1 reference",
+   "MSG-071#e1 reference",
+   "MSG-071#e2 reference"
+  ],
+  "extra": [
+   "MSG-002#c1 standing_order: botanix -> lemon balm",
+   "MSG-005#c1 standing_order: botanix -> lemon balm",
+   "MSG-032#c1 standing_order: buyfon -> lemon balm",
+   "MSG-047#c1 supplies: botanix -> lemon balm",
+   "MSG-058#c1 standing_order: buyfon -> lemon balm",
+   "MSG-061#c3 project_for: Centella project -> Shannel",
+   "MSG-067#c1 project_for: Alder House sage -> Alder House",
+   "MSG-067#c2 project_product: Alder House sage -> sage",
+   "MSG-067#c3 ready_on: Alder House sage -> 2020-03-31",
+   "MSG-071#e3 late_delivery: The Alder House box is still here."
+  ]
+ },
+ "reading": [
+  {
+   "data": "original",
+   "threads": 42,
+   "messages": 56,
+   "read": 56,
+   "claims": 19,
+   "events": 48,
+   "rejected": 1,
+   "nodes": 260,
+   "edges": 612,
+   "complaints": 30,
+   "conflicts": 2
+  },
+  {
+   "data": "quantities",
+   "threads": 42,
+   "messages": 56,
+   "read": 56,
+   "claims": 17,
+   "events": 48,
+   "rejected": 2,
+   "nodes": 258,
+   "edges": 597,
+   "complaints": 30,
+   "conflicts": 2
+  },
+  {
+   "data": "disputed",
+   "threads": 46,
+   "messages": 61,
+   "read": 61,
+   "claims": 23,
+   "events": 50,
+   "rejected": 1,
+   "nodes": 280,
+   "edges": 656,
+   "complaints": 30,
+   "conflicts": 4
+  },
+  {
+   "data": "renamed",
+   "threads": 7,
+   "messages": 14,
+   "read": 14,
+   "claims": 11,
+   "events": 11,
+   "rejected": 0,
+   "nodes": 67,
+   "edges": 173,
+   "complaints": 2,
+   "conflicts": 2
+  }
+ ],
+ "retrieval": [
+  {
+   "id": "A1",
+   "question": "Who is in charge of the Centella project for Shannel?",
+   "gold": [
+    "MSG-061"
+   ],
+   "graph": {
+    "sources": 2,
+    "gold": 1,
+    "found": 1,
+    "recall": 1,
+    "missing": [],
+    "extra": [],
+    "ids": [
+     "MSG-060",
+     "MSG-061"
+    ]
+   },
+   "keyword": {
+    "sources": 2,
+    "gold": 1,
+    "found": 1,
+    "recall": 1,
+    "missing": [],
+    "extra": [],
+    "ids": [
+     "MSG-060",
+     "MSG-061"
+    ]
+   },
+   "keyword10": {
+    "sources": 5,
+    "gold": 1,
+    "found": 1,
+    "recall": 1,
+    "missing": [],
+    "extra": [
+     "MSG-046"
+    ],
+    "ids": [
+     "MSG-046",
+     "MSG-060",
+     "MSG-061",
+     "MSG-063",
+     "MSG-065"
+    ]
+   },
+   "bm25": {
+    "sources": 2,
+    "gold": 1,
+    "found": 1,
+    "recall": 1,
+    "missing": [],
+    "extra": [],
+    "ids": [
+     "MSG-061",
+     "MSG-065"
+    ]
+   }
+  },
+  {
+   "id": "A2",
+   "question": "Why was the Sage delivery late?",
+   "gold": [
+    "MSG-066",
+    "MSG-067",
+    "MSG-068",
+    "MSG-069",
+    "MSG-070",
+    "MSG-071",
+    "MSG-072"
+   ],
+   "graph": {
+    "sources": 7,
+    "gold": 7,
+    "found": 7,
+    "recall": 1,
+    "missing": [],
+    "extra": [],
+    "ids": [
+     "MSG-066",
+     "MSG-067",
+     "MSG-068",
+     "MSG-069",
+     "MSG-070",
+     "MSG-071",
+     "MSG-072"
+    ]
+   },
+   "keyword": {
+    "sources": 7,
+    "gold": 7,
+    "found": 3,
+    "recall": 0.42857142857142855,
+    "missing": [
+     "MSG-068",
+     "MSG-069",
+     "MSG-070",
+     "MSG-072"
+    ],
+    "extra": [
+     "MSG-019",
+     "MSG-030",
+     "MSG-050",
+     "MSG-059"
+    ],
+    "ids": [
+     "MSG-019",
+     "MSG-030",
+     "MSG-050",
+     "MSG-059",
+     "MSG-066",
+     "MSG-067",
+     "MSG-071"
+    ]
+   },
+   "keyword10": {
+    "sources": 10,
+    "gold": 7,
+    "found": 4,
+    "recall": 0.5714285714285714,
+    "missing": [
+     "MSG-068",
+     "MSG-069",
+     "MSG-070"
+    ],
+    "extra": [
+     "MSG-002",
+     "MSG-019",
+     "MSG-029",
+     "MSG-030",
+     "MSG-050",
+     "MSG-059"
+    ],
+    "ids": [
+     "MSG-002",
+     "MSG-019",
+     "MSG-029",
+     "MSG-030",
+     "MSG-050",
+     "MSG-059",
+     "MSG-066",
+     "MSG-067",
+     "MSG-071",
+     "MSG-072"
+    ]
+   },
+   "bm25": {
+    "sources": 7,
+    "gold": 7,
+    "found": 4,
+    "recall": 0.5714285714285714,
+    "missing": [
+     "MSG-068",
+     "MSG-069",
+     "MSG-070"
+    ],
+    "extra": [
+     "MSG-030",
+     "MSG-050",
+     "MSG-059"
+    ],
+    "ids": [
+     "MSG-030",
+     "MSG-050",
+     "MSG-059",
+     "MSG-066",
+     "MSG-067",
+     "MSG-071",
+     "MSG-072"
+    ]
+   }
+  },
+  {
+   "id": "A3",
+   "question": "What do customers complain about most?",
+   "gold": [
+    "MSG-001",
+    "MSG-013",
+    "MSG-020",
+    "MSG-029",
+    "MSG-034",
+    "MSG-039",
+    "MSG-042",
+    "MSG-045",
+    "MSG-050",
+    "MSG-054",
+    "MSG-059"
+   ],
+   "graph": {
+    "sources": 30,
+    "gold": 11,
+    "found": 11,
+    "recall": 1,
+    "missing": [],
+    "extra": [],
+    "ids": [
+     "MSG-001",
+     "MSG-006",
+     "MSG-011",
+     "MSG-013",
+     "MSG-016",
+     "MSG-019",
+     "MSG-020",
+     "MSG-022",
+     "MSG-027",
+     "MSG-029",
+     "MSG-030",
+     "MSG-033",
+     "MSG-034",
+     "MSG-037",
+     "MSG-038",
+     "MSG-039",
+     "MSG-040",
+     "MSG-041",
+     "MSG-042",
+     "MSG-043",
+     "MSG-044",
+     "MSG-045",
+     "MSG-046",
+     "MSG-049",
+     "MSG-050",
+     "MSG-053",
+     "MSG-054",
+     "MSG-055",
+     "MSG-056",
+     "MSG-059"
+    ]
+   },
+   "keyword": {
+    "sources": 2,
+    "gold": 11,
+    "found": 1,
+    "recall": 0.09090909090909091,
+    "missing": [
+     "MSG-001",
+     "MSG-013",
+     "MSG-020",
+     "MSG-029",
+     "MSG-034",
+     "MSG-039",
+     "MSG-045",
+     "MSG-050",
+     "MSG-054",
+     "MSG-059"
+    ],
+    "extra": [],
+    "ids": [
+     "MSG-042",
+     "MSG-046"
+    ]
+   },
+   "keyword10": {
+    "sources": 2,
+    "gold": 11,
+    "found": 1,
+    "recall": 0.09090909090909091,
+    "missing": [
+     "MSG-001",
+     "MSG-013",
+     "MSG-020",
+     "MSG-029",
+     "MSG-034",
+     "MSG-039",
+     "MSG-045",
+     "MSG-050",
+     "MSG-054",
+     "MSG-059"
+    ],
+    "extra": [],
+    "ids": [
+     "MSG-042",
+     "MSG-046"
+    ]
+   },
+   "bm25": {
+    "sources": 2,
+    "gold": 11,
+    "found": 1,
+    "recall": 0.09090909090909091,
+    "missing": [
+     "MSG-001",
+     "MSG-013",
+     "MSG-020",
+     "MSG-029",
+     "MSG-034",
+     "MSG-039",
+     "MSG-045",
+     "MSG-050",
+     "MSG-054",
+     "MSG-059"
+    ],
+    "extra": [],
+    "ids": [
+     "MSG-042",
+     "MSG-046"
+    ]
+   }
+  },
+  {
+   "id": "A4",
+   "question": "How would losing Selssen as a supplier affect our sales to Buyfon?",
+   "gold": [
+    "MSG-002",
+    "MSG-018",
+    "MSG-031"
+   ],
+   "graph": {
+    "sources": 5,
+    "gold": 3,
+    "found": 3,
+    "recall": 1,
+    "missing": [],
+    "extra": [],
+    "ids": [
+     "MSG-002",
+     "MSG-017",
+     "MSG-018",
+     "MSG-031",
+     "MSG-032"
+    ]
+   },
+   "keyword": {
+    "sources": 5,
+    "gold": 3,
+    "found": 2,
+    "recall": 0.6666666666666666,
+    "missing": [
+     "MSG-018"
+    ],
+    "extra": [],
+    "ids": [
+     "MSG-002",
+     "MSG-031",
+     "MSG-032",
+     "MSG-047",
+     "MSG-048"
+    ]
+   },
+   "keyword10": {
+    "sources": 10,
+    "gold": 3,
+    "found": 2,
+    "recall": 0.6666666666666666,
+    "missing": [
+     "MSG-018"
+    ],
+    "extra": [],
+    "ids": [
+     "MSG-002",
+     "MSG-005",
+     "MSG-017",
+     "MSG-031",
+     "MSG-032",
+     "MSG-035",
+     "MSG-047",
+     "MSG-048",
+     "MSG-057",
+     "MSG-058"
+    ]
+   },
+   "bm25": {
+    "sources": 5,
+    "gold": 3,
+    "found": 1,
+    "recall": 0.3333333333333333,
+    "missing": [
+     "MSG-018",
+     "MSG-031"
+    ],
+    "extra": [],
+    "ids": [
+     "MSG-002",
+     "MSG-032",
+     "MSG-036",
+     "MSG-048",
+     "MSG-058"
+    ]
+   }
+  }
+ ],
+ "scripted": [
+  {
+   "id": "lead",
+   "rubric": "Q1",
+   "data": "original",
+   "question": "Who is in charge of the Centella project for Shannel?",
+   "answer": {
+    "question": "Who is in charge of the Centella project for Shannel?",
+    "status": "answered",
+    "conclusion": "Steph leads the Centella project for Shannel.",
+    "findings": [
+     {
+      "statement": "Steph leads the Centella project for Shannel.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-061",
+        "quote": "He's running the Centella project for Shannel",
+        "field": "body",
+        "start": 23
+       },
+       {
+        "message_id": "MSG-060",
+        "quote": "Centella",
+        "field": "body",
+        "start": 63
+       }
+      ],
+      "results": []
+     }
+    ],
+    "conflicts": [],
+    "missing": [],
+    "calculations": [],
+    "counts": [],
+    "coverage": {
+     "messages": 56,
+     "messages_read_by_graph": 56,
+     "messages_seen": 4,
+     "text_searches": 0,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": []
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "Centella project",
+        "Shannel"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [
+       "MSG-063"
+      ],
+      "preview": "Centella project: product:centella, person:ella/stonewing, project:centellaprojectforshannel; Shannel: organization:shannel, project:centellaprojectforshannel",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "project:centellaprojectforshannel"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 6,
+      "truncated": false,
+      "messages": [
+       "MSG-060",
+       "MSG-061",
+       "MSG-065"
+      ],
+      "preview": "2 project_for, 2 target_quantity, 1 leads, 1 ready_on",
+      "ms": 0
+     },
+     {
+      "step": 3,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "answered",
+       "conflicts": [],
+       "missing": [],
+       "conclusion": "Steph leads the Centella project for Shannel.",
+       "findings": [
+        {
+         "statement": "Steph leads the Centella project for Shannel.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-061",
+           "quote": "He's running the Centella project for Shannel"
+          },
+          {
+           "message_id": "MSG-060",
+           "quote": "Centella"
+          }
+         ],
+         "result_ids": []
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 3,
+     "tool_calls": 2,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  },
+  {
+   "id": "late-sage",
+   "rubric": "Q2",
+   "data": "original",
+   "question": "Why was the sage delivery late?",
+   "answer": {
+    "question": "Why was the sage delivery late?",
+    "status": "answered",
+    "conclusion": "The pickup PU-317 was moved to 12:00 and Michael agreed, but the board still showed 15:00. The sage was ready at 13:30, after the van had left at 12:00, and it arrived on Wednesday 1 April instead of Tuesday 31 March.",
+    "findings": [
+     {
+      "statement": "Delivery was promised for Tuesday 31 March.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-066",
+        "quote": "confirming we'll deliver the sage to Alder House tomorrow, Tuesday.",
+        "field": "body",
+        "start": 7
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The courier was booked with PU-317.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-067",
+        "quote": "The courier booking is PU-317. They’re expecting it that afternoon.",
+        "field": "body",
+        "start": 68
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The courier asked to move PU-317 to 12:00, and Michael agreed.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-068",
+        "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual.",
+        "field": "body",
+        "start": 12
+       },
+       {
+        "message_id": "MSG-069",
+        "quote": "Yes, noon works for Tuesday pickup. Thanks for letting me know.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-068",
+        "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week?",
+        "field": "body",
+        "start": 12
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The van left at 12:00.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-070",
+        "quote": "our van left Botanix at noon today.",
+        "field": "body",
+        "start": 9
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The sage was ready at 13:30, while the board still showed 15:00.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-071",
+        "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-071",
+        "quote": "Our board said the courier was coming at 3.",
+        "field": "body",
+        "start": 71
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "It arrived on Wednesday 1 April.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-072",
+        "quote": "the sage just arrived here at Alder House. What happened yesterday?",
+        "field": "body",
+        "start": 14
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The sage missed the van because it was prepared for the old time.",
+      "kind": "inference",
+      "evidence": [
+       {
+        "message_id": "MSG-070",
+        "quote": "our van left Botanix at noon today.",
+        "field": "body",
+        "start": 9
+       },
+       {
+        "message_id": "MSG-071",
+        "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-071",
+        "quote": "Our board said the courier was coming at 3.",
+        "field": "body",
+        "start": 71
+       }
+      ],
+      "results": []
+     }
+    ],
+    "conflicts": [
+     {
+      "description": "pickup change accepted at 12:00 on 2020-03-31: Michael of botanix agrees that noon works for Tuesday pickup. / schedule shown at 15:00 on 2020-03-31: The board said the courier was coming at 3.. MSG-069 is the agreement or the report itself. The other message only repeats what a board or list showed.",
+      "status": "first_hand",
+      "evidence": [
+       {
+        "message_id": "MSG-069",
+        "quote": "Yes, noon works for Tuesday pickup. Thanks for letting me know.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-068",
+        "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week?",
+        "field": "body",
+        "start": 12
+       },
+       {
+        "message_id": "MSG-071",
+        "quote": "Our board said the courier was coming at 3.",
+        "field": "body",
+        "start": 71
+       }
+      ]
+     },
+     {
+      "description": "pickup completed at 12:00 on 2020-03-31: Lee of courier reports their van left Botanix at noon today. / schedule shown at 15:00 on 2020-03-31: The board said the courier was coming at 3.. MSG-070 is the agreement or the report itself. The other message only repeats what a board or list showed.",
+      "status": "first_hand",
+      "evidence": [
+       {
+        "message_id": "MSG-070",
+        "quote": "our van left Botanix at noon today.",
+        "field": "body",
+        "start": 9
+       },
+       {
+        "message_id": "MSG-071",
+        "quote": "Our board said the courier was coming at 3.",
+        "field": "body",
+        "start": 71
+       }
+      ]
+     }
+    ],
+    "missing": [
+     "Who should have updated the board. No message says it."
+    ],
+    "calculations": [],
+    "counts": [],
+    "coverage": {
+     "messages": 56,
+     "messages_read_by_graph": 56,
+     "messages_seen": 7,
+     "text_searches": 0,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": [
+      "Finding 7: this is a conclusion from several messages. No message says it."
+     ]
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "sage"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "sage: product:sage, product:common sage, project:alderhousesageprojectforalderhouse",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "events",
+      "input": {
+       "products": [
+        "sage"
+       ],
+       "types": [
+        "delivery_promised",
+        "goods_ready",
+        "goods_received",
+        "late_delivery"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 3,
+      "truncated": false,
+      "messages": [
+       "MSG-066",
+       "MSG-071",
+       "MSG-072"
+      ],
+      "preview": "3 events: Anna of botanix confirmed delivery of the sage to Alder House for tomorrow, Tuesday. | Diego had the sage packed and on the loading bench by 1:30 this afternoon. | Jo of alderhouse reports that the sage just arrived.",
+      "ms": 0
+     },
+     {
+      "step": 3,
+      "tool": "events",
+      "input": {
+       "references": [
+        "PU-317"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 7,
+      "truncated": false,
+      "messages": [
+       "MSG-067",
+       "MSG-068",
+       "MSG-069",
+       "MSG-070",
+       "MSG-071"
+      ],
+      "preview": "7 events: Anna booked the courier PU-317 for Tuesday afternoon. | Lee of courier requests to move Tuesday pickup at Botanix booking PU-317 from 3 pm to noon. | Michael of botanix agrees that noon works for Tuesday pickup. | Lee of courier reports their van left Botanix at noon today. | Diego had the sage packed and on the loading bench by 1:30 this afternoon. | The board said the courier was coming at 3.",
+      "ms": 0
+     },
+     {
+      "step": 4,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "answered",
+       "conflicts": [],
+       "missing": [
+        "Who should have updated the board. No message says it."
+       ],
+       "conclusion": "The pickup PU-317 was moved to 12:00 and Michael agreed, but the board still showed 15:00. The sage was ready at 13:30, after the van had left at 12:00, and it arrived on Wednesday 1 April instead of Tuesday 31 March.",
+       "findings": [
+        {
+         "statement": "Delivery was promised for Tuesday 31 March.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-066",
+           "quote": "confirming we'll deliver the sage to Alder House tomorrow, Tuesday."
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The courier was booked with PU-317.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-067",
+           "quote": "The courier booking is PU-317. They’re expecting it that afternoon."
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The courier asked to move PU-317 to 12:00, and Michael agreed.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-068",
+           "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual."
+          },
+          {
+           "message_id": "MSG-069",
+           "quote": "Yes, noon works for Tuesday pickup. Thanks for letting me know."
+          },
+          {
+           "message_id": "MSG-068",
+           "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week?"
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The van left at 12:00.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-070",
+           "quote": "our van left Botanix at noon today."
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The sage was ready at 13:30, while the board still showed 15:00.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-071",
+           "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon."
+          },
+          {
+           "message_id": "MSG-071",
+           "quote": "Our board said the courier was coming at 3."
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "It arrived on Wednesday 1 April.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-072",
+           "quote": "the sage just arrived here at Alder House. What happened yesterday?"
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The sage missed the van because it was prepared for the old time.",
+         "kind": "inference",
+         "evidence": [
+          {
+           "message_id": "MSG-070",
+           "quote": "our van left Botanix at noon today."
+          },
+          {
+           "message_id": "MSG-071",
+           "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon."
+          },
+          {
+           "message_id": "MSG-071",
+           "quote": "Our board said the courier was coming at 3."
+          }
+         ],
+         "result_ids": []
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 4,
+     "tool_calls": 3,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  },
+  {
+   "id": "complaints",
+   "rubric": "Q3",
+   "data": "original",
+   "question": "What do customers complain about most?",
+   "answer": {
+    "question": "What do customers complain about most?",
+    "status": "answered",
+    "conclusion": "late delivery: 11 of 30 complaints. Then out of stock 8, packaging problem 4, quality problem 3, billing problem 2, unanswered request 2.",
+    "findings": [
+     {
+      "statement": "late delivery comes up in 11 complaints.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-001",
+        "quote": "Anna, I'm frustrated that the peppermint arrived this afternoon. You promised it before our Friday morning trial. We had to give the bench to someone else.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-013",
+        "quote": "We stayed open an extra hour for the basil you said would be here by four. The van finally turned up this morning. That's a wasted evening for my team, Michael.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-020",
+        "quote": "We booked someone to receive the lemon balm yesterday and it only turned up today.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-029",
+        "quote": "The basil arrived this morning, a day after we needed it. We ran the batch without it. A delivery the morning after production costs us real money.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-034",
+        "quote": "I booked our receiving crew for Wednesday and the delivery didn't arrive until today, Friday.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-039",
+        "quote": "The chamomile reached us at half past three, after the trial team had packed up. We'd agreed a morning delivery. I'm frustrated that we lost that session.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-042",
+        "quote": "Anna, your van missed the unloading slot we booked for the calendula and didn't get here until the afternoon.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-045",
+        "quote": "It arrived on Friday after our mixer was booked to someone else.",
+        "field": "body",
+        "start": 52
+       },
+       {
+        "message_id": "MSG-050",
+        "quote": "It arrived at four. An entire shift waiting for an agreed morning delivery is unacceptable.",
+        "field": "body",
+        "start": 68
+       },
+       {
+        "message_id": "MSG-054",
+        "quote": "Anna, our sample session ended at noon. The herbs you promised for setup got here at two. We're frustrated that we couldn't show them to the buyers.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-059",
+        "quote": "our receiving desk closed at noon as agreed and your driver came at two.",
+        "field": "body",
+        "start": 9
+       }
+      ],
+      "results": [
+       "agg-1.late_delivery"
+      ]
+     },
+     {
+      "statement": "out of stock comes up in 8 complaints.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-006",
+        "quote": "this is the second time I've opened our usual chamomile order and found you have none left",
+        "field": "body",
+        "start": 9
+       },
+       {
+        "message_id": "MSG-016",
+        "quote": "Anna, I'm disappointed to find peppermint sold out again. I went to place our regular order this morning and had to take the work elsewhere.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-022",
+        "quote": "Michael, I tried to order calendula for our next run. Your desk says every bag is spoken for.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-030",
+        "quote": "I'm unhappy that common sage is out of stock yet again.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-038",
+        "quote": "Anna, we had to drop the lemon balm from our new blend because you had no stock to sell us. That's a disappointing way to find out we can't run the recipe.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-041",
+        "quote": "We wanted to repeat our holy basil order today and were told the shelves are empty. This keeps interrupting our buying schedule.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-044",
+        "quote": "Anna, I called to reserve German chamomile and was told you had no stock at all. It's frustrating to start another buying round empty-handed.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-056",
+        "quote": "Anna, your team declined our whole peppermint line because there wasn't any left to sell.",
+        "field": "body",
+        "start": 0
+       }
+      ],
+      "results": [
+       "agg-1.out_of_stock"
+      ]
+     },
+     {
+      "statement": "packaging problem comes up in 4 complaints.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-011",
+        "quote": "There was a split down the seam of the calendula bag. Loose petals went everywhere when I opened the box.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-033",
+        "quote": "both cartons collapsed under the strapping",
+        "field": "body",
+        "start": 9
+       },
+       {
+        "message_id": "MSG-043",
+        "quote": "two tubs opened inside the carton on the journey here. The lids need securing properly. We're asking for a credit for the contents that spilled.",
+        "field": "body",
+        "start": 9
+       },
+       {
+        "message_id": "MSG-049",
+        "quote": "Michael, the bottom seam of the peppermint box gave way when we lifted it off the pallet.",
+        "field": "body",
+        "start": 0
+       }
+      ],
+      "results": [
+       "agg-1.packaging_problem"
+      ]
+     },
+     {
+      "statement": "quality problem comes up in 3 complaints.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-019",
+        "quote": "Michael, we opened the two sage bags side by side. One is mostly even leaves and the other is full of coarse stems. We can't use them interchangeably.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-040",
+        "quote": "Anna, the chopped peppermint in the new lot is much coarser than the sample we approved. My team has had to sieve the whole lot. Can you put this right?",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-053",
+        "quote": "The colour of the calendula varies so much between these two bags that we can't get the batches to match.",
+        "field": "body",
+        "start": 0
+       }
+      ],
+      "results": [
+       "agg-1.quality_problem"
+      ]
+     },
+     {
+      "statement": "billing problem comes up in 2 complaints.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-027",
+        "quote": "Anna, the rate on our January invoice is higher than the rate you confirmed in writing. I shouldn't have to dispute an agreed price.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-046",
+        "quote": "Anna, the same freight charge appears twice on our invoice. We're unhappy about the overcharge and will hold payment until you correct it.",
+        "field": "body",
+        "start": 0
+       }
+      ],
+      "results": [
+       "agg-1.billing_problem"
+      ]
+     },
+     {
+      "statement": "unanswered request comes up in 2 complaints.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-037",
+        "quote": "I wrote twice last week asking for the product sheet. Nobody has answered either message.",
+        "field": "body",
+        "start": 9
+       },
+       {
+        "message_id": "MSG-055",
+        "quote": "Michael, it has been a week since I asked for your pack sizes. The lack of a reply is holding up our review.",
+        "field": "body",
+        "start": 0
+       }
+      ],
+      "results": [
+       "agg-1.unanswered_request"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": [],
+    "calculations": [],
+    "counts": [
+     {
+      "id": "agg-1",
+      "metric": "count_incidents",
+      "group_by": "type",
+      "total": 30,
+      "groups": [
+       {
+        "name": "late_delivery",
+        "value": 11,
+        "messages": [
+         "MSG-001",
+         "MSG-013",
+         "MSG-020",
+         "MSG-029",
+         "MSG-034",
+         "MSG-039",
+         "MSG-042",
+         "MSG-045",
+         "MSG-050",
+         "MSG-054",
+         "MSG-059"
+        ]
+       },
+       {
+        "name": "out_of_stock",
+        "value": 8,
+        "messages": [
+         "MSG-006",
+         "MSG-016",
+         "MSG-022",
+         "MSG-030",
+         "MSG-038",
+         "MSG-041",
+         "MSG-044",
+         "MSG-056"
+        ]
+       },
+       {
+        "name": "packaging_problem",
+        "value": 4,
+        "messages": [
+         "MSG-011",
+         "MSG-033",
+         "MSG-043",
+         "MSG-049"
+        ]
+       },
+       {
+        "name": "quality_problem",
+        "value": 3,
+        "messages": [
+         "MSG-019",
+         "MSG-040",
+         "MSG-053"
+        ]
+       },
+       {
+        "name": "billing_problem",
+        "value": 2,
+        "messages": [
+         "MSG-027",
+         "MSG-046"
+        ]
+       },
+       {
+        "name": "unanswered_request",
+        "value": 2,
+        "messages": [
+         "MSG-037",
+         "MSG-055"
+        ]
+       }
+      ]
+     }
+    ],
+    "coverage": {
+     "messages": 56,
+     "messages_read_by_graph": 56,
+     "messages_seen": 30,
+     "text_searches": 0,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": []
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "aggregate",
+      "input": {
+       "metric": "count_incidents",
+       "group_by": "type",
+       "complaints": "only"
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 30,
+      "truncated": false,
+      "messages": [
+       "MSG-001",
+       "MSG-006",
+       "MSG-011",
+       "MSG-013",
+       "MSG-016",
+       "MSG-019",
+       "MSG-020",
+       "MSG-022",
+       "MSG-027",
+       "MSG-029",
+       "MSG-030",
+       "MSG-033",
+       "MSG-034",
+       "MSG-037",
+       "MSG-038",
+       "MSG-039",
+       "MSG-040",
+       "MSG-041",
+       "MSG-042",
+       "MSG-043",
+       "MSG-044",
+       "MSG-045",
+       "MSG-046",
+       "MSG-049",
+       "MSG-050",
+       "MSG-053",
+       "MSG-054",
+       "MSG-055",
+       "MSG-056",
+       "MSG-059"
+      ],
+      "preview": "agg-1: 30 in 6 groups: late_delivery 11, out_of_stock 8, packaging_problem 4, quality_problem 3, billing_problem 2, unanswered_request 2",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "answered",
+       "conflicts": [],
+       "missing": [],
+       "conclusion": "late delivery: 11 of 30 complaints. Then out of stock 8, packaging problem 4, quality problem 3, billing problem 2, unanswered request 2.",
+       "findings": [
+        {
+         "statement": "late delivery comes up in 11 complaints.",
+         "kind": "fact",
+         "evidence": [],
+         "result_ids": [
+          "agg-1.late_delivery"
+         ]
+        },
+        {
+         "statement": "out of stock comes up in 8 complaints.",
+         "kind": "fact",
+         "evidence": [],
+         "result_ids": [
+          "agg-1.out_of_stock"
+         ]
+        },
+        {
+         "statement": "packaging problem comes up in 4 complaints.",
+         "kind": "fact",
+         "evidence": [],
+         "result_ids": [
+          "agg-1.packaging_problem"
+         ]
+        },
+        {
+         "statement": "quality problem comes up in 3 complaints.",
+         "kind": "fact",
+         "evidence": [],
+         "result_ids": [
+          "agg-1.quality_problem"
+         ]
+        },
+        {
+         "statement": "billing problem comes up in 2 complaints.",
+         "kind": "fact",
+         "evidence": [],
+         "result_ids": [
+          "agg-1.billing_problem"
+         ]
+        },
+        {
+         "statement": "unanswered request comes up in 2 complaints.",
+         "kind": "fact",
+         "evidence": [],
+         "result_ids": [
+          "agg-1.unanswered_request"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 2,
+     "tool_calls": 1,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  },
+  {
+   "id": "supplier",
+   "rubric": "Q4",
+   "data": "original",
+   "question": "How would losing Selssen as a supplier affect our sales to Buyfon?",
+   "answer": {
+    "question": "How would losing Selssen as a supplier affect our sales to Buyfon?",
+    "status": "answered",
+    "conclusion": "It would put Buyfon's whole standing order of 4 kg of fresh lemon balm a month at risk, because Selssen is the only supplier of the seeds it is grown from.",
+    "findings": [
+     {
+      "statement": "Selssen is the only supplier of lemon balm seeds.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-002",
+        "quote": "Selssen is our only supplier for these seeds",
+        "field": "body",
+        "start": 57
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The seeds give about 6 kg a month by the planning figure, and Buyfon takes 4 kg of it.",
+      "kind": "computed",
+      "evidence": [
+       {
+        "message_id": "MSG-002",
+        "quote": "I'd like to keep a fixed delivery of 600 seeds each month",
+        "field": "body",
+        "start": 106
+       },
+       {
+        "message_id": "MSG-018",
+        "quote": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-017",
+        "quote": "lemon balm seeds",
+        "field": "body",
+        "start": 43
+       },
+       {
+        "message_id": "MSG-032",
+        "quote": "Please keep the same quantity for February.",
+        "field": "body",
+        "start": 45
+       },
+       {
+        "message_id": "MSG-031",
+        "quote": "4 kg of fresh lemon balm every month",
+        "field": "body",
+        "start": 82
+       }
+      ],
+      "results": [
+       "calc-1"
+      ]
+     },
+     {
+      "statement": "Without these seeds there is no new lemon balm to fill Buyfon's order.",
+      "kind": "inference",
+      "evidence": [
+       {
+        "message_id": "MSG-002",
+        "quote": "Selssen is our only supplier for these seeds",
+        "field": "body",
+        "start": 57
+       },
+       {
+        "message_id": "MSG-002",
+        "quote": "I'd like to keep a fixed delivery of 600 seeds each month",
+        "field": "body",
+        "start": 106
+       },
+       {
+        "message_id": "MSG-018",
+        "quote": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-017",
+        "quote": "lemon balm seeds",
+        "field": "body",
+        "start": 43
+       },
+       {
+        "message_id": "MSG-032",
+        "quote": "Please keep the same quantity for February.",
+        "field": "body",
+        "start": 45
+       },
+       {
+        "message_id": "MSG-031",
+        "quote": "4 kg of fresh lemon balm every month",
+        "field": "body",
+        "start": 82
+       }
+      ],
+      "results": [
+       "calc-1"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": [
+     "Seeds or plants in stock, how soon another supplier could step in, and what the order is worth."
+    ],
+    "calculations": [
+     {
+      "id": "calc-1",
+      "steps": [
+       {
+        "id": "harvest",
+        "expression": "600 seeds/month × 0.01 kg/seed = 6 kg/month",
+        "value": 6,
+        "unit": "kg/month"
+       },
+       {
+        "id": "left",
+        "expression": "6 kg/month - 4 kg/month = 2 kg/month",
+        "value": 2,
+        "unit": "kg/month"
+       }
+      ],
+      "notes": [
+       "Not a measured amount: MSG-018#c1 is a estimate, MSG-032#c1 is a request."
+      ],
+      "messages": [
+       "MSG-002",
+       "MSG-018",
+       "MSG-017",
+       "MSG-032",
+       "MSG-031"
+      ],
+      "result": {
+       "value": 2,
+       "unit": "kg/month",
+       "of": "lemon balm [fresh]",
+       "text": "2 kg/month",
+       "certainty": "estimate"
+      },
+      "operands": [
+       {
+        "ref": "MSG-002#c1",
+        "label": "Botanix standing order lemon balm (seeds)",
+        "value": 600,
+        "unit": "seeds/month",
+        "certainty": "stated",
+        "messages": [
+         "MSG-002"
+        ],
+        "quote": "I'd like to keep a fixed delivery of 600 seeds each month"
+       },
+       {
+        "ref": "MSG-018#c1",
+        "label": "lemon balm (seeds) yields lemon balm (fresh)",
+        "value": 0.01,
+        "unit": "kg/seed",
+        "certainty": "estimate",
+        "messages": [
+         "MSG-018",
+         "MSG-017"
+        ],
+        "quote": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown."
+       },
+       {
+        "ref": "MSG-032#c1",
+        "label": "Buyfon standing order lemon balm",
+        "value": 4,
+        "unit": "kg/month",
+        "certainty": "request",
+        "messages": [
+         "MSG-032",
+         "MSG-031"
+        ],
+        "quote": "Please keep the same quantity for February."
+       }
+      ]
+     }
+    ],
+    "counts": [],
+    "coverage": {
+     "messages": 56,
+     "messages_read_by_graph": 56,
+     "messages_seen": 9,
+     "text_searches": 0,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": [
+      "Finding 3: this is a conclusion from several messages. No message says it."
+     ]
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "Selssen",
+        "Buyfon"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "Selssen: organization:selssen; Buyfon: organization:buyfon",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "organization:selssen",
+        "organization:buyfon"
+       ],
+       "types": [
+        "sole_supplier_of",
+        "standing_order"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 4,
+      "truncated": false,
+      "messages": [
+       "MSG-002",
+       "MSG-031",
+       "MSG-032",
+       "MSG-057",
+       "MSG-058"
+      ],
+      "preview": "1 sole_supplier_of, 3 standing_order",
+      "ms": 0
+     },
+     {
+      "step": 3,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "product:lemon balm"
+       ],
+       "types": [
+        "yields",
+        "standing_order",
+        "supplies",
+        "sole_supplier_of"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 8,
+      "truncated": false,
+      "messages": [
+       "MSG-002",
+       "MSG-005",
+       "MSG-017",
+       "MSG-018",
+       "MSG-031",
+       "MSG-032",
+       "MSG-047",
+       "MSG-057",
+       "MSG-058"
+      ],
+      "preview": "5 standing_order, 1 yields, 1 sole_supplier_of, 1 supplies",
+      "ms": 0
+     },
+     {
+      "step": 4,
+      "tool": "calculate",
+      "input": {
+       "steps": [
+        {
+         "id": "harvest",
+         "op": "multiply",
+         "args": [
+          "MSG-002#c1",
+          "MSG-018#c1"
+         ]
+        },
+        {
+         "id": "left",
+         "op": "subtract",
+         "args": [
+          "harvest",
+          "MSG-032#c1"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "calc-1: 600 seeds/month × 0.01 kg/seed = 6 kg/month; 6 kg/month - 4 kg/month = 2 kg/month",
+      "ms": 0
+     },
+     {
+      "step": 5,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "answered",
+       "conflicts": [],
+       "missing": [
+        "Seeds or plants in stock, how soon another supplier could step in, and what the order is worth."
+       ],
+       "conclusion": "It would put Buyfon's whole standing order of 4 kg of fresh lemon balm a month at risk, because Selssen is the only supplier of the seeds it is grown from.",
+       "findings": [
+        {
+         "statement": "Selssen is the only supplier of lemon balm seeds.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-002",
+           "quote": "Selssen is our only supplier for these seeds"
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The seeds give about 6 kg a month by the planning figure, and Buyfon takes 4 kg of it.",
+         "kind": "computed",
+         "evidence": [],
+         "result_ids": [
+          "calc-1"
+         ]
+        },
+        {
+         "statement": "Without these seeds there is no new lemon balm to fill Buyfon's order.",
+         "kind": "inference",
+         "evidence": [
+          {
+           "message_id": "MSG-002",
+           "quote": "Selssen is our only supplier for these seeds"
+          }
+         ],
+         "result_ids": [
+          "calc-1"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 5,
+     "tool_calls": 4,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  },
+  {
+   "id": "left-lemon-balm-original",
+   "rubric": "Q7",
+   "data": "original",
+   "question": "How much lemon balm is left each month after Buyfon's order?",
+   "answer": {
+    "question": "How much lemon balm is left each month after Buyfon's order?",
+    "status": "answered",
+    "conclusion": "About 2 kg of lemon balm is left each month, by the planning figure: a harvest of about 6 kg minus Buyfon's 4 kg.",
+    "findings": [
+     {
+      "statement": "600 seeds/month × 0.01 kg/seed = 6 kg/month. 6 kg/month - 4 kg/month = 2 kg/month.",
+      "kind": "computed",
+      "evidence": [
+       {
+        "message_id": "MSG-002",
+        "quote": "I'd like to keep a fixed delivery of 600 seeds each month",
+        "field": "body",
+        "start": 106
+       },
+       {
+        "message_id": "MSG-018",
+        "quote": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-017",
+        "quote": "lemon balm seeds",
+        "field": "body",
+        "start": 43
+       },
+       {
+        "message_id": "MSG-032",
+        "quote": "Please keep the same quantity for February.",
+        "field": "body",
+        "start": 45
+       },
+       {
+        "message_id": "MSG-031",
+        "quote": "4 kg of fresh lemon balm every month",
+        "field": "body",
+        "start": 82
+       }
+      ],
+      "results": [
+       "calc-1"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": [
+     "The real harvest and the stock. The yield is a planning estimate."
+    ],
+    "calculations": [
+     {
+      "id": "calc-1",
+      "steps": [
+       {
+        "id": "harvest",
+        "expression": "600 seeds/month × 0.01 kg/seed = 6 kg/month",
+        "value": 6,
+        "unit": "kg/month"
+       },
+       {
+        "id": "left",
+        "expression": "6 kg/month - 4 kg/month = 2 kg/month",
+        "value": 2,
+        "unit": "kg/month"
+       }
+      ],
+      "notes": [
+       "Not a measured amount: MSG-018#c1 is a estimate, MSG-032#c1 is a request."
+      ],
+      "messages": [
+       "MSG-002",
+       "MSG-018",
+       "MSG-017",
+       "MSG-032",
+       "MSG-031"
+      ],
+      "result": {
+       "value": 2,
+       "unit": "kg/month",
+       "of": "lemon balm [fresh]",
+       "text": "2 kg/month",
+       "certainty": "estimate"
+      },
+      "operands": [
+       {
+        "ref": "MSG-002#c1",
+        "label": "Botanix standing order lemon balm (seeds)",
+        "value": 600,
+        "unit": "seeds/month",
+        "certainty": "stated",
+        "messages": [
+         "MSG-002"
+        ],
+        "quote": "I'd like to keep a fixed delivery of 600 seeds each month"
+       },
+       {
+        "ref": "MSG-018#c1",
+        "label": "lemon balm (seeds) yields lemon balm (fresh)",
+        "value": 0.01,
+        "unit": "kg/seed",
+        "certainty": "estimate",
+        "messages": [
+         "MSG-018",
+         "MSG-017"
+        ],
+        "quote": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown."
+       },
+       {
+        "ref": "MSG-032#c1",
+        "label": "Buyfon standing order lemon balm",
+        "value": 4,
+        "unit": "kg/month",
+        "certainty": "request",
+        "messages": [
+         "MSG-032",
+         "MSG-031"
+        ],
+        "quote": "Please keep the same quantity for February."
+       }
+      ]
+     }
+    ],
+    "counts": [],
+    "coverage": {
+     "messages": 56,
+     "messages_read_by_graph": 56,
+     "messages_seen": 9,
+     "text_searches": 0,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": []
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "lemon balm",
+        "Buyfon"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "lemon balm: product:lemon balm, product:lemon balm [fresh], product:lemon balm [seeds]; Buyfon: organization:buyfon",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "lemon balm"
+       ],
+       "types": [
+        "yields",
+        "standing_order",
+        "supplies",
+        "sole_supplier_of"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 8,
+      "truncated": false,
+      "messages": [
+       "MSG-002",
+       "MSG-005",
+       "MSG-017",
+       "MSG-018",
+       "MSG-031",
+       "MSG-032",
+       "MSG-047",
+       "MSG-057",
+       "MSG-058"
+      ],
+      "preview": "5 standing_order, 1 yields, 1 sole_supplier_of, 1 supplies",
+      "ms": 0
+     },
+     {
+      "step": 3,
+      "tool": "calculate",
+      "input": {
+       "steps": [
+        {
+         "id": "harvest",
+         "op": "multiply",
+         "args": [
+          "MSG-002#c1",
+          "MSG-018#c1"
+         ]
+        },
+        {
+         "id": "left",
+         "op": "subtract",
+         "args": [
+          "harvest",
+          "MSG-032#c1"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "calc-1: 600 seeds/month × 0.01 kg/seed = 6 kg/month; 6 kg/month - 4 kg/month = 2 kg/month",
+      "ms": 0
+     },
+     {
+      "step": 4,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "answered",
+       "conflicts": [],
+       "missing": [
+        "The real harvest and the stock. The yield is a planning estimate."
+       ],
+       "conclusion": "About 2 kg of lemon balm is left each month, by the planning figure: a harvest of about 6 kg minus Buyfon's 4 kg.",
+       "findings": [
+        {
+         "statement": "600 seeds/month × 0.01 kg/seed = 6 kg/month. 6 kg/month - 4 kg/month = 2 kg/month.",
+         "kind": "computed",
+         "evidence": [],
+         "result_ids": [
+          "calc-1"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 4,
+     "tool_calls": 3,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  },
+  {
+   "id": "left-lemon-balm-quantities",
+   "rubric": "C11",
+   "data": "quantities",
+   "question": "How much lemon balm is left each month after Buyfon's order?",
+   "answer": {
+    "question": "How much lemon balm is left each month after Buyfon's order?",
+    "status": "answered",
+    "conclusion": "About 7.5 kg of lemon balm is left each month, by the planning figure: a harvest of about 12 kg minus Buyfon's 4.5 kg.",
+    "findings": [
+     {
+      "statement": "800 seeds/month × 0.015 kg/seed = 12 kg/month. 12 kg/month - 4.5 kg/month = 7.5 kg/month.",
+      "kind": "computed",
+      "evidence": [
+       {
+        "message_id": "MSG-002",
+        "quote": "keep a fixed delivery of 800 seeds each month",
+        "field": "body",
+        "start": 118
+       },
+       {
+        "message_id": "MSG-018",
+        "quote": "Use 1.5 kg of saleable fresh lemon balm per 100 seeds sown. That's the planning yield from our recent runs, including the usual losses.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-017",
+        "quote": "lemon balm seeds",
+        "field": "body",
+        "start": 43
+       },
+       {
+        "message_id": "MSG-031",
+        "quote": "The delivery note is for your standing order of 4500 g of fresh lemon balm every month.",
+        "field": "body",
+        "start": 34
+       }
+      ],
+      "results": [
+       "calc-1"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": [
+     "The real harvest and the stock. The yield is a planning estimate."
+    ],
+    "calculations": [
+     {
+      "id": "calc-1",
+      "steps": [
+       {
+        "id": "harvest",
+        "expression": "800 seeds/month × 0.015 kg/seed = 12 kg/month",
+        "value": 12,
+        "unit": "kg/month"
+       },
+       {
+        "id": "left",
+        "expression": "12 kg/month - 4.5 kg/month = 7.5 kg/month",
+        "value": 7.5,
+        "unit": "kg/month"
+       }
+      ],
+      "notes": [
+       "Not a measured amount: MSG-018#c1 is a estimate."
+      ],
+      "messages": [
+       "MSG-002",
+       "MSG-018",
+       "MSG-017",
+       "MSG-031"
+      ],
+      "result": {
+       "value": 7.5,
+       "unit": "kg/month",
+       "of": "lemon balm [fresh]",
+       "text": "7.5 kg/month",
+       "certainty": "estimate"
+      },
+      "operands": [
+       {
+        "ref": "MSG-002#c2",
+        "label": "Botanix standing order lemon balm (seeds)",
+        "value": 800,
+        "unit": "seeds/month",
+        "certainty": "stated",
+        "messages": [
+         "MSG-002"
+        ],
+        "quote": "keep a fixed delivery of 800 seeds each month"
+       },
+       {
+        "ref": "MSG-018#c1",
+        "label": "lemon balm (seeds) yields lemon balm (fresh)",
+        "value": 0.015,
+        "unit": "kg/seed",
+        "certainty": "estimate",
+        "messages": [
+         "MSG-018",
+         "MSG-017"
+        ],
+        "quote": "Use 1.5 kg of saleable fresh lemon balm per 100 seeds sown. That's the planning yield from our recent runs, including the usual losses."
+       },
+       {
+        "ref": "MSG-031#c1",
+        "label": "Buyfon standing order lemon balm (fresh)",
+        "value": 4.5,
+        "unit": "kg/month",
+        "certainty": "stated",
+        "messages": [
+         "MSG-031"
+        ],
+        "quote": "The delivery note is for your standing order of 4500 g of fresh lemon balm every month."
+       }
+      ]
+     }
+    ],
+    "counts": [],
+    "coverage": {
+     "messages": 56,
+     "messages_read_by_graph": 56,
+     "messages_seen": 7,
+     "text_searches": 0,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": []
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "lemon balm",
+        "Buyfon"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "lemon balm: product:lemon balm, product:lemon balm [fresh], product:lemon balm [seeds]; Buyfon: organization:buyfon",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "lemon balm"
+       ],
+       "types": [
+        "yields",
+        "standing_order",
+        "supplies",
+        "sole_supplier_of"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 6,
+      "truncated": false,
+      "messages": [
+       "MSG-002",
+       "MSG-005",
+       "MSG-017",
+       "MSG-018",
+       "MSG-031",
+       "MSG-057",
+       "MSG-058"
+      ],
+      "preview": "1 yields, 1 sole_supplier_of, 4 standing_order",
+      "ms": 0
+     },
+     {
+      "step": 3,
+      "tool": "calculate",
+      "input": {
+       "steps": [
+        {
+         "id": "harvest",
+         "op": "multiply",
+         "args": [
+          "MSG-002#c2",
+          "MSG-018#c1"
+         ]
+        },
+        {
+         "id": "left",
+         "op": "subtract",
+         "args": [
+          "harvest",
+          "MSG-031#c1"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "calc-1: 800 seeds/month × 0.015 kg/seed = 12 kg/month; 12 kg/month - 4.5 kg/month = 7.5 kg/month",
+      "ms": 0
+     },
+     {
+      "step": 4,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "answered",
+       "conflicts": [],
+       "missing": [
+        "The real harvest and the stock. The yield is a planning estimate."
+       ],
+       "conclusion": "About 7.5 kg of lemon balm is left each month, by the planning figure: a harvest of about 12 kg minus Buyfon's 4.5 kg.",
+       "findings": [
+        {
+         "statement": "800 seeds/month × 0.015 kg/seed = 12 kg/month. 12 kg/month - 4.5 kg/month = 7.5 kg/month.",
+         "kind": "computed",
+         "evidence": [],
+         "result_ids": [
+          "calc-1"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 4,
+     "tool_calls": 3,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  },
+  {
+   "id": "left-lemon-balm-original-if",
+   "rubric": "C04",
+   "data": "original",
+   "question": "If Selssen delivered only 450 lemon balm seeds a month, how much would be left after Buyfon's order?",
+   "answer": {
+    "question": "If Selssen delivered only 450 lemon balm seeds a month, how much would be left after Buyfon's order?",
+    "status": "answered",
+    "conclusion": "About 0.5 kg of lemon balm is left each month, by the planning figure: a harvest of about 4.5 kg minus Buyfon's 4 kg.",
+    "findings": [
+     {
+      "statement": "450 seeds/month × 0.01 kg/seed = 4.5 kg/month. 4.5 kg/month - 4 kg/month = 0.5 kg/month.",
+      "kind": "computed",
+      "evidence": [
+       {
+        "message_id": "MSG-018",
+        "quote": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-017",
+        "quote": "lemon balm seeds",
+        "field": "body",
+        "start": 43
+       },
+       {
+        "message_id": "MSG-032",
+        "quote": "Please keep the same quantity for February.",
+        "field": "body",
+        "start": 45
+       },
+       {
+        "message_id": "MSG-031",
+        "quote": "4 kg of fresh lemon balm every month",
+        "field": "body",
+        "start": 82
+       }
+      ],
+      "results": [
+       "calc-1"
+      ]
+     }
+    ],
+    "conflicts": [],
+    "missing": [
+     "The real harvest and the stock. The yield is a planning estimate."
+    ],
+    "calculations": [
+     {
+      "id": "calc-1",
+      "steps": [
+       {
+        "id": "harvest",
+        "expression": "450 seeds/month × 0.01 kg/seed = 4.5 kg/month",
+        "value": 4.5,
+        "unit": "kg/month"
+       },
+       {
+        "id": "left",
+        "expression": "4.5 kg/month - 4 kg/month = 0.5 kg/month",
+        "value": 0.5,
+        "unit": "kg/month"
+       }
+      ],
+      "notes": [
+       "Uses a value from the question that no email states. Say so in the answer."
+      ],
+      "messages": [
+       "MSG-018",
+       "MSG-017",
+       "MSG-032",
+       "MSG-031"
+      ],
+      "result": {
+       "value": 0.5,
+       "unit": "kg/month",
+       "of": "lemon balm [fresh]",
+       "text": "0.5 kg/month",
+       "certainty": "assumption"
+      },
+      "operands": [
+       {
+        "ref": "given:450 seeds/month",
+        "label": "from the question",
+        "value": 450,
+        "unit": "seeds/month",
+        "certainty": "assumption",
+        "messages": [],
+        "quote": null
+       },
+       {
+        "ref": "MSG-018#c1",
+        "label": "lemon balm (seeds) yields lemon balm (fresh)",
+        "value": 0.01,
+        "unit": "kg/seed",
+        "certainty": "estimate",
+        "messages": [
+         "MSG-018",
+         "MSG-017"
+        ],
+        "quote": "Use 1 kg of saleable fresh lemon balm per 100 seeds sown."
+       },
+       {
+        "ref": "MSG-032#c1",
+        "label": "Buyfon standing order lemon balm",
+        "value": 4,
+        "unit": "kg/month",
+        "certainty": "request",
+        "messages": [
+         "MSG-032",
+         "MSG-031"
+        ],
+        "quote": "Please keep the same quantity for February."
+       }
+      ]
+     }
+    ],
+    "counts": [],
+    "coverage": {
+     "messages": 56,
+     "messages_read_by_graph": 56,
+     "messages_seen": 9,
+     "text_searches": 0,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": []
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "lemon balm",
+        "Buyfon"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "lemon balm: product:lemon balm, product:lemon balm [fresh], product:lemon balm [seeds]; Buyfon: organization:buyfon",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "lemon balm"
+       ],
+       "types": [
+        "yields",
+        "standing_order",
+        "supplies",
+        "sole_supplier_of"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 8,
+      "truncated": false,
+      "messages": [
+       "MSG-002",
+       "MSG-005",
+       "MSG-017",
+       "MSG-018",
+       "MSG-031",
+       "MSG-032",
+       "MSG-047",
+       "MSG-057",
+       "MSG-058"
+      ],
+      "preview": "5 standing_order, 1 yields, 1 sole_supplier_of, 1 supplies",
+      "ms": 0
+     },
+     {
+      "step": 3,
+      "tool": "calculate",
+      "input": {
+       "steps": [
+        {
+         "id": "harvest",
+         "op": "multiply",
+         "args": [
+          "given:450 seeds/month",
+          "MSG-018#c1"
+         ]
+        },
+        {
+         "id": "left",
+         "op": "subtract",
+         "args": [
+          "harvest",
+          "MSG-032#c1"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "calc-1: 450 seeds/month × 0.01 kg/seed = 4.5 kg/month; 4.5 kg/month - 4 kg/month = 0.5 kg/month",
+      "ms": 0
+     },
+     {
+      "step": 4,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "answered",
+       "conflicts": [],
+       "missing": [
+        "The real harvest and the stock. The yield is a planning estimate."
+       ],
+       "conclusion": "About 0.5 kg of lemon balm is left each month, by the planning figure: a harvest of about 4.5 kg minus Buyfon's 4 kg.",
+       "findings": [
+        {
+         "statement": "450 seeds/month × 0.01 kg/seed = 4.5 kg/month. 4.5 kg/month - 4 kg/month = 0.5 kg/month.",
+         "kind": "computed",
+         "evidence": [],
+         "result_ids": [
+          "calc-1"
+         ]
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 4,
+     "tool_calls": 3,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  },
+  {
+   "id": "late-thyme",
+   "rubric": "C16",
+   "data": "renamed",
+   "question": "Why was the thyme delivery late?",
+   "answer": {
+    "question": "Why was the thyme delivery late?",
+    "status": "answered",
+    "conclusion": "The pickup PU-842 was moved to 10:00 and Tomas agreed, but the board still showed 16:00. The thyme was ready at 14:15, after the van had left at 10:00, and it arrived on Wednesday 1 April instead of Tuesday 31 March.",
+    "findings": [
+     {
+      "statement": "Delivery was promised for Tuesday 31 March.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-766",
+        "quote": "confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday.",
+        "field": "body",
+        "start": 7
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The courier asked to move PU-842 to 10:00, and Tomas agreed.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-768",
+        "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?",
+        "field": "body",
+        "start": 10
+       },
+       {
+        "message_id": "MSG-769",
+        "quote": "Yes, 10 am works for Tuesday pickup.",
+        "field": "body",
+        "start": 0
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The van left at 10:00.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-770",
+        "quote": "our van left Botanix at 10 am today.",
+        "field": "body",
+        "start": 7
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The thyme was ready at 14:15, while the board still showed 16:00.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-771",
+        "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-767",
+        "quote": "Juniper Hall thyme",
+        "field": "body",
+        "start": 25
+       },
+       {
+        "message_id": "MSG-771",
+        "quote": "Our board said the courier was coming at 4.",
+        "field": "body",
+        "start": 72
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "It arrived on Wednesday 1 April.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-772",
+        "quote": "the thyme just arrived here at Juniper Hall.",
+        "field": "body",
+        "start": 14
+       }
+      ],
+      "results": []
+     },
+     {
+      "statement": "The thyme missed the van because it was prepared for the old time.",
+      "kind": "inference",
+      "evidence": [
+       {
+        "message_id": "MSG-770",
+        "quote": "our van left Botanix at 10 am today.",
+        "field": "body",
+        "start": 7
+       },
+       {
+        "message_id": "MSG-771",
+        "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-767",
+        "quote": "Juniper Hall thyme",
+        "field": "body",
+        "start": 25
+       },
+       {
+        "message_id": "MSG-771",
+        "quote": "Our board said the courier was coming at 4.",
+        "field": "body",
+        "start": 72
+       }
+      ],
+      "results": []
+     }
+    ],
+    "conflicts": [
+     {
+      "description": "pickup change accepted at 10:00 on 2020-03-31: Tomas of botanix agrees that 10 am works for Tuesday pickup. / schedule shown at 16:00 on 2020-03-31: The board said the courier was coming at 4.. MSG-769 is the agreement or the report itself. The other message only repeats what a board or list showed.",
+      "status": "first_hand",
+      "evidence": [
+       {
+        "message_id": "MSG-769",
+        "quote": "Yes, 10 am works for Tuesday pickup.",
+        "field": "body",
+        "start": 0
+       },
+       {
+        "message_id": "MSG-768",
+        "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?",
+        "field": "body",
+        "start": 10
+       },
+       {
+        "message_id": "MSG-771",
+        "quote": "Our board said the courier was coming at 4.",
+        "field": "body",
+        "start": 72
+       }
+      ]
+     },
+     {
+      "description": "pickup completed at 10:00 on 2020-03-31: Lee of courier reports their van left Botanix at 10 am today. / schedule shown at 16:00 on 2020-03-31: The board said the courier was coming at 4.. MSG-770 is the agreement or the report itself. The other message only repeats what a board or list showed.",
+      "status": "first_hand",
+      "evidence": [
+       {
+        "message_id": "MSG-770",
+        "quote": "our van left Botanix at 10 am today.",
+        "field": "body",
+        "start": 7
+       },
+       {
+        "message_id": "MSG-771",
+        "quote": "Our board said the courier was coming at 4.",
+        "field": "body",
+        "start": 72
+       }
+      ]
+     }
+    ],
+    "missing": [
+     "Who should have updated the board. No message says it."
+    ],
+    "calculations": [],
+    "counts": [],
+    "coverage": {
+     "messages": 14,
+     "messages_read_by_graph": 14,
+     "messages_seen": 7,
+     "text_searches": 0,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": [
+      "Finding 6: this is a conclusion from several messages. No message says it."
+     ]
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "thyme"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "thyme: product:thyme, project:juniperhallthymeprojectforjuniperhall",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "events",
+      "input": {
+       "products": [
+        "thyme"
+       ],
+       "types": [
+        "delivery_promised",
+        "goods_ready",
+        "goods_received",
+        "late_delivery"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 4,
+      "truncated": false,
+      "messages": [
+       "MSG-766",
+       "MSG-767",
+       "MSG-771",
+       "MSG-772"
+      ],
+      "preview": "4 events: Anna of botanix promised to deliver the thyme to Juniper Hall on Tuesday. | Wanda had the thyme packed and on the loading bench. | Jo of juniperhall reported that the thyme arrived today instead of yesterday. | The thyme arrived at Juniper Hall.",
+      "ms": 0
+     },
+     {
+      "step": 3,
+      "tool": "events",
+      "input": {
+       "references": [
+        "PU-842"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 6,
+      "truncated": false,
+      "messages": [
+       "MSG-767",
+       "MSG-768",
+       "MSG-769",
+       "MSG-770",
+       "MSG-771"
+      ],
+      "preview": "6 events: Lee of courier requests to move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week. | Tomas of botanix agrees that 10 am works for Tuesday pickup. | Lee of courier reports their van left Botanix at 10 am today. | Wanda had the thyme packed and on the loading bench. | The board said the courier was coming at 4. | The Juniper Hall box is still here.",
+      "ms": 0
+     },
+     {
+      "step": 4,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "answered",
+       "conflicts": [],
+       "missing": [
+        "Who should have updated the board. No message says it."
+       ],
+       "conclusion": "The pickup PU-842 was moved to 10:00 and Tomas agreed, but the board still showed 16:00. The thyme was ready at 14:15, after the van had left at 10:00, and it arrived on Wednesday 1 April instead of Tuesday 31 March.",
+       "findings": [
+        {
+         "statement": "Delivery was promised for Tuesday 31 March.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-766",
+           "quote": "confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday."
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The courier asked to move PU-842 to 10:00, and Tomas agreed.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-768",
+           "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?"
+          },
+          {
+           "message_id": "MSG-769",
+           "quote": "Yes, 10 am works for Tuesday pickup."
+          },
+          {
+           "message_id": "MSG-768",
+           "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?"
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The van left at 10:00.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-770",
+           "quote": "our van left Botanix at 10 am today."
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The thyme was ready at 14:15, while the board still showed 16:00.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-771",
+           "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon."
+          },
+          {
+           "message_id": "MSG-767",
+           "quote": "Juniper Hall thyme"
+          },
+          {
+           "message_id": "MSG-771",
+           "quote": "Our board said the courier was coming at 4."
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "It arrived on Wednesday 1 April.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-772",
+           "quote": "the thyme just arrived here at Juniper Hall."
+          }
+         ],
+         "result_ids": []
+        },
+        {
+         "statement": "The thyme missed the van because it was prepared for the old time.",
+         "kind": "inference",
+         "evidence": [
+          {
+           "message_id": "MSG-770",
+           "quote": "our van left Botanix at 10 am today."
+          },
+          {
+           "message_id": "MSG-771",
+           "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon."
+          },
+          {
+           "message_id": "MSG-767",
+           "quote": "Juniper Hall thyme"
+          },
+          {
+           "message_id": "MSG-771",
+           "quote": "Our board said the courier was coming at 4."
+          }
+         ],
+         "result_ids": []
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 4,
+     "tool_calls": 3,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  },
+  {
+   "id": "no-cause",
+   "rubric": "Q10",
+   "data": "original",
+   "question": "Why was Brindleworks' peppermint late?",
+   "answer": {
+    "question": "Why was Brindleworks' peppermint late?",
+    "status": "no_answer",
+    "conclusion": "The emails do not say why. Only the complaint is there.",
+    "findings": [
+     {
+      "statement": "Brindleworks complained about late peppermint.",
+      "kind": "fact",
+      "evidence": [
+       {
+        "message_id": "MSG-001",
+        "quote": "Anna, I'm frustrated that the peppermint arrived this afternoon. You promised it before our Friday morning trial. We had to give the bench to someone else.",
+        "field": "body",
+        "start": 0
+       }
+      ],
+      "results": []
+     }
+    ],
+    "conflicts": [],
+    "missing": [
+     "Any explanation of the delay."
+    ],
+    "calculations": [],
+    "counts": [],
+    "coverage": {
+     "messages": 56,
+     "messages_read_by_graph": 56,
+     "messages_seen": 7,
+     "text_searches": 1,
+     "cut_results": [],
+     "threads_not_in_graph": []
+    },
+    "checks": {
+     "passed": true,
+     "repairs": 0,
+     "problems": [],
+     "review": []
+    },
+    "trace": [
+     {
+      "step": 1,
+      "tool": "events",
+      "input": {
+       "participants": [
+        "Brindleworks"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 1,
+      "truncated": false,
+      "messages": [
+       "MSG-001"
+      ],
+      "preview": "1 events: Ines of brindleworks complains that the peppermint arrived this afternoon instead of before the Friday morning trial.",
+      "ms": 0
+     },
+     {
+      "step": 2,
+      "tool": "searchEmails",
+      "input": {
+       "query": "Brindleworks peppermint late reason"
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 7,
+      "truncated": false,
+      "messages": [
+       "MSG-001",
+       "MSG-016",
+       "MSG-040",
+       "MSG-049",
+       "MSG-050",
+       "MSG-056",
+       "MSG-059"
+      ],
+      "preview": "7 messages match, 7 shown: MSG-001, MSG-016, MSG-050, MSG-059, MSG-056, MSG-049, MSG-040",
+      "ms": 0
+     },
+     {
+      "step": 3,
+      "tool": "submitAnswer",
+      "input": {
+       "status": "no_answer",
+       "conflicts": [],
+       "missing": [
+        "Any explanation of the delay."
+       ],
+       "conclusion": "The emails do not say why. Only the complaint is there.",
+       "findings": [
+        {
+         "statement": "Brindleworks complained about late peppermint.",
+         "kind": "fact",
+         "evidence": [
+          {
+           "message_id": "MSG-001",
+           "quote": "Anna, I'm frustrated that the peppermint arrived this afternoon. You promised it before our Friday morning trial. We had to give the bench to someone else."
+          }
+         ],
+         "result_ids": []
+        }
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "accepted",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
+      "ms": 0
+     }
+    ],
+    "error": null,
+    "run": {
+     "model": "none (scripted)",
+     "mode": "scripted",
+     "steps": 3,
+     "tool_calls": 2,
+     "usage": {
+      "input": 0,
+      "cached": 0,
+      "output": 0,
+      "reasoning": 0
+     },
+     "seconds": 0
+    }
+   },
+   "correct": true,
+   "problems": [],
+   "repeatable": true
+  }
+ ],
+ "replay": {
+  "checked": 63,
+  "accepted": 63,
+  "differences": []
+ }
+}

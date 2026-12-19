@@ -1,0 +1,38 @@
+{
+ "thread": "THR-901",
+ "key": "b7f3bca0ac272b5024facc59261b62264c51d098bd6a88183eae90c5a09a646c",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-901",
+    "predicate": "ready_on",
+    "subject": {
+     "kind": "product",
+     "name": "Centella",
+     "form": null
+    },
+    "object": null,
+    "quantity": null,
+    "time": {
+     "date": "2020-04-27",
+     "clock": null,
+     "words": "on 27 April"
+    },
+    "certainty": "stated",
+    "detail": null,
+    "quote": "it will be ready on 27 April, not 20 April.",
+    "context": []
+   }
+  ],
+  "events": []
+ },
+ "usage": {
+  "input": 1298,
+  "cached": 0,
+  "output": 366,
+  "reasoning": 0
+ },
+ "seconds": 2.19
+}

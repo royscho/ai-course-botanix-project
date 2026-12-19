@@ -1,0 +1,58 @@
+{
+ "thread": "THR-039",
+ "key": "35d6afb3ffda7382638b8a55edc745766662a1e5cbe8956c3ea033cc54ce7d06",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-055",
+    "type": "unanswered_request",
+    "complaint": "yes",
+    "summary": "Ravi of reedwick complains about no answer from Michael of botanix regarding pack sizes.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Ravi",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "reedwick",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Michael",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-11",
+     "clock": null,
+     "words": "today"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Michael, it has been a week since I asked for your pack sizes. The lack of a reply is holding up our review.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1440,
+  "cached": 0,
+  "output": 658,
+  "reasoning": 0
+ },
+ "seconds": 2.47
+}

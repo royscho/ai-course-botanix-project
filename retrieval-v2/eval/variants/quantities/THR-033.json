@@ -1,0 +1,131 @@
+{
+ "thread": "THR-033",
+ "key": "b08a4bcd61dfa4461906cce6956c89084130f6194faf3a10116bc1182f959bd3",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-048",
+    "predicate": "standing_order",
+    "subject": {
+     "kind": "organization",
+     "name": "buyfon",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "fresh"
+    },
+    "quantity": {
+     "value": 4500,
+     "unit": "g",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "certainty": "request",
+    "detail": null,
+    "quote": "Same delivery point next month, please.",
+    "context": [
+     {
+      "message_id": "MSG-047",
+      "quote": "4500 g of fresh lemon balm"
+     }
+    ]
+   }
+  ],
+  "events": [
+   {
+    "message_id": "MSG-047",
+    "type": "goods_sent",
+    "complaint": "no",
+    "summary": "Gerald of botanix sent 4500 g of fresh lemon balm to Ellis of buyfon.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "buyfon",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "fresh"
+     }
+    ],
+    "references": [],
+    "quantity": {
+     "value": 4500,
+     "unit": "g",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-02-26",
+     "clock": null,
+     "words": "today"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Ellis, your usual 4500 g of fresh lemon balm left on the first round today.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-048",
+    "type": "goods_received",
+    "complaint": "no",
+    "summary": "Ellis of buyfon received February's 4500 g of fresh lemon balm.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "buyfon",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "fresh"
+     }
+    ],
+    "references": [],
+    "quantity": {
+     "value": 4500,
+     "unit": "g",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": null,
+     "clock": null,
+     "words": ""
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "It did. I've signed off February's 4500 g.",
+    "context": [
+     {
+      "message_id": "MSG-047",
+      "quote": "4500 g of fresh lemon balm"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 1923,
+  "cached": 0,
+  "output": 1502,
+  "reasoning": 0
+ },
+ "seconds": 4.14
+}

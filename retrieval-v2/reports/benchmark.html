@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanix V2 | Comparison</title>
+<link rel="stylesheet" href="reports.css">
+<style>
+#timing svg{display:block;width:100%;height:auto;min-width:560px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--sub);margin:8px 0}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+.case h3{margin-top:14px}
+</style>
+<a class="skip" href="#cases">Skip to the questions</a>
+<header id="top">
+<nav aria-label="Reports"><span>Botanix &nbsp; / &nbsp; GraphRAG V2</span>
+<a href="index.html">Dashboard</a>
+<a aria-current="page" href="benchmark.html">Comparison</a>
+<a href="graph.html">Graph explorer</a>
+<a href="investigation.html">Investigations</a></nav>
+<h1>Question by question, system by system</h1>
+<p>The same questions and the same scoring for every system. Where a system ran under other conditions, the label says so.</p>
+</header>
+<main>
+<section id="retrieval" style="margin-top:0">
+<h2>Do the required emails turn up?</h2>
+<p>Finding sources is not the same as answering. For the four questions of the assignment, this counts how many of the required messages each way of searching returns. Keyword search gets as many results as the graph, and then ten results.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="Sources found by each search"><table><thead><tr><th>Question</th><th class="number">Required</th><th class="number">Graph, scripted steps</th><th class="number">Graph, live agent</th><th class="number">Keywords, same number</th><th class="number">Keywords, first ten</th><th class="number">BM25, same number</th></tr></thead><tbody id="retrieval-rows"></tbody></table></div>
+<p class="note">Found of required, and in brackets the number of messages returned. The live column counts what the agent cited in the run that is compared with Roy's solution, and the worst answer where a question was asked more than once.</p>
+<div id="retrieval-details"></div>
+</section>
+<section id="timing">
+<h2>How long does an answer take?</h2>
+<p id="timing-note"></p>
+<div class="legend" id="timing-legend"></div>
+<div class="scroll" tabindex="0" role="region" aria-label="Chart of answer times"><svg id="chart" role="img" aria-label="Seconds for each answer by question. The table below has the same numbers."></svg></div>
+<details><summary>The same numbers as a table</summary><div class="scroll"><table><thead id="timing-head"></thead><tbody id="timing-rows"></tbody></table></div></details>
+</section>
+<section id="cases">
+<h2>Every question</h2>
+<div class="row"><label class="field">Search<input id="search" type="search" placeholder="Question or ID"></label>
+<div class="row" id="filters" role="group" aria-label="Filter" style="align-self:end"></div></div>
+<p class="note" id="count" role="status"></p>
+</section>
+<div id="list"></div>
+<footer>Original emails: <a href="../../retrieval/data/emails.json">retrieval/data/emails.json</a>. <a href="#top">Back to the top ↑</a></footer>
+</main>
+<script src="measurements.js"></script>
+<script src="evidence.js"></script>
+<script src="common.js"></script>
+<script>
+const M = measurements, A = evidence.answers;
+const order = Object.keys(modes);
+const runs = M.runs.filter(r => M.rows.some(a => a.run === r.id));
+const lastOf = (mode, suite) => runs.filter(r => r.mode === mode && M.rows.some(a => a.run === r.id && a.suite === suite)).at(-1)?.id;
+const label = row => row.system + ', ' + modes[row.mode][0].toLowerCase();
+
+// Retrieval for the four questions of the assignment.
+const live = M.about.headline;
+for(const r of M.retrieval){
+  const tr = $('retrieval-rows').insertRow();
+  const q = tr.insertCell();
+  q.className = 'question';
+  const id = M.cases.find(c => c.question === r.question)?.id;
+  link(q, r.question, '#' + id);
+  const answers = M.rows.filter(a => a.run === live && a.id === id && !a.outage);
+  const found = answers.map(a => ({found: r.gold.filter(g => a.cited.includes(g)).length, sources: a.cited.length})).sort((a, b) => a.found - b.found)[0];
+  const show = s => s ? s.found + '/' + r.gold.length + ' (' + s.sources + ')' : 'not run';
+  for(const value of [r.gold.length, show(r.graph), show(found), show(r.keyword), show(r.keyword10), show(r.bm25)]){
+    const td = tr.insertCell();
+    td.className = 'number';
+    td.textContent = value;
+  }
+  const details = el('details', $('retrieval-details'));
+  el('summary', details, r.id + ': which messages');
+  for(const [title, s] of [['Graph, scripted steps', r.graph], ['Keywords, same number', r.keyword], ['Keywords, first ten', r.keyword10], ['BM25, same number', r.bm25]]){
+    el('h3', details, title);
+    const p = el('p', details, 'Required and found: ');
+    chips(p, r.gold.filter(g => s.ids.includes(g)));
+    if(s.missing.length) chips(el('p', details, 'Required but not found: '), s.missing, 'missing');
+    if(s.extra.length) chips(el('p', details, 'Neither required nor context: '), s.extra, 'extra');
+  }
+}
+
+// Times. Dots, because a question has only a few answers and a mean would hide the slow one.
+const series = [['live', '#007a5c', 'V2, live'], ['same-model', '#b8690b', 'Roy, live with the same model'], ['historical', '#315f99', 'Roy, saved run with another model']]
+  .map(([mode, color, text]) => ({mode, color, text, run: mode === 'historical' ? 'roy-saved-final-graph-5' : mode === 'live' ? live : lastOf(mode, 'shared')})).filter(s => s.run);
+const timed = [...new Set(M.cases.filter(c => c.suite === 'shared').map(c => c.id))];
+const times = (run, id) => M.rows.filter(a => a.run === run && a.id === id && !a.outage && a.seconds !== null);
+const max = Math.max(10, ...series.flatMap(s => timed.flatMap(id => times(s.run, id).map(a => a.seconds))));
+const step = max > 60 ? 20 : max > 30 ? 10 : 5, limit = Math.ceil(max / step) * step;
+const lane = 11, left = 60, width = 940, gap = 14, height = timed.length * (series.length * lane + gap) + 40;
+$('chart').setAttribute('viewBox', '0 0 ' + width + ' ' + height);
+const x = s => left + (width - left - 30) * s / limit;
+for(let t = 0; t <= limit; t += step){
+  svg('line', {x1: x(t), x2: x(t), y1: 8, y2: height - 26, stroke: t ? '#e2eaef' : '#b7c7d1'}, $('chart'));
+  svg('text', {x: x(t), y: height - 8, 'text-anchor': 'middle', 'font-size': 13, fill: '#476076'}, $('chart'), t + (t === limit ? ' s' : ''));
+}
+timed.forEach((id, row) => {
+  const y = 16 + row * (series.length * lane + gap);
+  svg('text', {x: left - 14, y: y + (series.length * lane) / 2, 'text-anchor': 'end', 'font-size': 14, fill: '#102e44', 'font-weight': 600}, $('chart'), id);
+  series.forEach((s, i) => {
+    for(const a of times(s.run, id)){
+      const dot = svg('circle', {cx: x(a.seconds), cy: y + i * lane + lane / 2, r: 5, fill: s.color, stroke: 'white', 'stroke-width': 2, tabindex: 0, role: 'img', 'aria-label': s.text + ', ' + id + ', ' + secs(a.seconds)}, $('chart'));
+      hover(dot, [s.text, id + ' #' + a.repeat + ': ' + secs(a.seconds), num(a.input) + ' input tokens, ' + plural(a.calls, 'tool call')]);
+    }
+  });
+});
+for(const s of series){ const item = el('span', $('timing-legend')); el('i', item).style.background = s.color; item.append(s.text); }
+$('timing-note').textContent = series.length ? 'One dot for each answer to a shared question, in seconds. The services, models and measuring points differ between the series, except where the label says same model.' : 'No times were measured.';
+const head = $('timing-head').insertRow();
+for(const text of ['Question', ...series.map(s => s.text)]) el('th', head, text);
+for(const id of timed){
+  const tr = $('timing-rows').insertRow();
+  tr.insertCell().textContent = id;
+  for(const s of series) tr.insertCell().textContent = times(s.run, id).map(a => secs(a.seconds)).join(', ') || 'not asked';
+}
+
+// One card for each question.
+const shown = suite => runs.filter(r => r.mode !== 'historical' || /final-graph-5|new-questions|final-all-emails/.test(r.id)).filter(r => M.rows.some(a => a.run === r.id && a.suite === suite));
+const answersTo = c => shown(c.suite).sort((a, b) => order.indexOf(a.mode) - order.indexOf(b.mode)).map(r => [r, M.rows.filter(a => a.run === r.id && a.id === c.id)]).filter(([, list]) => list.length);
+const right = list => list.filter(a => a.correct && !a.outage).length, asked = list => list.filter(a => !a.outage).length;
+const state = c => {
+  const v2 = answersTo(c).find(([r]) => r.id === live)?.[1] ?? [];
+  const others = answersTo(c).filter(([r]) => r.mode === 'same-model').at(-1)?.[1] ?? [];
+  const rate = list => asked(list) ? right(list) / asked(list) : null;
+  return {v2: rate(v2), roy: rate(others)};
+};
+const filters = {All: () => true, 'V2 is wrong at least once': c => state(c).v2 !== null && state(c).v2 < 1, 'V2 better than Roy': c => state(c).roy !== null && state(c).v2 > state(c).roy, 'Roy better than V2': c => state(c).roy !== null && state(c).v2 < state(c).roy, 'Shared': c => c.suite === 'shared', 'Challenge': c => c.suite === 'challenge'};
+let filter = 'All';
+function card(c){
+  const section = el('section', $('list'), undefined, 'case');
+  section.id = c.id;
+  el('small', section, c.id + ' / ' + c.suite + (c.duplicate_of ? ' / same question as ' + c.duplicate_of : '') + (c.data === 'original' ? '' : ' / changed emails: ' + c.data));
+  auto(el('h2', section, c.question));
+  if(c.gold) auto(el('p', section, 'Expected: ' + c.gold));
+  const p = el('p', section, 'Required messages: ');
+  chips(p, c.required.map(x => x.join(' or ')), '', c.data === 'original');
+  const scroll = el('div', section, undefined, 'scroll');
+  scroll.tabIndex = 0;
+  scroll.setAttribute('role', 'region');
+  scroll.setAttribute('aria-label', 'Results for ' + c.id);
+  const table = el('table', scroll), tr = table.createTHead().insertRow();
+  for(const text of ['System', 'Correct', 'Sources', 'Missing', 'Extra', 'Time', 'Input tokens', 'What went wrong']) el('th', tr, text);
+  const body = table.createTBody();
+  const union = (list, key) => [...new Set(list.flatMap(a => a[key]))].sort();
+  for(const [run, list] of answersTo(c)){
+    const line = body.insertRow(), first = line.insertCell();
+    el('b', first, run.system + ' ');
+    modeTag(first, run.mode);
+    el('div', first, run.model, 'note');
+    if(run.title) el('div', first, run.title, 'note');
+    const result = line.insertCell(), usable = list.filter(a => !a.outage);
+    el('span', result, share(right(list), asked(list)), right(list) === asked(list) ? 'ok' : 'fail');
+    const links = el('div', result);
+    list.forEach((a, i) => { link(links, '#' + (i + 1), answerLink(a.key)).title = a.correct ? 'correct' : 'wrong'; links.append(' '); });
+    line.insertCell().textContent = usable.map(a => a.found + '/' + a.required).join(', ') || 'none';
+    chips(line.insertCell(), union(usable, 'missing'), 'missing', c.data === 'original');
+    chips(line.insertCell(), union(usable, 'extra'), 'extra', c.data === 'original');
+    line.insertCell().textContent = usable.some(a => a.seconds !== null) ? usable.map(a => secs(a.seconds)).join(', ') : 'not measured';
+    line.insertCell().textContent = usable.some(a => a.input !== null) ? usable.map(a => num(a.input)).join(', ') : 'not measured';
+    const why = [...new Set(list.flatMap(a => a.outage ? ['The model was not available: ' + a.error.split(/: You exceeded|\. /)[0]] : [...a.problems, ...(a.error ? [a.error] : [])]))];
+    line.insertCell().textContent = why.join('; ') || '–';
+  }
+  if(!body.rows.length) el('p', section, 'No system was asked this question yet.', 'note');
+  for(const [run, list] of answersTo(c)){
+    const a = list[0], details = el('details', section);
+    el('summary', details, 'Answer of ' + label(a) + ' (' + run.id + ', #1)');
+    auto(el('p', details, A[a.key].conclusion || a.error || 'No answer', 'answer' + (a.correct ? '' : ' wrong')));
+    link(details, 'Steps, quotes and calculations →', answerLink(a.key));
+  }
+}
+function render(){
+  const q = $('search').value.trim().toLowerCase(), hit = c => (c.id + ' ' + c.question).toLowerCase().includes(q);
+  $('filters').replaceChildren();
+  for(const [name, test] of Object.entries(filters)){
+    const b = el('button', $('filters'), name + ' · ' + M.cases.filter(c => hit(c) && test(c)).length);
+    b.setAttribute('aria-pressed', name === filter);
+    b.onclick = () => { filter = name; render(); [...$('filters').children].find(x => x.textContent.startsWith(name)).focus(); };
+  }
+  $('list').replaceChildren();
+  const list = M.cases.filter(c => hit(c) && filters[filter](c));
+  list.forEach(card);
+  $('count').textContent = 'Showing ' + list.length + ' of ' + M.cases.length + ' questions.';
+}
+$('search').oninput = render;
+render();
+const jump = () => document.getElementById(decodeURIComponent(location.hash.slice(1)))?.scrollIntoView();
+if(location.hash) jump();
+</script>
+</html>

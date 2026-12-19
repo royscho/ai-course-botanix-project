@@ -1,0 +1,48 @@
+{
+ "thread": "THR-012",
+ "key": "2837e2cf1b05a9417c371a1dd8d41b0333c423bbebbace441883fe143eff31f5",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-018",
+    "predicate": "yields",
+    "subject": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "seeds"
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "fresh"
+    },
+    "quantity": {
+     "value": 1.5,
+     "unit": "kg",
+     "per_value": 100,
+     "per_unit": "seeds"
+    },
+    "time": null,
+    "certainty": "estimate",
+    "detail": "planning yield from our recent runs, including the usual losses",
+    "quote": "Use 1.5 kg of saleable fresh lemon balm per 100 seeds sown. That's the planning yield from our recent runs, including the usual losses.",
+    "context": [
+     {
+      "message_id": "MSG-017",
+      "quote": "lemon balm seeds"
+     }
+    ]
+   }
+  ],
+  "events": []
+ },
+ "usage": {
+  "input": 1626,
+  "cached": 0,
+  "output": 558,
+  "reasoning": 0
+ },
+ "seconds": 2.22
+}

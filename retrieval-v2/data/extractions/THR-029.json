@@ -1,0 +1,49 @@
+{
+ "thread": "THR-029",
+ "key": "83a4b7115aaa0e10f40ce4b8375d5ec553cf74e1bd5fc9c511f106fc11efa172",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-043",
+    "type": "packaging_problem",
+    "complaint": "yes",
+    "summary": "Lia of indigofold reports that two tubs opened inside the carton on the journey.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "indigofold",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Lia",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": {
+     "value": 2,
+     "unit": "tubs",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "cause": null,
+    "uncertainty": "the specific product is not named",
+    "quote": "two tubs opened inside the carton on the journey here. The lids need securing properly. We're asking for a credit for the contents that spilled.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1376,
+  "cached": 0,
+  "output": 548,
+  "reasoning": 0
+ },
+ "seconds": 2.7
+}

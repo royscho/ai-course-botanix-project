@@ -1,0 +1,54 @@
+{
+ "thread": "THR-031",
+ "key": "d241928fd57d49a476ea296f739c924c056bce58422ac9085bab29553066be00",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-045",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "Aude of brookspire reports that holy basil arrived on Friday instead of Thursday afternoon, causing a mixer booking issue.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "brookspire",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "holy basil",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-02-21",
+     "clock": null,
+     "words": "Friday"
+    },
+    "cause": "mixer was booked to someone else",
+    "uncertainty": null,
+    "quote": "It arrived on Friday after our mixer was booked to someone else.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1399,
+  "cached": 0,
+  "output": 460,
+  "reasoning": 0
+ },
+ "seconds": 2.24
+}

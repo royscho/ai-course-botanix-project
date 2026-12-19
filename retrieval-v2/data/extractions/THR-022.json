@@ -1,0 +1,66 @@
+{
+ "thread": "THR-022",
+ "key": "9f25fc16e1110b3952c7e137b1c60d3243e62482eccc00cdef5ae808c5acbf40",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-036",
+    "type": "goods_received",
+    "complaint": "no",
+    "summary": "Botanix team signed for 600 lemon balm seeds at 09:40 this morning.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "selssen",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "seeds"
+     }
+    ],
+    "references": [
+     "S-127"
+    ],
+    "quantity": {
+     "value": 600,
+     "unit": "seeds",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-02-03",
+     "clock": "09:40",
+     "words": "at 09:40 this morning"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Your team signed for 600 lemon balm seeds at 09:40 this morning.",
+    "context": [
+     {
+      "message_id": "MSG-035",
+      "quote": "February's lemon balm seeds"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 1670,
+  "cached": 0,
+  "output": 778,
+  "reasoning": 0
+ },
+ "seconds": 2.62
+}

@@ -1,0 +1,48 @@
+{
+ "thread": "THR-023",
+ "key": "4f732cc58ae6f64af4eca78aae225a36417fa155ef89f3bfd93264722f461603",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-037",
+    "type": "unanswered_request",
+    "complaint": "yes",
+    "summary": "Ari of fenlight reports that nobody answered the two previous messages asking for the product sheet.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "fenlight",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": null,
+     "clock": null,
+     "words": "last week"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "I wrote twice last week asking for the product sheet. Nobody has answered either message.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1344,
+  "cached": 0,
+  "output": 490,
+  "reasoning": 0
+ },
+ "seconds": 2.25
+}

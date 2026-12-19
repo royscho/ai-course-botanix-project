@@ -1,0 +1,50 @@
+{
+ "thread": "THR-004",
+ "key": "5661f64448053f0555bc8002fd22be2d2c01283392433e5a0136965395e4a64d",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-006",
+    "type": "out_of_stock",
+    "complaint": "yes",
+    "summary": "Theo of rivermillblends reports that the usual chamomile order has no stock left for the second time.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "rivermillblends",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "chamomile",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "this is the second time I've opened our usual chamomile order and found you have none left",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1378,
+  "cached": 0,
+  "output": 522,
+  "reasoning": 0
+ },
+ "seconds": 2.68
+}

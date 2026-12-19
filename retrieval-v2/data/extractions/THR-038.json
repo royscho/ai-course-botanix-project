@@ -1,0 +1,58 @@
+{
+ "thread": "THR-038",
+ "key": "23534ac0f5fc8900559bb489c4007e598a6fd3d6e7d54ae992cdc24e839d653f",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-054",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "Ella of stonewing reports that herbs promised by Anna of botanix arrived late and could not be shown to buyers.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "stonewing",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Ella",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Anna",
+      "form": null
+     }
+    ],
+    "products": [],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-06",
+     "clock": "14:00",
+     "words": "at two"
+    },
+    "cause": null,
+    "uncertainty": "the product is not named",
+    "quote": "Anna, our sample session ended at noon. The herbs you promised for setup got here at two. We're frustrated that we couldn't show them to the buyers.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1452,
+  "cached": 0,
+  "output": 692,
+  "reasoning": 0
+ },
+ "seconds": 2.62
+}

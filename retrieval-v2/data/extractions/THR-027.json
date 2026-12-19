@@ -1,0 +1,54 @@
+{
+ "thread": "THR-027",
+ "key": "af3ab40c32a7e79a613f4aa2e103de1d72775bfaef23b422675ccbf110b34b10",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-041",
+    "type": "out_of_stock",
+    "complaint": "yes",
+    "summary": "Ruth of birchloom reports that the shelves are empty of holy basil.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "birchloom",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "holy basil",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-02-12",
+     "clock": null,
+     "words": "today"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "We wanted to repeat our holy basil order today and were told the shelves are empty. This keeps interrupting our buying schedule.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1402,
+  "cached": 0,
+  "output": 598,
+  "reasoning": 0
+ },
+ "seconds": 2.32
+}

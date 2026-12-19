@@ -1,0 +1,257 @@
+{
+ "reviewer": "Claude, the assistant that wrote V2",
+ "method": "Every accepted live answer of V2 and of Roy's solution with the same model was read next to the original emails. A claim is listed when the emails do not say it and it does not follow from them. The reviewer is not independent and no person has checked the list.",
+ "answers": {
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q1/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q3/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q2/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q5/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q6/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q4/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q7/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q8/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q9/1": {
+   "unsupported": [
+    "It says these contacts \"regularly communicate\" with Michael. Most customers wrote to him once."
+   ]
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/N2/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/N1/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/Q10/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/challenge/C01/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/challenge/C02/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/shared/N3/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/challenge/C03/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/challenge/C04/1": {
+   "unsupported": []
+  },
+  "20261219-1423-gemini-3.5-flash-lite-all/challenge/C06/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q1/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q2/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q5/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q3/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q6/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q4/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q8/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q9/1": {
+   "unsupported": [
+    "It calls Michael \"the primary contact\" for five customers. The emails only show that they wrote to him."
+   ]
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q7/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/Q10/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/N1/1": {
+   "unsupported": [
+    "It calls Diego \"warehouse staff\". No email says what his job is."
+   ]
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C01/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/N2/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C02/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C03/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C04/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/shared/N3/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C05/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C06/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C08/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C09/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C07/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C11/1": {
+   "unsupported": [
+    "One finding says Botanix supplies 800 seeds each month. Selssen supplies them to Botanix. The conclusion is right."
+   ]
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C13/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C15/1": {
+   "unsupported": [
+    "It calls Michael \"the Botanix manager\". No email says that."
+   ]
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C12/1": {
+   "unsupported": [],
+   "note": "The date is in an email, but a later email corrects it. This is a wrong answer, not an unsupported claim."
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C14/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C16/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C17/1": {
+   "unsupported": []
+  },
+  "20261219-1449-gemini-3.1-flash-lite-all/challenge/C18/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q3/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q2/1": {
+   "unsupported": [],
+   "note": "It is marked as a fact that the wrong time on the board led to the delay. This follows from the messages but none of them says it."
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q7/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q10/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/N3/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/challenge/C12/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/challenge/C10/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/challenge/C15/1": {
+   "unsupported": [
+    "It says the sage stayed at Botanix until the next day. The emails only show that it was still there at 15:10 and arrived the next morning."
+   ]
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/challenge/C16/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q5/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q1/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q6/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q4/1": {
+   "unsupported": []
+  },
+  "20261219-1528-gemini-3.1-flash-lite-all/shared/Q8/1": {
+   "unsupported": []
+  },
+  "20261219-1540-gemini-3-flash-preview-shared/shared/Q4/1": {
+   "unsupported": []
+  },
+  "roy-same-model/shared/Q2/1": {
+   "unsupported": [
+    "It says Diego was not informed of the change. The emails only show that the board still said 3."
+   ]
+  },
+  "roy-same-model/shared/Q3/1": {
+   "unsupported": []
+  },
+  "roy-same-model/shared/Q4/1": {
+   "unsupported": []
+  },
+  "roy-same-model/shared/Q5/1": {
+   "unsupported": []
+  },
+  "roy-same-model/shared/Q6/1": {
+   "unsupported": []
+  },
+  "roy-same-model/shared/Q7/1": {
+   "unsupported": []
+  },
+  "roy-same-model/shared/Q8/1": {
+   "unsupported": []
+  },
+  "roy-same-model/shared/Q9/1": {
+   "unsupported": [
+    "It says many of these contacts have active or unresolved business. The emails do not say what was solved later."
+   ]
+  },
+  "roy-same-model/shared/N2/1": {
+   "unsupported": []
+  },
+  "roy-same-model/challenge/C01/1": {
+   "unsupported": []
+  },
+  "roy-same-model/challenge/C02/1": {
+   "unsupported": [
+    "It lists Claybrook with a billing problem. That message is about a late delivery and the cost of a second dock slot."
+   ]
+  },
+  "roy-same-model/challenge/C03/1": {
+   "unsupported": []
+  },
+  "roy-same-model/challenge/C04/1": {
+   "unsupported": []
+  },
+  "roy-same-model/challenge/C06/1": {
+   "unsupported": []
+  }
+ }
+}

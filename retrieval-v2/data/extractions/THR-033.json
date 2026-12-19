@@ -1,0 +1,156 @@
+{
+ "thread": "THR-033",
+ "key": "6b672f005116d73397b2abe744eadfd1af1bfccd5399e1ba4a9466544b38d5bd",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-047",
+    "predicate": "supplies",
+    "subject": {
+     "kind": "organization",
+     "name": "botanix",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "fresh"
+    },
+    "quantity": {
+     "value": 4,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "your usual 4 kg of fresh lemon balm",
+    "context": []
+   },
+   {
+    "message_id": "MSG-048",
+    "predicate": "standing_order",
+    "subject": {
+     "kind": "organization",
+     "name": "buyfon",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "lemon balm",
+     "form": "fresh"
+    },
+    "quantity": {
+     "value": 4,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "certainty": "request",
+    "detail": "Same delivery point next month",
+    "quote": "Same delivery point next month, please.",
+    "context": [
+     {
+      "message_id": "MSG-047",
+      "quote": "4 kg of fresh lemon balm"
+     }
+    ]
+   }
+  ],
+  "events": [
+   {
+    "message_id": "MSG-047",
+    "type": "goods_sent",
+    "complaint": "no",
+    "summary": "Gerald of botanix sent 4 kg of fresh lemon balm to Ellis of buyfon.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "buyfon",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "fresh"
+     }
+    ],
+    "references": [],
+    "quantity": {
+     "value": 4,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-02-26",
+     "clock": null,
+     "words": "today"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "your usual 4 kg of fresh lemon balm left on the first round today.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-048",
+    "type": "goods_received",
+    "complaint": "no",
+    "summary": "Ellis of buyfon received February's 4 kg of fresh lemon balm.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "buyfon",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "lemon balm",
+      "form": "fresh"
+     }
+    ],
+    "references": [],
+    "quantity": {
+     "value": 4,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": {
+     "date": "2020-02-26",
+     "clock": null,
+     "words": "It did"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "It did. I've signed off February's 4 kg.",
+    "context": [
+     {
+      "message_id": "MSG-047",
+      "quote": "4 kg of fresh lemon balm"
+     }
+    ]
+   }
+  ]
+ },
+ "usage": {
+  "input": 2309,
+  "cached": 0,
+  "output": 2072,
+  "reasoning": 0
+ },
+ "seconds": 4.74
+}

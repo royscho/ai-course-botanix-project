@@ -1,0 +1,89 @@
+--- a/retrieval/agent/agent.ts
++++ b/retrieval/agent/agent.ts
+@@ -1,10 +1,35 @@
++import { appendFileSync, existsSync, readFileSync, writeFileSync } from "node:fs";
++import { setTimeout as sleep } from "node:timers/promises";
++import { createGoogleGenerativeAI } from "@ai-sdk/google";
+ import { defineAgent } from "eve";
+-import { chatgpt } from "eve/models/openai";
++
++// Only for the comparison: the same model, pace and retries as V2. Instructions, tools, limits and reasoning are unchanged.
++const slot = process.env.MATCHED_SLOT!;
++const log = process.env.MATCHED_LOG!;
++const paced: typeof fetch = async (input, init) => {
++  for (let retries = 0; ; retries++) {
++    const now = Date.now();
++    const at = Math.max(now, existsSync(slot) ? Number(readFileSync(slot, "utf8")) : 0);
++    writeFileSync(slot, String(at + 60_000 / 12));
++    if (at > now) await sleep(at - now);
++    const started = Date.now();
++    const response = await fetch(input, init);
++    const busy = response.status === 429 || response.status >= 500;
++    const text = busy ? await response.clone().text() : "";
++    const daily = /per ?day/i.test(text);
++    const delay = busy && !daily && retries < 4 ? Math.max(Math.min(2000 * 2 ** retries, 30_000), Number(/"retryDelay":\s*"([\d.]+)s"/.exec(text)?.[1] ?? 0) * 1000 + 500) : 0;
++    appendFileSync(log, `${JSON.stringify({ at: new Date(started).toISOString(), waited: started - now + delay + (busy && delay ? Date.now() - started : 0), status: response.status, daily })}\n`);
++    if (!delay) return response;
++    await sleep(delay);
++  }
++};
++const google = createGoogleGenerativeAI({ apiKey: process.env.GEMINI_API_KEY!, fetch: paced });
+
+ export default defineAgent({
+   // Only the files in tools/: no shell, no files, no web.
+   defaultTools: false,
+-  model: chatgpt("gpt-6-luna-fast"),
++  model: google(process.env.MATCHED_MODEL!),
++  modelContextWindowTokens: 1_000_000,
+   reasoning: "high",
+   // Counts cached tokens too, and stops an agent that keeps searching.
+   limits: { sessionUsage: ({ window }) => window.inputTokens >= 100_000 },
+--- a/retrieval/package.json
++++ b/retrieval/package.json
+@@ -16,6 +16,7 @@
+     "typecheck": "tsc"
+   },
+   "dependencies": {
++    "@ai-sdk/google": "4.0.102",
+     "ai": "7.0.148",
+     "eve": "0.88.0",
+     "zod": "4.5.4"
+--- /dev/null
++++ b/retrieval/src/matched.ts
+@@ -0,0 +1,36 @@
++import { appendFileSync, existsSync, readFileSync, rmSync } from "node:fs";
++import { rm } from "node:fs/promises";
++import { ask, copyAgent } from "./ask.ts";
++import { loadInput } from "./large.ts";
++
++// node src/matched.ts <suites folder> <results.jsonl> [ids]   one question at a time, every answer saved at once
++const [suites, file, only] = process.argv.slice(2) as [string, string, string?];
++const read = (name: string) => JSON.parse(readFileSync(`${suites}/${name}.json`, "utf8")) as { id: string; question: string; data?: string }[];
++const questions = ["roy-main", "roy-new", "challenge"].flatMap(read).filter(({ id, data = "original" }) => data === "original" && (!only || only.split(",").includes(id)));
++const log = process.env.MATCHED_LOG!;
++const done = new Set(existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)).filter((row) => !row.outage).map((row) => row.id) : []);
++// The daily quota is shared with V2. No new question is started after this many requests.
++const budget = Number(process.env.MATCHED_BUDGET ?? Infinity);
++let used = 0;
++for (const { id, question } of questions.filter(({ id }) => !done.has(id))) {
++  if (used >= budget) { console.log(`Budget of ${budget} requests reached before ${id}.`); break; }
++  const root = await copyAgent(await loadInput());
++  rmSync(log, { force: true });
++  let row: any;
++  try {
++    [row] = await ask([question], { root });
++  } catch (error) {
++    row = { question, answer: null, calls: [], inputTokens: 0, cachedTokens: 0, outputTokens: 0, seconds: 0, error: (error as Error).message.slice(0, 1500) };
++  } finally {
++    await rm(root, { recursive: true, force: true });
++  }
++  const requests = existsSync(log) ? readFileSync(log, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line)) : [];
++  const waited = requests.reduce((sum, item) => sum + item.waited, 0) / 1000;
++  used += requests.length;
++  const last = requests.at(-1);
++  const outage = row.answer === null && (!last || last.status !== 200);
++  const error = row.error && outage && last ? `quota or outage, HTTP ${last.status}: ${row.error}` : row.error;
++  appendFileSync(file, `${JSON.stringify({ id, ...row, error, seconds: Math.round((row.seconds - waited) * 1000) / 1000, waited, requests: requests.length, outage })}\n`);
++  console.log(`${id}: ${row.answer ? row.answer.status : `no answer, ${String(error).slice(0, 300)}`} (${requests.length} requests, ${row.inputTokens} tokens in, ${Math.round(row.seconds - waited)} s + ${Math.round(waited)} s waiting)`);
++  if (last?.daily) { console.log("The daily quota is used up."); break; }
++}

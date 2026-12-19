@@ -1,0 +1,17 @@
+{
+ "thread": "THR-744",
+ "key": "ad60ac7781735dac473c96df993664b795f8eeb9a431f55a01ada21d3e7c7dd1",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": []
+ },
+ "usage": {
+  "input": 1382,
+  "cached": 0,
+  "output": 30,
+  "reasoning": 0
+ },
+ "seconds": 2
+}

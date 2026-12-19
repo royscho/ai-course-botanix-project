@@ -1,0 +1,145 @@
+{
+ "id": "20261219-1528-gemini-3.1-flash-lite-all",
+ "kind": "live",
+ "note": "Third recorded run, after more general fixes found in the second one. The ten questions that failed there were asked first, then the others until the daily quota ended. No question in it was new to the agent.",
+ "started": "2026-12-19T15:28:09.222Z",
+ "finished": "2026-12-19T15:40:41.776Z",
+ "commit": "95bb1ece2f58",
+ "code": "603ec907d9bba380",
+ "node": "v24.16.0",
+ "model": {
+  "provider": "gemini",
+  "name": "gemini-3.1-flash-lite",
+  "reasoning": "medium",
+  "temperature": 0,
+  "requests_per_minute": 12,
+  "parallel": 3,
+  "timeout_ms": 60000
+ },
+ "limits": {
+  "steps": 18,
+  "toolCalls": 30,
+  "inputTokens": 250000,
+  "seconds": 240,
+  "repairs": 3,
+  "idleCalls": 4,
+  "resultChars": 24000
+ },
+ "extraction": "2.1",
+ "suites": {
+  "shared": {
+   "cases": [
+    "Q1",
+    "Q2",
+    "Q3",
+    "Q4",
+    "Q5",
+    "Q6",
+    "Q7",
+    "Q8",
+    "Q9",
+    "Q10",
+    "N1",
+    "N2",
+    "N3"
+   ],
+   "repeats": 1
+  },
+  "challenge": {
+   "cases": [
+    "C01",
+    "C02",
+    "C03",
+    "C04",
+    "C05",
+    "C06",
+    "C07",
+    "C08",
+    "C09",
+    "C10",
+    "C11",
+    "C12",
+    "C13",
+    "C14",
+    "C15",
+    "C16",
+    "C17",
+    "C18"
+   ],
+   "repeats": 1
+  }
+ },
+ "suite_hashes": {
+  "eval/suites/assignment.json": "2335c2207597dd6b",
+  "eval/suites/roy-main.json": "b15f80963d18ba73",
+  "eval/suites/roy-new.json": "804faec7f9c650b1",
+  "eval/suites/challenge.json": "52ba05a2cc1d9c3e",
+  "eval/mutate.ts": "cf1e80adbb4f2e64",
+  "eval/suites/shared-rubric.json": "e0d6d3cc5e9755d7",
+  "eval/suites/extraction-gold.json": "64f508a2a6a51ea2"
+ },
+ "datasets": {
+  "original": "2ebfd3e7c37ddc35",
+  "disputed": "f0c87ebdfc7730bc",
+  "renamed": "a9eaaa82f1c74e85"
+ },
+ "planned": 31,
+ "skipped": [
+  {
+   "key": "challenge C01 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C02 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C03 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C04 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C05 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C06 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C07 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C08 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C09 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C11 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C13 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C14 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C17 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  },
+  {
+   "key": "challenge C18 #1",
+   "reason": "The daily quota of gemini-3.1-flash-lite is used up (500 requests). Try again tomorrow or choose another model with RETRIEVAL_MODEL."
+  }
+ ]
+}

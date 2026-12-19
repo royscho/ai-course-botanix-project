@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Botanix V2 | Investigations</title>
+<link rel="stylesheet" href="reports.css">
+<style>
+ol.steps{padding-left:0;list-style:none;margin:0}
+ol.steps>li{border-left:3px solid #c9dae4;padding:2px 0 12px 16px;margin:0}
+ol.steps>li.refused{border-color:var(--bad)}
+ol.steps code{display:block;margin:5px 0;padding:7px 9px;white-space:pre-wrap}
+ol.steps b{margin-right:6px}
+.finding{border-top:1px solid var(--border);padding:12px 0}
+.finding:first-of-type{border-top:0}
+.kind{font-size:12px;font-weight:700;color:var(--sub);margin-right:8px}
+select.wide{width:min(720px,100%)}
+</style>
+<a class="skip" href="#answer">Skip to the answer</a>
+<header>
+<nav aria-label="Reports"><span>Botanix &nbsp; / &nbsp; GraphRAG V2</span>
+<a href="index.html">Dashboard</a>
+<a href="benchmark.html">Comparison</a>
+<a href="graph.html">Graph explorer</a>
+<a aria-current="page" href="investigation.html">Investigations</a></nav>
+<h1>How was this answer found?</h1>
+<p>The tools that were called, in order, and the exact words each finding rests on. Choose a message to see it in the graph.</p>
+</header>
+<main>
+<section style="margin-top:0">
+<div class="row" style="align-items:end">
+<label class="field">Run<select id="run"></select></label>
+<label class="field" style="flex:1">Question<select id="which" class="wide"></select></label>
+<button id="previous">← Previous</button><button id="next">Next →</button>
+</div>
+</section>
+<section id="answer" aria-live="polite"></section>
+<div class="grid">
+<article id="findings"></article>
+<article id="trace"></article>
+</div>
+<section id="more"></section>
+<footer>The steps show tool calls and results, never the private reasoning of a model. Full emails are not part of this page: read them with <code>npm run email -- MSG-061</code> or in <a href="../../retrieval/data/emails.json">the dataset</a>.</footer>
+</main>
+<script src="measurements.js"></script>
+<script src="evidence.js"></script>
+<script src="common.js"></script>
+<script>
+const M = measurements, A = evidence.answers;
+const rows = [...M.rows, ...M.scripted.map(s => ({...s, run: 'scripted', system: 'V2', mode: 'scripted', suite: 'scripted', repeat: 1, outage: false}))];
+const byKey = new Map(rows.map(r => [r.key, r]));
+options($('run'), M.runs.filter(r => rows.some(a => a.run === r.id)).map(r => [r.id, r.system + ' · ' + modes[r.mode][0] + ' · ' + r.id]));
+const title = r => (r.suite === 'scripted' ? '' : r.id + (r.repeat > 1 ? ' #' + r.repeat : '') + ' · ') + (r.outage ? '–' : r.correct ? '✓' : '✗') + ' ' + r.question;
+function list(run){
+  $('which').replaceChildren();
+  options($('which'), rows.filter(r => r.run === run).map(r => [r.key, title(r)]));
+}
+function cite(parent, e, original){
+  const quote = el('blockquote', parent);
+  chips(quote, [e.message_id], '', original);
+  if(e.quote) quote.append(auto(el('span', null, '“' + e.quote.replace(/\s+/g, ' ') + '”' + (e.field && e.field !== 'body' ? ' (' + words(e.field) + ')' : ''))));
+}
+function show(key, push = true){
+  const row = byKey.get(key), a = A[key];
+  if(!row || !a) return;
+  const original = row.data === 'original', run = M.runs.find(r => r.id === row.run);
+  if($('run').value !== row.run || !$('which').options.length) { $('run').value = row.run; list(row.run); }
+  $('which').value = key;
+  if(push) history.replaceState(null, '', '#' + encodeURIComponent(key));
+  const siblings = rows.filter(r => r.run === row.run), at = siblings.indexOf(row);
+  $('previous').disabled = at === 0;
+  $('next').disabled = at === siblings.length - 1;
+  $('previous').onclick = () => show(siblings[at - 1].key);
+  $('next').onclick = () => show(siblings[at + 1].key);
+
+  const box = $('answer');
+  box.replaceChildren();
+  const top = el('div', box, undefined, 'row');
+  modeTag(top, row.mode);
+  verdict(top, row);
+  el('span', top, words(a.status), 'note');
+  auto(el('h2', box, a.question)).style.marginTop = '10px';
+  if(!original) el('p', box, 'Asked on a changed copy of the emails (' + row.data + '). Its messages are not in the graph explorer.', 'note');
+  auto(el('p', box, a.conclusion || 'No answer', 'answer' + (row.correct ? '' : ' wrong')));
+  if(a.error) el('p', box, 'Error: ' + words(a.error.kind) + '. ' + a.error.message, 'fail');
+  if(a.gold) auto(el('p', box, 'Expected: ' + a.gold));
+  if(row.problems?.length) el('p', box, 'Scoring: ' + row.problems.join('; '), 'fail');
+  if(row.review) el('p', box, 'Reader’s note: ' + row.review);
+  const facts = [run.model === 'none' ? null : run.model, row.calls === null ? null : plural(row.calls, 'tool call'), row.input ? num(row.input) + ' input and ' + num(row.output) + ' output tokens' : null, row.seconds ? secs(row.seconds) : null, row.required ? row.found + ' of ' + row.required + ' required sources' : null].filter(Boolean);
+  el('p', box, facts.join(' · '), 'note');
+  if(row.missing?.length) chips(el('p', box, 'Required but not cited: '), row.missing, 'missing', original);
+
+  const findings = $('findings');
+  findings.replaceChildren();
+  el('h2', findings, 'What it rests on');
+  if(!a.findings.length) el('p', findings, 'No finding was kept.');
+  a.findings.forEach((f, i) => {
+    const div = el('div', findings, undefined, 'finding');
+    el('span', div, (i + 1) + '. ' + {fact: 'Written in a message', computed: 'Worked out', inference: 'Conclusion, no message says it'}[f.kind], 'kind');
+    auto(el('div', div, f.statement));
+    if(f.results?.length) el('div', div, 'Uses ' + f.results.join(', '), 'note');
+    const first = f.evidence.slice(0, 6), rest = f.evidence.slice(6);
+    if(f.evidence.every(e => !e.quote)) chips(el('div', div), f.evidence.map(e => e.message_id), '', original);
+    else{
+      for(const e of first) cite(div, e, original);
+      if(rest.length){ const more = el('details', div); el('summary', more, rest.length + ' more quotes'); for(const e of rest) cite(more, e, original); }
+    }
+  });
+  if(a.conflicts.length){
+    el('h3', findings, 'Messages that disagree');
+    for(const c of a.conflicts){
+      const div = el('div', findings, undefined, 'finding');
+      auto(el('div', div, c.description));
+      if(c.evidence.every(e => !e.quote)) chips(el('div', div), c.evidence.map(e => e.message_id), '', original);
+      else for(const e of c.evidence) cite(div, e, original);
+    }
+  }
+  if(a.missing.length){
+    el('h3', findings, 'What the emails do not say');
+    const ul = el('ul', findings);
+    for(const line of a.missing) auto(el('li', ul, line));
+  }
+
+  const trace = $('trace');
+  trace.replaceChildren();
+  el('h2', trace, 'Steps taken');
+  if(!a.trace.length) el('p', trace, 'This system did not save its steps.');
+  const steps = el('ol', trace, undefined, 'steps');
+  for(const s of a.trace){
+    const li = el('li', steps, undefined, s.ok ? '' : 'refused');
+    el('b', li, s.step + '. ' + s.tool);
+    if(s.tool === 'submitAnswer') el('span', li, s.ok ? 'accepted' : 'sent back', s.ok ? 'ok' : 'fail');
+    else if(!s.ok) el('span', li, 'refused', 'fail');
+    if(s.repeated) el('span', li, 'same call again', 'note');
+    if(s.input) auto(el('code', li, JSON.stringify(s.input)));
+    const text = s.preview || (s.ok ? '' : s.note);
+    if(text) auto(el('div', li, text, 'note'));
+    if(s.truncated) el('div', li, 'Only a part of the results was shown.', 'note');
+    if(s.messages.length){
+      const d = el('details', li);
+      d.style.border = 0; d.style.margin = '4px 0'; d.style.padding = 0;
+      el('summary', d, plural(s.messages.length, 'message') + ' returned');
+      chips(d, s.messages, '', original);
+    }
+  }
+
+  const more = $('more');
+  more.replaceChildren();
+  el('h2', more, 'Calculations, counts and checks');
+  for(const c of a.calculations){
+    el('h3', more, c.id);
+    for(const s of c.steps) el('div', more, s);
+    const ul = el('ul', more);
+    for(const i of c.inputs) el('li', ul, i);
+    for(const n of c.notes) el('p', more, n, 'note');
+  }
+  for(const c of a.counts){
+    el('h3', more, c.id + ': ' + words(c.metric) + ' by ' + c.group_by + ', total ' + c.total);
+    const scroll = el('div', more, undefined, 'scroll'), table = el('table', scroll), head = table.createTHead().insertRow(), body = table.createTBody();
+    for(const t of ['Group', 'Value', 'Messages']) el('th', head, t);
+    for(const g of c.groups){ const tr = body.insertRow(); tr.insertCell().textContent = words(g.name); tr.insertCell().textContent = num(g.value); chips(tr.insertCell(), g.messages, '', original); }
+  }
+  if(!a.calculations.length && !a.counts.length) el('p', more, 'Nothing was calculated or counted.');
+  if(a.coverage) el('p', more, 'Coverage: ' + a.coverage.messages_seen + ' of ' + a.coverage.messages + ' messages were looked at, ' + a.coverage.messages_read_by_graph + ' are in the graph, ' + plural(a.coverage.text_searches, 'text search').replace('searchs', 'searches') + '.' + (a.coverage.cut_results.length ? ' Not looked at: ' + a.coverage.cut_results.join('; ') + '.' : ''));
+  if(a.checks){
+    el('p', more, a.checks.passed ? 'Accepted: every source was returned by a tool, every quote is exact, and every number, date and name is in the sources.' + (a.checks.repairs ? ' It took ' + plural(a.checks.repairs, 'repair') + '.' : '') : 'Not accepted: ' + a.checks.problems.join(' '));
+    if(a.checks.review.length){ el('h3', more, 'For a person to check'); const ul = el('ul', more); for(const line of a.checks.review) auto(el('li', ul, line)); }
+  }
+}
+$('run').onchange = () => { list($('run').value); show($('which').value); };
+$('which').onchange = () => show($('which').value);
+addEventListener('hashchange', () => show(decodeURIComponent(location.hash.slice(1)), false));
+const start = decodeURIComponent(location.hash.slice(1));
+const live = M.about.headline;
+show(byKey.has(start) ? start : (rows.find(r => r.run === live && r.id === 'Q2') ?? rows.find(r => r.run === live) ?? rows.find(r => r.mode === 'scripted')).key, byKey.has(start));
+</script>
+</html>

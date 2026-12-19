@@ -1,0 +1,240 @@
+{
+ "tests": [
+  {
+   "name": "raw emails become evidence, a computed answer, citations and a visible trace",
+   "ok": true
+  },
+  {
+   "name": "answers without real evidence are refused",
+   "ok": true
+  },
+  {
+   "name": "a relevant looking quote about somebody else does not prove a claim about a person",
+   "ok": true
+  },
+  {
+   "name": "no_answer needs a reason and a search in the original messages",
+   "ok": true
+  },
+  {
+   "name": "an open conflict cannot be kept quiet",
+   "ok": true
+  },
+  {
+   "name": "a refused answer can be repaired, and only valid findings survive when it is not",
+   "ok": true
+  },
+  {
+   "name": "the same call is not run twice, and bad input does not stop the run",
+   "ok": true
+  },
+  {
+   "name": "a technical failure is an error and never an answer about the emails",
+   "ok": true
+  },
+  {
+   "name": "looking again at what is known ends in an answer",
+   "ok": true
+  },
+  {
+   "name": "a calculation that a sentence forgot to name is added, and a repair says where a value is",
+   "ok": true
+  },
+  {
+   "name": "a later calculation keeps the sources of the earlier one, also when its id stands among the messages",
+   "ok": true
+  },
+  {
+   "name": "an answer that says something is missing is asked once which status it means",
+   "ok": true
+  },
+  {
+   "name": "near the limit only the answer is left to give",
+   "ok": true
+  },
+  {
+   "name": "instructions inside an email stay data",
+   "ok": true
+  },
+  {
+   "name": "busy services are tried again, used up quotas and wrong keys are not",
+   "ok": true
+  },
+  {
+   "name": "settings: no key means no model, keys stay with their service, live runs need a yes",
+   "ok": true
+  },
+  {
+   "name": "the supplied emails load with their text, offset and place in the file",
+   "ok": true
+  },
+  {
+   "name": "addresses never reach ids or names",
+   "ok": true
+  },
+  {
+   "name": "two companies with the same first part of a domain stay apart",
+   "ok": true
+  },
+  {
+   "name": "broken input is refused with all its problems",
+   "ok": true
+  },
+  {
+   "name": "a quote is found across line breaks and curly quotes, and the exact original words come back",
+   "ok": true
+  },
+  {
+   "name": "days and times are worked out from the words",
+   "ok": true
+  },
+  {
+   "name": "search words match other forms of a word and html is escaped",
+   "ok": true
+  },
+  {
+   "name": "the question sets have not changed since they were frozen",
+   "ok": true
+  },
+  {
+   "name": "the same tools give other amounts when the emails have other amounts",
+   "ok": true
+  },
+  {
+   "name": "the chain of a late delivery is found with other names, ids and times",
+   "ok": true
+  },
+  {
+   "name": "scoring notices a wrong status, a missing fact, a forbidden claim and a missing source",
+   "ok": true
+  },
+  {
+   "name": "Roy's score needs the status, the words and the sources",
+   "ok": true
+  },
+  {
+   "name": "a changed quote or a message that was never looked at counts as invalid",
+   "ok": true
+  },
+  {
+   "name": "a recorded answer can be checked again, and a changed one is noticed",
+   "ok": true
+  },
+  {
+   "name": "keyword search finds words, and recall counts only the required messages",
+   "ok": true
+  },
+  {
+   "name": "the median and the 95% value come from what was measured",
+   "ok": true
+  },
+  {
+   "name": "the picture of the graph is the same every time",
+   "ok": true
+  },
+  {
+   "name": "the check of the pages reports a script that fails",
+   "ok": true
+  },
+  {
+   "name": "a made-up quote is refused",
+   "ok": true
+  },
+  {
+   "name": "a name that is not in the thread is refused",
+   "ok": true
+  },
+  {
+   "name": "an amount, a day or a time that is not written is dropped and noted",
+   "ok": true
+  },
+  {
+   "name": "a claim of the wrong shape is refused",
+   "ok": true
+  },
+  {
+   "name": "only somebody outside the company can complain to it",
+   "ok": true
+  },
+  {
+   "name": "only new and changed threads are read again, and stale readings are not used",
+   "ok": true
+  },
+  {
+   "name": "the cache key follows the text, the context and the model",
+   "ok": true
+  },
+  {
+   "name": "a damaged file is reported and does not stop the rest",
+   "ok": true
+  },
+  {
+   "name": "a malformed reading is repaired once or reported, and finished threads stay saved",
+   "ok": true
+  },
+  {
+   "name": "the bundled readings cover the supplied emails and every quote is exact",
+   "ok": true
+  },
+  {
+   "name": "people with the same first name are not merged",
+   "ok": true
+  },
+  {
+   "name": "a quote of a whole message is saved shorter, unless the rest is needed as proof",
+   "ok": true
+  },
+  {
+   "name": "a remainder is worked out from claims and follows the order quantity and its unit",
+   "ok": true
+  },
+  {
+   "name": "units, products and sources are checked",
+   "ok": true
+  },
+  {
+   "name": "an amount copied from a message keeps its source, also when a rate is split in two",
+   "ok": true
+  },
+  {
+   "name": "a step of an earlier calculation can be used by its name or its amount, and keeps its sources",
+   "ok": true
+  },
+  {
+   "name": "a problem counts once, and unclear, unnamed and similar cases are shown",
+   "ok": true
+  },
+  {
+   "name": "long lists are cut openly and can be continued",
+   "ok": true
+  },
+  {
+   "name": "text search finds what the graph missed and says which words nobody used",
+   "ok": true
+  },
+  {
+   "name": "a name with several meanings is refused with the choices",
+   "ok": true
+  },
+  {
+   "name": "sums refuse to mix event types or units",
+   "ok": true
+  },
+  {
+   "name": "conflicts keep both sides, and a newer date alone decides nothing",
+   "ok": true
+  },
+  {
+   "name": "a correction in the same thread wins and a goal never conflicts with a fact",
+   "ok": true
+  },
+  {
+   "name": "a date of a plant and a date of its project are compared, and a correction that names the old date wins",
+   "ok": true
+  },
+  {
+   "name": "threads are joined by a booking number,and only suggested by customer, product and day",
+   "ok": true
+  }
+ ]
+}

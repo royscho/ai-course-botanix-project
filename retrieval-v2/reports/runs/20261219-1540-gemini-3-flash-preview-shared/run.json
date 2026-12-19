@@ -1,0 +1,51 @@
+{
+ "id": "20261219-1540-gemini-3-flash-preview-shared",
+ "kind": "live",
+ "note": "One question with a third model, to see whether the wording for what-if questions works. This model has a very small daily quota.",
+ "started": "2026-12-19T15:40:59.005Z",
+ "finished": "2026-12-19T15:43:24.019Z",
+ "commit": "95bb1ece2f58",
+ "code": "57b1797d01ffbb3c",
+ "node": "v24.16.0",
+ "model": {
+  "provider": "gemini",
+  "name": "gemini-3-flash-preview",
+  "reasoning": "medium",
+  "temperature": 0,
+  "requests_per_minute": 12,
+  "parallel": 1,
+  "timeout_ms": 60000
+ },
+ "limits": {
+  "steps": 18,
+  "toolCalls": 30,
+  "inputTokens": 250000,
+  "seconds": 240,
+  "repairs": 3,
+  "idleCalls": 4,
+  "resultChars": 24000
+ },
+ "extraction": "2.1",
+ "suites": {
+  "shared": {
+   "cases": [
+    "Q4"
+   ],
+   "repeats": 1
+  }
+ },
+ "suite_hashes": {
+  "eval/suites/assignment.json": "2335c2207597dd6b",
+  "eval/suites/roy-main.json": "b15f80963d18ba73",
+  "eval/suites/roy-new.json": "804faec7f9c650b1",
+  "eval/suites/challenge.json": "52ba05a2cc1d9c3e",
+  "eval/mutate.ts": "cf1e80adbb4f2e64",
+  "eval/suites/shared-rubric.json": "e0d6d3cc5e9755d7",
+  "eval/suites/extraction-gold.json": "64f508a2a6a51ea2"
+ },
+ "datasets": {
+  "original": "2ebfd3e7c37ddc35"
+ },
+ "planned": 1,
+ "skipped": []
+}

@@ -1,0 +1,50 @@
+{
+ "thread": "THR-030",
+ "key": "52b8b46386b703bff4216186e2bc91001eb70b82679c4e9861a2dd8c464c21d5",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-044",
+    "type": "out_of_stock",
+    "complaint": "yes",
+    "summary": "Nasim of roanwren reports no stock of German chamomile at botanix.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "roanwren",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "German chamomile",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": null,
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Anna, I called to reserve German chamomile and was told you had no stock at all. It's frustrating to start another buying round empty-handed.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1371,
+  "cached": 0,
+  "output": 536,
+  "reasoning": 0
+ },
+ "seconds": 2.55
+}

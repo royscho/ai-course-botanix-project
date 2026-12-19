@@ -1,0 +1,64 @@
+{
+ "thread": "THR-701",
+ "key": "1d655631a381d2b30f2a56a4805d4cd8beea04f762245002727f26d2bb7e22ea",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-701",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "Ines of brindleworks reports that peppermint arrived this afternoon instead of Friday morning.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "brindleworks",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Ines",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Anna",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "peppermint",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-01-03",
+     "clock": null,
+     "words": "this afternoon"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Anna, I'm frustrated that the peppermint arrived this afternoon. You promised it before our Friday morning trial. We had to give the bench to someone else.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1481,
+  "cached": 0,
+  "output": 728,
+  "reasoning": 0
+ },
+ "seconds": 2.57
+}

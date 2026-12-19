@@ -1,0 +1,173 @@
+{
+ "thread": "THR-743",
+ "key": "549876143af301f873cc55da32590d53b840a717e274d299f09870121f7a6817",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-760",
+    "predicate": "job_title",
+    "subject": {
+     "kind": "person",
+     "name": "Ginna",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "botanix",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": "CEO",
+    "quote": "CEO, Botanix",
+    "context": []
+   },
+   {
+    "message_id": "MSG-760",
+    "predicate": "project_for",
+    "subject": {
+     "kind": "project",
+     "name": "Arnica",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Verrano",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "their Arnica",
+    "context": []
+   },
+   {
+    "message_id": "MSG-760",
+    "predicate": "target_quantity",
+    "subject": {
+     "kind": "project",
+     "name": "trial",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "Arnica",
+     "form": null
+    },
+    "quantity": {
+     "value": 9,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "certainty": "goal",
+    "detail": null,
+    "quote": "They'd ideally like 9 kg for the trial.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-761",
+    "predicate": "job_title",
+    "subject": {
+     "kind": "person",
+     "name": "Adam",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Botanix",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": "Secretary to Ginna",
+    "quote": "Secretary to Ginna | Botanix",
+    "context": []
+   },
+   {
+    "message_id": "MSG-761",
+    "predicate": "leads",
+    "subject": {
+     "kind": "person",
+     "name": "Priya",
+     "form": null
+    },
+    "object": {
+     "kind": "project",
+     "name": "Arnica project",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "She's running the Arnica project for Verrano",
+    "context": []
+   },
+   {
+    "message_id": "MSG-765",
+    "predicate": "ready_on",
+    "subject": {
+     "kind": "project",
+     "name": "Arnica",
+     "form": null
+    },
+    "object": null,
+    "quantity": null,
+    "time": {
+     "date": "2020-05-06",
+     "clock": null,
+     "words": "on 6 May"
+    },
+    "certainty": "stated",
+    "detail": null,
+    "quote": "The Arnica will be ready on 6 May.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-765",
+    "predicate": "target_quantity",
+    "subject": {
+     "kind": "project",
+     "name": "Arnica",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "Arnica",
+     "form": null
+    },
+    "quantity": {
+     "value": 9,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "certainty": "goal",
+    "detail": null,
+    "quote": "She's aiming for the full 9 kg.",
+    "context": [
+     {
+      "message_id": "MSG-760",
+      "quote": "9 kg"
+     }
+    ]
+   }
+  ],
+  "events": []
+ },
+ "usage": {
+  "input": 2589,
+  "cached": 0,
+  "output": 2169,
+  "reasoning": 0
+ },
+ "seconds": 5.12
+}

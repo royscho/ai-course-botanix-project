@@ -1,0 +1,64 @@
+{
+ "thread": "THR-028",
+ "key": "4ff6aa55e0ac93fe520380785f5614ac154ceca3676d9c3517df3c19eeac9153",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-042",
+    "type": "late_delivery",
+    "complaint": "yes",
+    "summary": "Ben of claybrook reports that Anna of botanix's van missed the unloading slot for the calendula and arrived in the afternoon.",
+    "participants": [
+     {
+      "kind": "person",
+      "name": "Ben",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "claybrook",
+      "form": null
+     },
+     {
+      "kind": "person",
+      "name": "Anna",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "calendula",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": null,
+     "clock": null,
+     "words": "the afternoon"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "Anna, your van missed the unloading slot we booked for the calendula and didn't get here until the afternoon.",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 1473,
+  "cached": 0,
+  "output": 724,
+  "reasoning": 0
+ },
+ "seconds": 3.1
+}

@@ -1,0 +1,90 @@
+{
+ "thread": "THR-045",
+ "key": "5abf79168aff65ed387e0eb1e106d36eba1cd7fbf265e34b44e38d1d90d5aa74",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [],
+  "events": [
+   {
+    "message_id": "MSG-066",
+    "type": "delivery_promised",
+    "complaint": "no",
+    "summary": "Anna of botanix confirmed delivery of the sage to Alder House for tomorrow, Tuesday.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "alderhouse",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "sage",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-03-31",
+     "clock": null,
+     "words": "tomorrow, Tuesday"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "confirming we'll deliver the sage to Alder House tomorrow, Tuesday.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-072",
+    "type": "goods_received",
+    "complaint": "unclear",
+    "summary": "Jo of alderhouse reports that the sage just arrived.",
+    "participants": [
+     {
+      "kind": "organization",
+      "name": "alderhouse",
+      "form": null
+     },
+     {
+      "kind": "organization",
+      "name": "botanix",
+      "form": null
+     }
+    ],
+    "products": [
+     {
+      "kind": "product",
+      "name": "sage",
+      "form": null
+     }
+    ],
+    "references": [],
+    "quantity": null,
+    "time": {
+     "date": "2020-04-01",
+     "clock": null,
+     "words": "just"
+    },
+    "cause": null,
+    "uncertainty": null,
+    "quote": "the sage just arrived here at Alder House. What happened yesterday?",
+    "context": []
+   }
+  ]
+ },
+ "usage": {
+  "input": 2027,
+  "cached": 0,
+  "output": 1305,
+  "reasoning": 0
+ },
+ "seconds": 4.09
+}

@@ -1,0 +1,207 @@
+{
+ "thread": "THR-043",
+ "key": "ef91e6f3943ccb6f28d75ee824179f78d6108cce3867427a7dc97a687f944398",
+ "model": "gemini-3.5-flash-lite",
+ "origin": "live",
+ "raw": {
+  "claims": [
+   {
+    "message_id": "MSG-060",
+    "predicate": "job_title",
+    "subject": {
+     "kind": "person",
+     "name": "Ginna",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Botanix",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": "CEO",
+    "quote": "CEO, Botanix",
+    "context": []
+   },
+   {
+    "message_id": "MSG-060",
+    "predicate": "project_for",
+    "subject": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Shannel",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "when their Centella will be ready? They'd ideally like 5 kg for the trial",
+    "context": []
+   },
+   {
+    "message_id": "MSG-060",
+    "predicate": "target_quantity",
+    "subject": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "Centella",
+     "form": null
+    },
+    "quantity": {
+     "value": 5,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "certainty": "goal",
+    "detail": null,
+    "quote": "They'd ideally like 5 kg for the trial.",
+    "context": []
+   },
+   {
+    "message_id": "MSG-061",
+    "predicate": "job_title",
+    "subject": {
+     "kind": "person",
+     "name": "Adam",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Botanix",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": "Secretary to Ginna",
+    "quote": "Secretary to Ginna | Botanix",
+    "context": []
+   },
+   {
+    "message_id": "MSG-061",
+    "predicate": "leads",
+    "subject": {
+     "kind": "person",
+     "name": "Steph",
+     "form": null
+    },
+    "object": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "He's running the Centella project for Shannel",
+    "context": [
+     {
+      "message_id": "MSG-060",
+      "quote": "Centella"
+     }
+    ]
+   },
+   {
+    "message_id": "MSG-061",
+    "predicate": "project_for",
+    "subject": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "object": {
+     "kind": "organization",
+     "name": "Shannel",
+     "form": null
+    },
+    "quantity": null,
+    "time": null,
+    "certainty": "stated",
+    "detail": null,
+    "quote": "He's running the Centella project for Shannel",
+    "context": []
+   },
+   {
+    "message_id": "MSG-065",
+    "predicate": "ready_on",
+    "subject": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "object": null,
+    "quantity": null,
+    "time": {
+     "date": "2020-04-20",
+     "clock": null,
+     "words": "on 20 April"
+    },
+    "certainty": "stated",
+    "detail": null,
+    "quote": "The Centella will be ready on 20 April.",
+    "context": [
+     {
+      "message_id": "MSG-060",
+      "quote": "Centella"
+     }
+    ]
+   },
+   {
+    "message_id": "MSG-065",
+    "predicate": "target_quantity",
+    "subject": {
+     "kind": "project",
+     "name": "Centella project",
+     "form": null
+    },
+    "object": {
+     "kind": "product",
+     "name": "Centella",
+     "form": null
+    },
+    "quantity": {
+     "value": 5,
+     "unit": "kg",
+     "per_value": null,
+     "per_unit": null
+    },
+    "time": null,
+    "certainty": "goal",
+    "detail": null,
+    "quote": "He's aiming for the full 5 kg.",
+    "context": [
+     {
+      "message_id": "MSG-060",
+      "quote": "5 kg"
+     },
+     {
+      "message_id": "MSG-060",
+      "quote": "Centella"
+     }
+    ]
+   }
+  ],
+  "events": []
+ },
+ "usage": {
+  "input": 2181,
+  "cached": 0,
+  "output": 2027,
+  "reasoning": 0
+ },
+ "seconds": 5.31
+}
