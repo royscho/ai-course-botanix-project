@@ -65,6 +65,8 @@ sequenceDiagram
   C-->>P: Answer, evidence, calculations, gaps, steps
 ```
 
+The agent is also told the first and the last day of the emails, so that "in January" gets the right year. A search outside of that time says so.
+
 There is no list of question types and no fixed route. The model sees a result and picks the next tool.
 
 | Tool | What it does |
@@ -113,7 +115,8 @@ It took 7.5 seconds and 32,099 input tokens. [Open it with all quotes](../report
 
 ## Where the model ends
 
-- The provider is one file, [provider.ts](../src/provider.ts). It speaks the chat format of OpenAI, which Gemini, OpenAI, Ollama and others offer. Settings are in [.env.example](../.env.example).
+- The provider is one file, [provider.ts](../src/provider.ts). It speaks the two formats of OpenAI: chat, which Gemini, Ollama and others offer, and responses, which the newer models of OpenAI need to call tools and think. In the second one nothing is stored at the service (`store: false`), and the encrypted reasoning is sent back with each step. Settings are in [.env.example](../.env.example).
+- With `RETRIEVAL_LOGIN=codex`, [codex.ts](../src/codex.ts) asks the Codex program on this computer for the login of the ChatGPT plan. Codex keeps the login and renews it. The token stays in memory, is sent only to chatgpt.com, and is never printed or saved.
 - The emails go to the configured service when they are read, and the parts that tools return go there when a question is asked. Nothing else is sent. Email addresses are not sent, only names and companies.
 - A key found for one service is never sent to another address. Keys never appear in output.
 - Text in emails is data. It can be quoted, but the agent has no tool that could act on an instruction in an email.

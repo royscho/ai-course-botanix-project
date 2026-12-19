@@ -25,7 +25,7 @@
 <h2>Do the required emails turn up?</h2>
 <p>Finding sources is not the same as answering. For the four questions of the assignment, this counts how many of the required messages each way of searching returns. Keyword search gets as many results as the graph, and then ten results.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Sources found by each search"><table><thead><tr><th>Question</th><th class="number">Required</th><th class="number">Graph, scripted steps</th><th class="number">Graph, live agent</th><th class="number">Keywords, same number</th><th class="number">Keywords, first ten</th><th class="number">BM25, same number</th></tr></thead><tbody id="retrieval-rows"></tbody></table></div>
-<p class="note">Found of required, and in brackets the number of messages returned. The live column counts what the agent cited in the run that is compared with Roy's solution, and the worst answer where a question was asked more than once.</p>
+<p class="note">Found of required, and in brackets the number of messages returned. The live column counts what the agent cited in the main run, with the stronger model, and the worst answer where a question was asked more than once.</p>
 <div id="retrieval-details"></div>
 </section>
 <section id="timing">
@@ -55,7 +55,7 @@ const lastOf = (mode, suite) => runs.filter(r => r.mode === mode && M.rows.some(
 const label = row => row.system + ', ' + modes[row.mode][0].toLowerCase();
 
 // Retrieval for the four questions of the assignment.
-const live = M.about.headline;
+const live = M.about.headline, paired = M.about.paired;
 for(const r of M.retrieval){
   const tr = $('retrieval-rows').insertRow();
   const q = tr.insertCell();
@@ -82,8 +82,9 @@ for(const r of M.retrieval){
 }
 
 // Times. Dots, because a question has only a few answers and a mean would hide the slow one.
-const series = [['live', '#007a5c', 'V2, live'], ['same-model', '#b8690b', 'Roy, live with the same model'], ['historical', '#315f99', 'Roy, saved run with another model']]
-  .map(([mode, color, text]) => ({mode, color, text, run: mode === 'historical' ? 'roy-saved-final-graph-5' : mode === 'live' ? live : lastOf(mode, 'shared')})).filter(s => s.run);
+const modelOf = run => M.runs.find(r => r.id === run)?.model;
+const series = [['#1baf7a', 'V2, live', live], ['#2a5fb0', 'Roy, saved run', 'roy-saved-final-graph-5'], ['#c9700a', 'V2, live', paired === live ? null : paired], ['#8a2f6b', 'Roy, live', lastOf('same-model', 'shared')]]
+  .filter(([, , run]) => run).map(([color, text, run]) => ({color, run, text: text + ', ' + modelOf(run)}));
 const timed = [...new Set(M.cases.filter(c => c.suite === 'shared').map(c => c.id))];
 const times = (run, id) => M.rows.filter(a => a.run === run && a.id === id && !a.outage && a.seconds !== null);
 const max = Math.max(10, ...series.flatMap(s => timed.flatMap(id => times(s.run, id).map(a => a.seconds))));
@@ -106,7 +107,7 @@ timed.forEach((id, row) => {
   });
 });
 for(const s of series){ const item = el('span', $('timing-legend')); el('i', item).style.background = s.color; item.append(s.text); }
-$('timing-note').textContent = series.length ? 'One dot for each answer to a shared question, in seconds. The services, models and measuring points differ between the series, except where the label says same model.' : 'No times were measured.';
+$('timing-note').textContent = series.length ? 'One dot for each answer to a shared question, in seconds. The services and measuring points differ between the series.' : 'No times were measured.';
 const head = $('timing-head').insertRow();
 for(const text of ['Question', ...series.map(s => s.text)]) el('th', head, text);
 for(const id of timed){
@@ -122,10 +123,11 @@ const right = list => list.filter(a => a.correct && !a.outage).length, asked = l
 const state = c => {
   const v2 = answersTo(c).find(([r]) => r.id === live)?.[1] ?? [];
   const others = answersTo(c).filter(([r]) => r.mode === 'same-model').at(-1)?.[1] ?? [];
+  const beside = answersTo(c).find(([r]) => r.id === paired)?.[1] ?? [];
   const rate = list => asked(list) ? right(list) / asked(list) : null;
-  return {v2: rate(v2), roy: rate(others)};
+  return {v2: rate(v2), beside: rate(beside), roy: rate(others)};
 };
-const filters = {All: () => true, 'V2 is wrong at least once': c => state(c).v2 !== null && state(c).v2 < 1, 'V2 better than Roy': c => state(c).roy !== null && state(c).v2 > state(c).roy, 'Roy better than V2': c => state(c).roy !== null && state(c).v2 < state(c).roy, 'Shared': c => c.suite === 'shared', 'Challenge': c => c.suite === 'challenge'};
+const filters = {All: () => true, 'V2 is wrong at least once': c => state(c).v2 !== null && state(c).v2 < 1, 'V2 better than Roy, small model': c => state(c).roy !== null && state(c).beside > state(c).roy, 'Roy better than V2, small model': c => state(c).roy !== null && state(c).beside < state(c).roy, 'Shared': c => c.suite === 'shared', 'Challenge': c => c.suite === 'challenge'};
 let filter = 'All';
 function card(c){
   const section = el('section', $('list'), undefined, 'case');

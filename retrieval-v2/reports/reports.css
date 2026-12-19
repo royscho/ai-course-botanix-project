@@ -28,7 +28,7 @@ label.field{font-size:13px;color:var(--sub);display:inline-flex;flex-direction:c
 .stats strong{display:block;font-size:29px;line-height:1.24;letter-spacing:-.5px}
 .stats span,footer,.note{color:var(--sub);font-size:14px}
 .score{display:flex;gap:10px;align-items:center;margin:14px 0}
-.score b{width:190px;font-size:14px;font-weight:600}
+.score b{width:190px;font-size:14px;font-weight:600}.score .model{display:block;font-size:13px;font-weight:400;color:#476076}
 .score strong{font-size:14px;width:70px;text-align:right;font-variant-numeric:tabular-nums}
 .track{background:#ebf0f5;flex:1;overflow:hidden;border-radius:0 4px 4px 0;min-width:60px}
 .track i{display:block;background:var(--blue);height:14px;border-radius:0 4px 4px 0}

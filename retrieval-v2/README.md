@@ -16,7 +16,7 @@ It installs two development packages and one library, checks the code, runs the 
 
 ## Ask your own question
 
-This needs a model. A free Gemini key is enough: copy `.env.example` to `.env` and put the key in, or set `GEMINI_API_KEY`.
+This needs a model. A free Gemini key is enough: copy `.env.example` to `.env` and put the key in, or set `GEMINI_API_KEY`. The same file has blocks for an OpenAI key, for a ChatGPT plan through the login of Codex, and for other services.
 
 ```bash
 cd retrieval-v2
@@ -60,7 +60,7 @@ Run these in `retrieval-v2/`, after `npm ci` or `run.mjs`.
 | `npm run eval:offline` | Reading, search, scripted investigations and recorded answers | no |
 | `npm run eval:live` | Asks the evaluation questions and records every attempt | yes |
 | `npm run reports`, `npm run verify` | Builds the pages and checks them, also for links, numbers and secrets | no |
-| `npm run all` | Everything in order | only with `RETRIEVAL_LIVE=1` and a key |
+| `npm run all` | Everything in order | only with `RETRIEVAL_LIVE=1` and a model |
 
 ### Offline and live
 
@@ -76,9 +76,13 @@ Set `RETRIEVAL_EMAILS` to a file in the same format and `RETRIEVAL_CACHE` to an 
 
 | You see | Do this |
 | --- | --- |
-| `No model is configured` | Copy `.env.example` to `.env` and fill in a key. The demo and the reports work without one. |
+| `No model is configured` | Copy `.env.example` to `.env` and fill in one block. The demo and the reports work without one. |
 | `The model's quota is used up` | The free tier has a limit for each minute and each day. The agent waits for the first. For the second, try again tomorrow or choose another model with `RETRIEVAL_MODEL`. An evaluation that was cut off goes on with `npm run eval:live -- --resume <run>`. |
 | `The model refused the key` | Check the key. If `GEMINI_API_KEY` is also set in your shell, that one is used before the one in `.env`. |
+| `The account has no credit left` | Add credit at the service, or raise its spending limit. Trying again does not help. |
+| `Codex is not signed in with ChatGPT` | Run `codex login`, or use a key. |
+| `The ChatGPT plan has no usage left for now` | Wait until the limit of the plan starts again, or use a key. |
+| `The specified schema produces a constraint that has too many states` | The Gemma 4 models refuse the tools of the agent. Choose another model. |
 | `threads are not read` | The emails, the prompt or the model changed. Run `npm run ingest -- --live`. Until then, text search covers these threads. |
 | `npm ci failed` | The first installation needs the internet. |
 | A page looks empty | Keep the whole `reports/` folder together. |
@@ -87,7 +91,7 @@ Set `RETRIEVAL_EMAILS` to a file in the same format and `RETRIEVAL_CACHE` to an 
 
 - Built and measured on 56 synthetic emails. It is not known how it behaves with thousands of messages.
 - Code proves that sources, quotes, numbers, dates and names are real. Whether a sentence means what its quote says still needs a reader. Each answer lists what to look at.
-- The answers depend on the model: 13 of 13 shared questions right with `gemini-3.5-flash-lite`, 7 of 13 with `gemini-3.1-flash-lite`. Any service with an OpenAI-compatible chat API can be set, but others were not measured. [Results](docs/RESULTS.md).
+- The answers depend on the model and change from run to run: of 13 shared questions, 11 and 10 were right with `gpt-6-luna`, 13 with `gemini-3.5-flash-lite` and 7 with `gemini-3.1-flash-lite`. Roy's solution does better on these questions with `gpt-6-luna`. Any service with an OpenAI-compatible API can be set, but others were not measured. [Results](docs/RESULTS.md).
 - The graph knows the kinds of facts in [schema.ts](src/schema.ts). Other facts are only found by text search.
 - It answers questions. It does not send, change or delete anything.
 

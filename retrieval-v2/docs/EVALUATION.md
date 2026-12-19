@@ -29,8 +29,11 @@ The second scoring was corrected once after it had been used. Two of its rules r
 | First | `gemini-3.5-flash-lite` | Stopped by the daily limit of the free tier, 500 requests. All 13 shared questions were answered once. Of the challenge set, C01 to C04 and C06 were answered, C05 and C07 were cut off, and the others were never asked. |
 | Second | `gemini-3.1-flash-lite` | The same key, another model with a quota of its own. All 31 questions once, after the first fixes below. |
 | Third | `gemini-3.1-flash-lite` | After the second fixes. The ten questions that failed in the second run first, then the others until the quota ended. |
+| One question | `gemini-3-flash-preview` | Only Q4, after a change to the instructions. |
+| Fourth | `gpt-6-luna` | The first run with a stronger model, through a ChatGPT plan. All 31 questions once. |
+| Fifth | `gpt-6-luna` | All 31 questions once more, after one fix. |
 
-Between the runs the steps of the first one were read and these general things were changed. None of them names a question, a company or a product.
+Between the first two runs the steps of the first one were read and these general things were changed. None of them names a question, a company or a product.
 
 - A used-up daily quota now ends at once and says so. Before, the client waited and tried again.
 - After four lookups in a row with nothing new, the agent is asked to answer.
@@ -49,11 +52,15 @@ The second run showed more weak points, and these were changed before the third:
 - The date when a plant is ready is accepted as well as the date of its project, and the two are compared. A correction in another thread counts when it names the old date.
 - The instructions ask for all names when the question is which or who, and for the day on which something happened instead.
 
-**The third run is a recheck, not a fair score.** Its changes were made after reading the failures of the second run, so it can only show whether they work. Use the second run to compare V2 with the others.
+**The third run is a recheck, not a fair score.** Its changes were made after reading the failures of the second run, so it can only show whether they work. Use the second run to compare V2 with Roy's solution on the small model.
 
 Three small things were changed after the third run: the instructions say how to answer a "what if" question, the id of a person or company next to a real quote no longer causes a refusal, and a tool refuses a filter it does not know instead of ignoring it. No recorded call had such a filter. Only Q4 was asked again, after the first two changes, with `gemini-3-flash-preview`, which allows 20 requests a day.
 
-**One change to the recorded files.** The model sometimes quoted a whole message. So that the files do not repeat the mailbox, quotes of more than 160 characters were cut afterwards to their first sentences in 20 of the 83 recorded attempts and 14 saved readings. Nothing else was changed, the shorter quotes are still word for word, and all accepted answers still pass their checks. New runs do this when they save.
+**The fourth and the fifth run.** The fourth is the main result of V2 with a strong model and the one to compare with Roy's saved runs, which used the same model in its faster service. Reading it showed that the agent did not know from which time the emails are: for "in January" it searched 2024, found nothing and could not finish. The same had happened in three of the earlier runs. Two things were changed: the agent is told the first and the last day of the emails, and a search that lies outside of them says so. The fifth run was made with the final code after that. It is a recheck of this fix, and the only sign of how much the answers vary.
+
+Both were made through the ChatGPT plan that Codex on the computer was signed in to, with medium reasoning, three questions at a time and no temperature, because this model has no such setting. The plan counts use in percent. The two runs together moved the counter of the five-hour limit by one percent.
+
+**One change to the recorded files.** The model sometimes quoted a whole message. So that the files do not repeat the mailbox, quotes of more than 160 characters were cut afterwards to their first sentences in 20 of the 83 attempts recorded until then and 14 saved readings. Nothing else was changed, the shorter quotes are still word for word, and all accepted answers still pass their checks. New runs do this when they save.
 
 ## Scores
 
@@ -67,7 +74,7 @@ Three small things were changed after the third run: the instructions say how to
 | Unsupported claims | Read by a person or an assistant. [reviews.json](../eval/reviews.json) has the notes and says who read. |
 | Failed | No answer passed the checks within the limits. Answers that the model service never gave are counted apart and can be asked again. |
 
-A pattern match does not prove that an answer is right. That is why the answers were also read, and why each one can be opened with its steps and quotes.
+A pattern match does not prove that an answer is right. In the fifth run C09 counts as right although it names a plant too many, because the frozen rule does not look for that. That is why the answers were also read, and why each one can be opened with its steps and quotes.
 
 Times are the model's own response times plus the time of the tools. Waiting for a free slot in the quota is not included. Tokens are the numbers the service reports. The cost of reading the emails is reported apart from the cost of answering.
 
@@ -78,9 +85,9 @@ They are never added together.
 | Kind | What it is |
 | --- | --- |
 | Live | V2 with a real model. Every attempt is a line in `reports/runs/<run>/attempts.jsonl`, also when it failed. |
-| Live, same model | Roy's code in a separate temporary copy with the model of V2. [How it was run](#the-run-of-roys-solution). |
+| Live, same model | Roy's code in a separate temporary copy with the model of the second run of V2. [How it was run](#the-run-of-roys-solution). |
 | Rules, no model | The first version of `nitai-solution`, run again on the same questions. |
-| Saved run | Results that Roy saved in his branch, scored again with the same code. Another model, another day. |
+| Saved run | Results that Roy saved in his branch, scored again with the same code. Another day. The model is the one of the fourth and the fifth run of V2. |
 | Scripted, no model | A fixed order of tool calls with the real tools, calculations and answer checks. It shows that data and tools are right. It does not show that a model would find the way. |
 
 ### The run of Roy's solution
@@ -120,7 +127,7 @@ checks the reading, the search comparison, the scripted investigations, and the 
 npm run eval:live
 ```
 
-asks the shared questions three times and the challenge questions once, with the model in `.env` or `GEMINI_API_KEY`. It makes a new folder in `reports/runs/` and never changes an older one. After a used-up quota, `node eval/run.ts --mode live --resume <run>` goes on where it stopped.
+asks the shared questions three times and the challenge questions once, with the model in `.env` or the key in `GEMINI_API_KEY`. It makes a new folder in `reports/runs/` and never changes an older one. After a used-up quota, `node eval/run.ts --mode live --resume <run>` goes on where it stopped.
 
 ```bash
 npm run reports

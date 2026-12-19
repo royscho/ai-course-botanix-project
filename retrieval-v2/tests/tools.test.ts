@@ -98,6 +98,14 @@ test("long lists are cut openly and can be continued", () => {
   assert.equal(tools.ledger.cut.size, 0);
 });
 
+test("a search in a wrong year says when the messages were sent", () => {
+  const tools = new Tools(complaints().graph, "");
+  for (const [tool, input] of [["events", {}], ["searchEmails", { query: "mint" }], ["aggregate", { metric: "count_incidents", group_by: "none" }]] as const) {
+    assert.match((tools.run(tool, { ...input, sent_from: "2024-01-01", sent_to: "2024-01-31" }) as any).outside, /All messages are from 2021-/);
+    assert.equal((tools.run(tool, { ...input, sent_to: "2024-01-31" }) as any).outside, undefined);
+  }
+});
+
 test("text search finds what the graph missed and says which words nobody used", () => {
   const tools = new Tools(complaints().graph, "");
   const { results, words_in_no_message } = tools.run("searchEmails", { query: "thyme dragonfruit" }) as any;

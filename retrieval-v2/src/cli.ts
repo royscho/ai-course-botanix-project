@@ -2,6 +2,7 @@ import { existsSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import { investigate } from "./agent.ts";
+import { codexAccess } from "./codex.ts";
 import { buildCorpus, loadCorpus, paths } from "./corpus.ts";
 import { DatasetError, displayPerson, loadDataset } from "./emails.ts";
 import { updateKnowledge, type Coverage } from "./extract.ts";
@@ -23,7 +24,7 @@ export function loadEnv() {
 export function liveProvider(): ChatProvider {
   const config = readModelConfig();
   if (!config) throw new ProviderError("not_configured", "No model is configured. Copy .env.example to .env and fill in a key, or set GEMINI_API_KEY. The demo, the graph and the reports work without one.");
-  return openAiCompatible(config);
+  return openAiCompatible(config, config.login === "codex" ? { access: codexAccess() } : {});
 }
 
 export function describeCoverage(c: Coverage): string {

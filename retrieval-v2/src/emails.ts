@@ -140,5 +140,10 @@ export function loadDataset(file: string): Dataset {
 export const displayPerson = ({ name, organization }: Person) => `${name} (${organization})`;
 /** The calendar day where the email was written, not the day in UTC. */
 export const localDate = (sentAt: string) => sentAt.slice(0, 10);
+/** The first and the last day on which a message was sent. */
+export function period({ emails }: Dataset): { first: string; last: string } {
+  const days = emails.map(({ sentAt }) => localDate(sentAt)).sort();
+  return { first: days[0] ?? "", last: days.at(-1) ?? "" };
+}
 export const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
 export const weekday = (date: string) => weekdays[new Date(`${date}T00:00:00Z`).getUTCDay()]!;

@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { calculate, CalculationError, fromQuestion, operations, parseAmount, type Calculation, type Operand } from "./calc.ts";
-import { displayPerson, localDate, weekday, type Dataset, type Email } from "./emails.ts";
+import { displayPerson, localDate, period, weekday, type Dataset, type Email } from "./emails.ts";
 import type { Conflict, Edge, Graph, Incident, Node } from "./graph.ts";
 import { numbersIn } from "./grounding.ts";
 import { eventTypes, type Event, type Quantity } from "./schema.ts";
@@ -108,7 +108,12 @@ export class Tools {
     const fields = Object.keys(toolInputs[tool].shape);
     const unknown = Object.keys(input as object).filter((key) => !fields.includes(key));
     if (unknown.length) throw new ToolError(`Wrong input: ${tool} has no ${unknown.map((key) => `"${key}"`).join(", ")}. It takes: ${fields.join(", ")}.`);
-    return (this[tool] as (input: unknown) => unknown).call(this, parsed.data);
+    const result = (this[tool] as (input: unknown) => unknown).call(this, parsed.data) as object;
+    // Nothing found in a wrong year looks the same as nothing found.
+    const { sent_from, sent_to } = parsed.data as { sent_from?: string; sent_to?: string };
+    const { first, last } = period(this.dataset);
+    if ((sent_from && sent_from > last) || (sent_to && sent_to < first)) return { ...result, outside: `No message was sent in this time. All messages are from ${first} to ${last}. Check the year.` };
+    return result;
   }
 
   #see(messages: Iterable<string>, items: Iterable<string> = []) {

@@ -44,7 +44,7 @@ console.log("\n== Summary");
 for (const { title, ok } of steps) console.log(`${ok ? "ok    " : "FAILED"} ${title}`);
 if (!live) {
   const last = readRuns().at(-1);
-  console.log(`skipped Live questions: ${config ? "a key was found, but RETRIEVAL_LIVE=1 is not set" : "no model is configured"}. ${last ? `The reports show the recorded run ${last.run.id}.` : "The reports have no live answers."}`);
+  console.log(`skipped Live questions: ${config ? "a model is configured, but RETRIEVAL_LIVE=1 is not set" : "no model is configured"}. ${last ? `The reports show the recorded run ${last.run.id}.` : "The reports have no live answers."}`);
 }
 console.log(`\nOpen this file in a browser: ${folder("reports/index.html")}`);
 process.exitCode = steps.every(({ ok }) => ok) ? 0 : 1;

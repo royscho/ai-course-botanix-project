@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { checkDraft, draftSchema, type Answer, type Draft, type TraceStep } from "./answer.ts";
+import { period } from "./emails.ts";
 import type { Knowledge } from "./extract.ts";
 import type { Graph } from "./graph.ts";
 import { addUsage, emptyUsage, ProviderError, type ChatProvider, type Message, type ToolCall } from "./provider.ts";
@@ -47,7 +48,8 @@ export async function investigate(question: string, corpus: Corpus, provider: Ch
   const started = performance.now();
   const tools = new Tools(corpus.graph, question, corpus.index);
   const trace: TraceStep[] = [];
-  const messages: Message[] = [{ role: "system", content: agentInstructions }, { role: "user", content: question }];
+  const { first, last } = period(corpus.graph.dataset);
+  const messages: Message[] = [{ role: "system", content: `${agentInstructions}\n\nThe messages were sent from ${first} to ${last}. A day or month in the question without a year is in this time.` }, { role: "user", content: question }];
   const earlier = new Map<string, number>();
   let usage = emptyUsage();
   let modelMs = 0;

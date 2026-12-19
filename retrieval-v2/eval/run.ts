@@ -16,7 +16,7 @@ import { replay, runOffline } from "./offline.ts";
 export type Attempt = { suite: string; id: string; repeat: number; data: string; question: string; started: string; code: string; answer: Answer };
 export type Run = {
   id: string; kind: "live"; note: string; started: string; finished: string | null; commit: string | null; code: string; node: string;
-  model: { provider: string; name: string; reasoning: string | null; temperature: 0; requests_per_minute: number; parallel: number; timeout_ms: number };
+  model: { provider: string; name: string; reasoning: string | null; api?: string; temperature: 0 | null; requests_per_minute: number; parallel: number; timeout_ms: number };
   limits: typeof defaultLimits; extraction: string; suites: Record<string, { cases: string[]; repeats: number }>; suite_hashes: Record<string, string>; datasets: Record<string, string>;
   planned: number; skipped: { key: string; reason: string }[];
 };
@@ -76,7 +76,7 @@ async function runLive({ suite, repeats, only, resume, note, parallel }: { suite
   mkdirSync(directory, { recursive: true });
   const run: Run = before?.run ?? {
     id, kind: "live", note, started: new Date().toISOString(), finished: null, commit: commit(), code: codeHash(), node: process.version,
-    model: { provider: config!.provider, name: provider.model, reasoning: config!.reasoning, temperature: 0, requests_per_minute: config!.requestsPerMinute, parallel, timeout_ms: config!.timeoutMs },
+    model: { provider: config!.provider, name: provider.model, reasoning: config!.reasoning, api: config!.api, temperature: config!.api === "chat" ? 0 : null, requests_per_minute: config!.requestsPerMinute, parallel, timeout_ms: config!.timeoutMs },
     limits: defaultLimits, extraction: extractionVersion, suites: Object.fromEntries(wanted.map(({ name, cases, repeats: n }) => [name, { cases: cases.map((c) => c.id), repeats: n }])),
     suite_hashes: Object.fromEntries(suiteFiles.map((file) => [file, fileHash(file)])), datasets: Object.fromEntries([...new Set(plan.map(({ rubric }) => rubric.data))].map((name) => [name, datasetOf(name).hash.slice(0, 16)])),
     planned: plan.length, skipped: [],

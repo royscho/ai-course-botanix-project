@@ -22,9 +22,9 @@ const auto = element => { element.dir = 'auto'; return element; };
 
 const modes = {
   live: ['Live', 'Asked by this version with a real model.'],
-  'same-model': ['Live, same model', "Roy's code, run again for this report with the model of V2."],
+  'same-model': ['Live, same model', "Roy's code, run again for this report with the model of the second run of V2."],
   rules: ['Rules, no model', 'The rules of the first version, run again for this report. They need no model.'],
-  historical: ['Saved run', 'Saved by its author with another model. Not repeated here.'],
+  historical: ['Saved run', 'Saved by its author. Not repeated here.'],
   scripted: ['Scripted, no model', 'Real tools in a fixed order. Says nothing about the choices of a model.']
 };
 function modeTag(parent, mode){

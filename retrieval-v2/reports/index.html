@@ -30,7 +30,7 @@
 <p id="frozen"></p></article>
 </div>
 <section id="matched" hidden>
-<h2>V2 and Roy's solution with the same model</h2>
+<h2>V2 and Roy's solution with the same small model</h2>
 <p id="matched-intro"></p>
 <div class="scroll" tabindex="0" role="region" aria-label="V2 and Roy's solution on the same questions"><table><thead><tr><th>Questions</th><th>System</th><th class="number">Correct</th><th class="number">Sources</th><th class="number">No accepted answer</th><th class="number">Tool calls</th><th class="number">Input tokens</th><th class="number">Median time</th><th>Right only here</th></tr></thead><tbody id="matched-rows"></tbody></table></div>
 <p class="note" id="matched-note"></p>
@@ -90,10 +90,11 @@ if(both.length){
 
 // One bar per system on the questions all of them were asked.
 const savedRun = 'roy-saved-final-graph-5';
-const bars = [shared, ...of('same-model', 'shared').slice(-1), ...of('rules', 'shared').slice(-1), ...of('historical', 'shared', savedRun)].filter(Boolean);
+const bars = [shared, ...of('historical', 'shared', savedRun), ...of('live', 'shared', M.about.paired).filter(s => s !== shared), ...of('same-model', 'shared').slice(-1), ...of('rules', 'shared').slice(-1)].filter(Boolean);
 for(const s of bars){
   const row = el('div', $('bars'), undefined, 'score' + (s.system === 'V2' ? ' good' : ''));
-  el('b', row, name(s));
+  const label = el('b', row, name(s));
+  if(s.mode !== 'rules') el('span', label, runOf.get(s.run).model, 'model');
   const track = el('div', row, undefined, 'track');
   const fill = el('i', track);
   fill.style.width = 100 * s.correct / s.scored + '%';
@@ -101,9 +102,9 @@ for(const s of bars){
   track.tabIndex = 0;
   track.setAttribute('role', 'img');
   track.setAttribute('aria-label', name(s) + ': ' + s.correct + ' of ' + s.scored + ' answers correct');
-  hover(track, [name(s), s.correct + ' of ' + s.scored + ' answers correct (' + Math.round(100 * s.correct / s.scored) + '%)', plural(s.cases, 'question')]);
+  hover(track, [name(s) + ', ' + runOf.get(s.run).model, s.correct + ' of ' + s.scored + ' answers correct (' + Math.round(100 * s.correct / s.scored) + '%)', plural(s.cases, 'question')]);
 }
-$('bars-note').textContent = 'The saved run has 10 of the 13 questions and used another model, so its bar is not a like-for-like comparison. The first version also has a separate test of 91 questions about choosing a rule: ' + share(M.v1.hybrid, M.v1.of) + ' with its local model and ' + share(M.v1.rules, M.v1.of) + ' with rules alone. That test does not score answers.';
+$('bars-note').textContent = 'gpt-6-luna-fast is the same model as gpt-6-luna with faster service. The saved run has 10 of the 13 questions, each asked three times, and more reasoning than V2 was given. The first version also has a separate test of 91 questions about choosing a rule: ' + share(M.v1.hybrid, M.v1.of) + ' with its local model and ' + share(M.v1.rules, M.v1.of) + ' with rules alone. That test does not score answers.';
 $('frozen').textContent = (M.frozen ? 'The question sets match the hashes that were saved before the first recorded run.' : 'The question sets changed after they were saved.') + ' The challenge questions were written by the author of V2, so they are not an independent blind test.';
 
 if(M.matched.length){
@@ -124,7 +125,7 @@ if(M.matched.length){
     if(!only.length) cell.textContent = '–';
   }
   const small = M.matched.reduce((n, m) => n + m.questions.length, 0);
-  $('matched-note').textContent = 'These are ' + small + ' questions, asked once each, so a difference of one or two answers can be chance. Roy built his agent for another, stronger model. His own saved runs are in the next table.';
+  $('matched-note').textContent = 'These are ' + small + ' questions, asked once each, so a difference of one or two answers can be chance. Roy built his agent for a stronger model. His saved runs with that model are in the next table.';
 }
 
 for(const s of [...M.summaries].sort((a, b) => Object.keys(modes).indexOf(a.mode) - Object.keys(modes).indexOf(b.mode))){
@@ -228,7 +229,8 @@ for(const run of M.runs.filter(r => r.mode === 'live')){
 const roySame = M.runs.find(r => r.mode === 'same-model');
 if(roySame) gaps.push(roySame.note);
 if(!of('same-model', 'shared').length) gaps.push("Roy's solution was not run with the model of V2, so there is no like-for-like comparison of accuracy with it.");
-if(challenge && challenge.asked === challenge.cases) gaps.push('Each challenge question was asked once per run, so nothing is known about how much those answers vary.');
+gaps.push("Roy's saved runs were not repeated on the same day as the runs of V2 with gpt-6-luna, and they have no challenge questions.");
+if(challenge && challenge.asked === challenge.cases) gaps.push('Each challenge question was asked once per run, so little is known about how much those answers vary.');
 gaps.push('The mailbox has 56 messages. Nothing here shows how the system behaves with thousands of messages.');
 gaps.push('Code checks that sources, quotes, numbers, dates and names are real. Whether a sentence means what its quote says still needs a reader' + (M.about.reviewer ? '. Reading was done by ' + M.about.reviewer.name + '.' : '.'));
 gaps.push('V2 answered with ' + [...new Set(M.runs.filter(r => r.mode === 'live').map(r => r.model))].join(' and ') + '. The emails were read by ' + M.reading.models.join(' and ') + '. Other models were not measured.');

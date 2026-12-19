@@ -51,15 +51,15 @@ const reviewed = (key: string) => {
 const rows: Row[] = [];
 const details: Record<string, Detail> = {};
 /** What each run was for. A recheck after reading failures must never stand for the score of a first try. */
-type Role = "compared" | "stopped" | "recheck";
+type Role = "scored" | "compared" | "stopped" | "recheck";
 const roles: Record<string, { role: Role; title: string }> = existsSync(folder("eval/run-roles.json")) ? readJson("eval/run-roles.json") : {};
 const runs: { id: string; system: string; mode: Mode; role?: Role; title?: string; note: string; model: string; settings: string; code: string | null; started: string | null; finished: string | null; planned: number | null; skipped: Run["skipped"] }[] = [];
 const numbered = (map: Map<string, number>, key: string) => { const n = (map.get(key) ?? 0) + 1; map.set(key, n); return n; };
 
 // The recorded live runs of this version.
 for (const { run, attempts } of readRuns()) {
-  const { role = run.finished && !run.skipped.length ? "compared" : "stopped", title = run.note || run.id } = roles[run.id] ?? {};
-  runs.push({ id: run.id, system: "V2", mode: "live", role, title, note: run.note, model: run.model.name, settings: `${run.model.provider}, reasoning ${run.model.reasoning ?? "default"}, temperature 0, ${run.model.parallel} questions at a time`, code: run.code, started: run.started, finished: run.finished, planned: run.planned, skipped: run.skipped });
+  const { role = run.finished && !run.skipped.length ? "scored" : "stopped", title = run.note || run.id } = roles[run.id] ?? {};
+  runs.push({ id: run.id, system: "V2", mode: "live", role, title, note: run.note, model: run.model.name, settings: `${run.model.provider}, reasoning ${run.model.reasoning ?? "default"}, ${run.model.temperature === null ? "no temperature setting" : `temperature ${run.model.temperature}`}, ${run.model.parallel} questions at a time`, code: run.code, started: run.started, finished: run.finished, planned: run.planned, skipped: run.skipped });
   const tries = new Map<string, number>();
   for (const { suite, id, repeat, data, question, answer } of attempts) {
     const base = `${run.id}/${suite}/${id}/${repeat}`;
@@ -144,7 +144,9 @@ function summarize(list: Row[]): Summary {
 const summaries = [...Map.groupBy(rows, ({ run, suite }) => `${run}/${suite}`).values()].map(summarize);
 
 const liveRuns = runs.filter(({ mode }) => mode === "live");
-const headline = liveRuns.filter(({ role }) => role === "compared").at(-1) ?? liveRuns.at(-1);
+const headline = liveRuns.filter(({ role }) => role === "scored" || role === "compared").at(-1) ?? liveRuns.at(-1);
+/** The run with the model that Roy's solution was also asked with. */
+const paired = liveRuns.filter(({ role }) => role === "compared").at(-1);
 
 /** Two runs on the questions that both of them were asked and the model answered. */
 function matched(a: string, b: string) {
@@ -198,8 +200,8 @@ const v1 = (() => {
 
 const tests = existsSync(folder("reports/offline/tests.json")) ? readJson<{ node: string; tests: { name: string; ok: boolean }[] }>("reports/offline/tests.json") : null;
 const measurements = {
-  about: { code: codeHash(), dataset: graph.dataset.hash.slice(0, 16), headline: headline?.id ?? null, reviewer: reviews ? { name: reviews.reviewer, method: reviews.method } : null },
-  runs, summaries, matched: headline && sameModel ? matched(headline.id, sameModel.id) : [], rows,
+  about: { code: codeHash(), dataset: graph.dataset.hash.slice(0, 16), headline: headline?.id ?? null, paired: paired?.id ?? null, reviewer: reviews ? { name: reviews.reviewer, method: reviews.method } : null },
+  runs, summaries, matched: paired && sameModel ? matched(paired.id, sameModel.id) : [], rows,
   cases: [...suites.shared!, ...suites.challenge!].map(({ id, question, data, tags, duplicateOf, gold, evidence: required }) => ({ id, suite: /^C/.test(id) ? "challenge" : "shared", question, data, tags: tags ?? [], duplicate_of: duplicateOf ?? null, gold: gold ?? null, required })),
   reading: { ...offline.reading[0]!, models: knowledge.coverage.models, nothing_found: knowledge.coverage.messagesWithNothing, input_tokens: knowledge.usage.input, output_tokens: knowledge.usage.output + knowledge.usage.reasoning, seconds: knowledge.seconds },
   changed_data: offline.reading.slice(1), extraction: offline.extraction, retrieval: offline.retrieval, scripted: scriptedRows, replay: offline.replay, frozen: offline.suites.length === 0, tests, v1,

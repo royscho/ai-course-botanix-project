@@ -126,7 +126,7 @@ const long = dataset.emails.filter(({ body }) => body.length > 160).map(({ id, b
 for (const file of files) {
   if (/(^|\/)(node_modules|dist|\.env)(\/|$)/.test(file)) secrets.push(`${file} must not be delivered`);
   const text = read(file);
-  if (/\bAIza[\w-]{30,}|\bAQ\.[\w-]{30,}|\bsk-[\w-]{20,}|\bgh[pousr]_\w{30,}|\bxox[bap]-|-----BEGIN [A-Z ]*PRIVATE KEY/.test(text)) secrets.push(`${file} looks like it has a key in it`);
+  if (/\bAIza[\w-]{30,}|\bAQ\.[\w-]{30,}|\bsk-[\w-]{20,}|\bgh[pousr]_\w{30,}|\bxox[bap]-|\beyJ[\w-]{20,}\.[\w-]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY/.test(text)) secrets.push(`${file} looks like it has a key in it`);
   for (const [name, value] of values) if (text.includes(value!)) secrets.push(`${file} has the value of ${name} in it`);
   if (/(?<![\w.])\/(Users|home|private\/tmp|var\/folders)\/\w|[A-Z]:\\Users\\/.test(text)) secrets.push(`${file} has a path of this computer in it`);
   const addresses = [...new Set(text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g) ?? [])].filter((address) => file.startsWith("reports/") || file.startsWith("data/") || !/\.example$|@example\.(com|org)$/.test(address));

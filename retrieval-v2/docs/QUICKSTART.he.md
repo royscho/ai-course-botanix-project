@@ -47,7 +47,18 @@ node retrieval-v2/run.mjs
 
 1. נכנסים לתיקייה `retrieval-v2`.
 2. מעתיקים את הקובץ `.env.example` לקובץ בשם `.env`.
-3. כותבים את המפתח אחרי `GEMINI_API_KEY=`. הקובץ `.env` נשאר במחשב ולא עולה ל-GitHub.
+3. כותבים את המפתח אחרי `GEMINI_API_KEY=`. למפתח של OpenAI יש בלוק משלו באותו קובץ. הקובץ `.env` נשאר במחשב ולא עולה ל-GitHub.
+
+יש לך מנוי ChatGPT, ו-Codex מותקן ומחובר במחשב? אפשר בלי מפתח. במקום שלב 3 כותבים בקובץ `.env` רק את שתי השורות האלה. השימוש יורד מהמכסה של המנוי. OpenAI ממליצה על מפתח לתוכנות שכותבים לבד, ולכן כדאי לבדוק שזה מותר במנוי שלך.
+
+</div>
+
+```
+RETRIEVAL_LOGIN=codex
+RETRIEVAL_MODEL=gpt-6-luna
+```
+
+<div dir="rtl">
 
 </div>
 
@@ -72,9 +83,10 @@ npm run ask -- "כמה מליסה נשארת בכל חודש אחרי ההזמנ
 
 | מה כתוב | מה לעשות |
 | --- | --- |
-| `No model is configured` | חסר מפתח. חוזרים לשלב 3. |
+| `No model is configured` | לא הוגדר מודל. חוזרים לשלב 3. |
 | `The model's quota is used up` | נגמרה המכסה החינמית. אם זו המכסה היומית, מנסים שוב מחר. |
 | `The model refused the key` | המפתח שגוי. כדאי להעתיק אותו שוב. |
+| `Codex is not signed in with ChatGPT` | מריצים `codex login` ומתחברים. |
 | `npm ci failed` | בהרצה הראשונה צריך חיבור לאינטרנט. |
 
 עוד פרטים: [התוצאות](RESULTS.he.md), [כל הפקודות](../README.md).

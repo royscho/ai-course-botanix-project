@@ -5,6 +5,10 @@
    "ok": true
   },
   {
+   "name": "the agent is told from which time the messages are",
+   "ok": true
+  },
+  {
    "name": "answers without real evidence are refused",
    "ok": true
   },
@@ -58,6 +62,22 @@
   },
   {
    "name": "busy services are tried again, used up quotas and wrong keys are not",
+   "ok": true
+  },
+  {
+   "name": "the responses format carries tools, results and earlier thinking",
+   "ok": true
+  },
+  {
+   "name": "the responses format: structured replies, and replies that are cut off or failed",
+   "ok": true
+  },
+  {
+   "name": "a ChatGPT plan is used through the login of Codex, and a login that ran out is renewed once",
+   "ok": true
+  },
+  {
+   "name": "a missing, signed out or silent Codex, and a plan without usage left, are said plainly",
    "ok": true
   },
   {
@@ -206,6 +226,10 @@
   },
   {
    "name": "long lists are cut openly and can be continued",
+   "ok": true
+  },
+  {
+   "name": "a search in a wrong year says when the messages were sent",
    "ok": true
   },
   {
