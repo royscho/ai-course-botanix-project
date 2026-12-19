@@ -1,0 +1,701 @@
+{
+  "THR-001": {
+    "fingerprint": "cfbf091e16246a56c8e825594e587df68d40de60665c97ed827f01599de1f41a",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-001"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "peppermint"
+        }
+      ]
+    }
+  },
+  "THR-002": {
+    "fingerprint": "7983b75295da024c760b5110db60371d2d7e011ca2c91875f37ed808cd9eb44e",
+    "facts": {
+      "agreements": [
+        {
+          "sources": [
+            "MSG-002",
+            "MSG-005"
+          ],
+          "supplier": "Selssen",
+          "product": "lemon balm seeds",
+          "monthly_seeds": 600,
+          "exclusive": true
+        }
+      ],
+      "deliveries": [
+        {
+          "sources": [
+            "MSG-005"
+          ],
+          "supplier": "Selssen",
+          "product": "lemon balm seeds",
+          "seeds": 600,
+          "slip": "S-101"
+        }
+      ]
+    }
+  },
+  "THR-004": {
+    "fingerprint": "7fb405543073ebbdf568dc47248fc7543608e9926b97a61be9ccc78178700b1a",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-006"
+          ],
+          "categories": [
+            "Out of stock"
+          ],
+          "product": "chamomile"
+        }
+      ]
+    }
+  },
+  "THR-007": {
+    "fingerprint": "e47769cd5a4790fbc9d2c3b82b47689576ea4b801ad59e8c522a42b4c522e7fb",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-011"
+          ],
+          "categories": [
+            "Packaging"
+          ],
+          "product": "calendula"
+        }
+      ]
+    }
+  },
+  "THR-009": {
+    "fingerprint": "0e616cc44456d5f3e1a58e26b6782ef0f7eae525e2371a21ad45f517f1e6abc2",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-013"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "basil"
+        }
+      ]
+    }
+  },
+  "THR-011": {
+    "fingerprint": "502aca47c8e114bdbb6161126392d965ecd4d12438e0a10341eeacd25aec71b0",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-016"
+          ],
+          "categories": [
+            "Out of stock"
+          ],
+          "product": "peppermint"
+        }
+      ]
+    }
+  },
+  "THR-012": {
+    "fingerprint": "c52e49a158af3f8c7c920d81c11e4e9b84c2dc98cbf086ea4e10ffd062504bf2",
+    "facts": {
+      "yields": [
+        {
+          "sources": [
+            "MSG-017",
+            "MSG-018"
+          ],
+          "seeds": "lemon balm seeds",
+          "fresh": "fresh lemon balm",
+          "seed_count": 100,
+          "kg": 1
+        }
+      ]
+    }
+  },
+  "THR-013": {
+    "fingerprint": "45ec0abf6fe0d1a67d7be29c7c91479b53bb9ec3c9ae8eee80a185e77919e7d0",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-019"
+          ],
+          "categories": [
+            "Quality"
+          ],
+          "product": "sage"
+        }
+      ]
+    }
+  },
+  "THR-014": {
+    "fingerprint": "b8ab54807198ea68dd6395f2c122a97c2b0e566bd368f477656b37365d43044e",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-020"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "lemon balm"
+        }
+      ]
+    }
+  },
+  "THR-015": {
+    "fingerprint": "7e641164ed8087b0e6235d3dcf6b4c6901e51f21f01a939140e3cfd93b1308c6",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-022"
+          ],
+          "categories": [
+            "Out of stock"
+          ],
+          "product": "calendula"
+        }
+      ]
+    }
+  },
+  "THR-016": {
+    "fingerprint": "aafc5c857b8ddd08627c01294e2df78f61a74bac5853bcc996d01dc192e50ccb",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-027"
+          ],
+          "categories": [
+            "Billing"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-017": {
+    "fingerprint": "7e99ba3463c553d5fe1a108e6eac47c0357c23020f9c5a3d1132549f818b20f8",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-029"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "basil"
+        }
+      ]
+    }
+  },
+  "THR-018": {
+    "fingerprint": "f95ecbe6b35bf140c070912d0b88ba37dc4a414581f14b61c718536b6744ce80",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-030"
+          ],
+          "categories": [
+            "Out of stock"
+          ],
+          "product": "common sage"
+        }
+      ]
+    }
+  },
+  "THR-019": {
+    "fingerprint": "800e618dc2de5aadd9d7020349631dd03ac4db86439cf0c4a97b0899f2d7e1d5",
+    "facts": {
+      "orders": [
+        {
+          "sources": [
+            "MSG-031",
+            "MSG-032"
+          ],
+          "customer": "Buyfon",
+          "product": "fresh lemon balm",
+          "monthly_kg": 4
+        }
+      ]
+    }
+  },
+  "THR-020": {
+    "fingerprint": "39b8e660032c69ab9ecfde9b4f97e0d25ca3a4f121c3f94206369221310e6cc7",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-033"
+          ],
+          "categories": [
+            "Packaging"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-021": {
+    "fingerprint": "a32be03afe76e030f6e06eaae4f2ced906f5eebc4dd57535fd5d58dcae1c3460",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-034"
+          ],
+          "categories": [
+            "Late delivery"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-022": {
+    "fingerprint": "6cdb3b164ae3b9f3596b53ebc218887874637c474625b20ac82d5f57e0170b68",
+    "facts": {
+      "deliveries": [
+        {
+          "sources": [
+            "MSG-035",
+            "MSG-036"
+          ],
+          "supplier": "Selssen",
+          "product": "lemon balm seeds",
+          "seeds": 600,
+          "slip": "S-127"
+        }
+      ]
+    }
+  },
+  "THR-023": {
+    "fingerprint": "91254592115d6f9dea3d010a190ce319c5abdebe5ae9df0a7cecfc8bf44b8ee6",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-037"
+          ],
+          "categories": [
+            "Slow response"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-024": {
+    "fingerprint": "c1c66650f9cff5a052e125e0f589be46f85977f4eef2cc13591fd9008aaa22e1",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-038"
+          ],
+          "categories": [
+            "Out of stock"
+          ],
+          "product": "lemon balm"
+        }
+      ]
+    }
+  },
+  "THR-025": {
+    "fingerprint": "745f0e645df01d44f52351f508dc42b55a81a8577ede85e2d59b29608422c7c2",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-039"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "chamomile"
+        }
+      ]
+    }
+  },
+  "THR-026": {
+    "fingerprint": "6247ab484ed001b530baa098c3ad8a1c451a546f8e61b5803f93ad97d0091550",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-040"
+          ],
+          "categories": [
+            "Quality"
+          ],
+          "product": "chopped peppermint"
+        }
+      ]
+    }
+  },
+  "THR-027": {
+    "fingerprint": "a6d5291c8ec67039df6318582457bcc357ec05078385e5346d0fcb7939b500b7",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-041"
+          ],
+          "categories": [
+            "Out of stock"
+          ],
+          "product": "holy basil"
+        }
+      ]
+    }
+  },
+  "THR-028": {
+    "fingerprint": "28a65d6f14241a3cd040409c09a1d193fe580b2fae4c30ee5e8da6e033741ee0",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-042"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "calendula"
+        }
+      ]
+    }
+  },
+  "THR-029": {
+    "fingerprint": "d48a57153f02ff7d7be615d54ea2c5dc52d4c88f4abbe222fb1d55e423aa6ac2",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-043"
+          ],
+          "categories": [
+            "Packaging"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-030": {
+    "fingerprint": "5de0f44e96ba6f8cb3a27a9b23941295c4268faed75c7573efe521b436f99677",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-044"
+          ],
+          "categories": [
+            "Out of stock"
+          ],
+          "product": "German chamomile"
+        }
+      ]
+    }
+  },
+  "THR-031": {
+    "fingerprint": "a688b0d5dca050150449380cff47bff193f9820993d94258d90220020b25c8ce",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-045"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "holy basil"
+        }
+      ]
+    }
+  },
+  "THR-032": {
+    "fingerprint": "b346dd4d629e01f71a3f8290f90f94b81012ac77c462ebf5474a8d59aa0b7d0f",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-046"
+          ],
+          "categories": [
+            "Billing"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-033": {
+    "fingerprint": "1e1a0d7bae7d843dabd81e5bf916879efee755447adc9a85ff15429147ee2fe4",
+    "facts": {}
+  },
+  "THR-034": {
+    "fingerprint": "a1cc86616a70e4155e7b9675eadbf8c46dcac8c8a9ebc2993394762fce759fe2",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-049"
+          ],
+          "categories": [
+            "Packaging"
+          ],
+          "product": "peppermint"
+        }
+      ]
+    }
+  },
+  "THR-035": {
+    "fingerprint": "c981f0aa12dd7a82bb1ec8585e0fa930ac12615b32581ccf0d948cf9c7e5a2e7",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-050"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "lemon balm"
+        }
+      ]
+    }
+  },
+  "THR-036": {
+    "fingerprint": "0fd0cb6aff0260cba392e96612103f0cf5ee65d894dcec76ff769cc89d0637f6",
+    "facts": {
+      "deliveries": [
+        {
+          "sources": [
+            "MSG-051",
+            "MSG-052"
+          ],
+          "supplier": "Selssen",
+          "product": "lemon balm seeds",
+          "seeds": 600,
+          "slip": "S-154"
+        }
+      ]
+    }
+  },
+  "THR-037": {
+    "fingerprint": "e9a3280ffebb0aa3f82d395a6af4270754cb72f3a3ecad42171eae6f916deac9",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-053"
+          ],
+          "categories": [
+            "Quality"
+          ],
+          "product": "calendula"
+        }
+      ]
+    }
+  },
+  "THR-038": {
+    "fingerprint": "671abf00fe607a26a1d0f9d01e7d2e3fea100ac872566a2e71c6202f9fc2bc5a",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-054"
+          ],
+          "categories": [
+            "Late delivery"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-039": {
+    "fingerprint": "4c063ede69e3ed275497ceb0ab2825a57d04bed621479600e653cec7ee94f26a",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-055"
+          ],
+          "categories": [
+            "Slow response"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-040": {
+    "fingerprint": "3defb608de2f9bf99ab5cfe3fd6c96b32f1337f64f46ef77ad007d09feb5261f",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-056"
+          ],
+          "categories": [
+            "Out of stock"
+          ],
+          "product": "peppermint"
+        }
+      ]
+    }
+  },
+  "THR-041": {
+    "fingerprint": "bb416cc42b8b7157d42feea70b5eb5e8c28931d592f91835a55323722d5b6f67",
+    "facts": {}
+  },
+  "THR-042": {
+    "fingerprint": "f38253c7e5a0fd4c104ce746d7b59efb59184b7af30cd45d753c1588aa0d94d9",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-059"
+          ],
+          "categories": [
+            "Late delivery"
+          ]
+        }
+      ]
+    }
+  },
+  "THR-043": {
+    "fingerprint": "2eeb62c1d90500b2b9c7f3c25877fe812096718de5314b05b0256a8d51b01af8",
+    "facts": {
+      "roles": [
+        {
+          "sources": [
+            "MSG-061"
+          ],
+          "project": "Centella for Shannel",
+          "customer": "Shannel",
+          "product": "Centella",
+          "person": "Steph",
+          "role": "MANAGES"
+        }
+      ]
+    }
+  },
+  "THR-044": {
+    "fingerprint": "df143f664a52310498caf4b570cb071a6eb986a17a7b3fd5581ea58562834830",
+    "facts": {
+      "roles": [
+        {
+          "sources": [
+            "MSG-063",
+            "MSG-064"
+          ],
+          "project": "Centella for Shannel",
+          "customer": "Shannel",
+          "product": "Centella",
+          "person": "Diego",
+          "role": "OFFERS_TO_HELP"
+        }
+      ]
+    }
+  },
+  "THR-045": {
+    "fingerprint": "f8b3a15a4c3713b0f3432e2e03331f38a8506554db60d467827b62588fe306fa",
+    "facts": {
+      "complaints": [
+        {
+          "sources": [
+            "MSG-072"
+          ],
+          "categories": [
+            "Late delivery"
+          ],
+          "product": "sage",
+          "uncertain": true
+        }
+      ],
+      "shipments": [
+        {
+          "sources": [
+            "MSG-066"
+          ],
+          "booking": null,
+          "action": "promised",
+          "detail": "Tuesday delivery promised to Alder House.",
+          "customer": "Alder House",
+          "product": "sage"
+        },
+        {
+          "sources": [
+            "MSG-072"
+          ],
+          "booking": null,
+          "action": "arrived",
+          "detail": "Alder House reported arrival on Wednesday.",
+          "customer": "Alder House",
+          "product": "sage"
+        }
+      ]
+    }
+  },
+  "THR-046": {
+    "fingerprint": "262c0deb6059a1e766daef9bf77968b57f8ba91d56fe60a3b73c277ef7e967b9",
+    "facts": {
+      "shipments": [
+        {
+          "sources": [
+            "MSG-067",
+            "MSG-071"
+          ],
+          "booking": "PU-317",
+          "board_time": "15:00",
+          "action": "packed",
+          "detail": "The packing board still showed 15:00. Packed by 13:30, the box was still there at 15:10.",
+          "customer": "Alder House",
+          "product": "sage"
+        }
+      ]
+    }
+  },
+  "THR-047": {
+    "fingerprint": "20ea0ae5bbdc1913389648bf6c08102557763e9ce09223e4fafddd270e1ab7a5",
+    "facts": {
+      "shipments": [
+        {
+          "sources": [
+            "MSG-068"
+          ],
+          "booking": "PU-317",
+          "action": "requested",
+          "detail": "Courier asked to move Tuesday pickup from 15:00 to noon."
+        },
+        {
+          "sources": [
+            "MSG-069"
+          ],
+          "booking": "PU-317",
+          "action": "approved",
+          "detail": "Michael agreed to noon."
+        },
+        {
+          "sources": [
+            "MSG-070"
+          ],
+          "booking": "PU-317",
+          "departure_time": "12:00",
+          "action": "departed",
+          "detail": "Courier reported leaving at noon on Tuesday."
+        }
+      ]
+    }
+  }
+}

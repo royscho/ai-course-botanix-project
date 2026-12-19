@@ -5,3 +5,9 @@
 node_modules/
 .venv/
 __pycache__/
+
+# Keep local benchmark transcripts and runtime records out of Git.
+/agent/agents/botanix-v3/benchmark/results/
+/agent/agents/botanix-v3/**/*.jsonl
+/agent/agents/botanix-v3/**/*.ndjson
+/agent/agents/botanix-v2-surprise/

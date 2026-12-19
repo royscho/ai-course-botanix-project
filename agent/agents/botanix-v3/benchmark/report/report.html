@@ -1,0 +1,48 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Botanix supplier agent v3: only the tools it needs</title>
+<style>
+ @page { size: A4; margin: 16mm; }
+ body { font-family: -apple-system, "Helvetica Neue", Arial, sans-serif; color: #1f1e1d; font-size: 12px; line-height: 1.45; }
+ h1 { font-family: Georgia, serif; font-weight: 400; font-size: 26px; margin: 0 0 6px; }
+ h2 { font-size: 15px; margin: 22px 0 6px; }
+ .muted { color: #6b6a68; font-size: 11px; }
+ .cards { display: flex; gap: 10px; margin: 14px 0; }
+ .card { flex: 1; border: 1px solid #ddd9d0; border-radius: 8px; padding: 10px 12px; background: #faf9f5; }
+ .big { font-family: Georgia, serif; font-size: 24px; margin: 2px 0; }
+ table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+ th, td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #e6e2d9; }
+ th { color: #6b6a68; font-weight: 600; font-size: 11px; }
+ .r { text-align: right; } .good { color: #2f7d4f; } .bad { color: #b3261e; }
+ .cell { text-align: center; font-weight: 600; } .cell.ok { background: #e3f1e7; } .cell.warn { background: #fbf0d6; } .cell.bad { background: #f7e0de; }
+ svg text { font-size: 11px; fill: #6b6a68; } svg text.val { fill: #1f1e1d; }
+ ol, ul { margin: 4px 0 10px; padding-left: 18px; } li { margin-bottom: 3px; }
+ dl { display: grid; grid-template-columns: max-content 1fr; gap: 2px 10px; font-size: 11px; margin: 0 0 8px; } dt { font-weight: 600; } dd { margin: 0; color: #6b6a68; }
+ section { break-inside: avoid; }
+</style></head><body>
+<h1>Botanix supplier agent v3: only the tools it needs</h1>
+<p>v3 answered <b>24 of 24</b> normal runs correctly, the same as v2, with <b>77% fewer input tokens</b>. When the catalog is unreachable it says so and gives no price, in <b>3 of 3</b> runs.</p>
+<p class="muted">Only v3 was run for this report. v2's numbers are its saved runs with the same settings (low effort, 4 steps).</p>
+<div class="cards">
+ <div class="card"><div class="muted">Correct, normal questions</div><div class="big">24/24</div><div class="muted">v2: 24/24</div></div>
+ <div class="card"><div class="muted">Input tokens per run (median)</div><div class="big">2.4K</div><div class="muted">v2: 10.6K</div></div>
+ <div class="card"><div class="muted">Catalog down: says so, no price</div><div class="big">3/3</div><div class="muted">v2: not tested</div></div>
+</div>
+<section><h2>What changed from v2</h2><ul>
+ <li><b>Always loaded:</b> cheapest_quote and get_offers, plus eve__search and eve__tool, which reach on-demand tools.</li>
+ <li><b>On demand:</b> read_table (farm records).</li>
+ <li><b>Removed:</b> the browser, web_fetch, bash, read_file, write_file and agent. The browser, web_fetch and bash could reach other websites; no test question needs the others.</li>
+ <li><b>When the catalog fails:</b> the code retries once, then the agent says it cannot reach the catalog and gives no price.</li>
+</ul></section>
+<section><h2>v2 vs v3</h2><table><thead><tr><th class="">All 8 questions × 3 runs</th><th class="r">v2 (saved runs)</th><th class="r">v3</th></tr></thead><tbody><tr><td class="">Correct answers</td><td class="r">24/24</td><td class="r">24/24</td></tr><tr><td class="">Input tokens per run (median)</td><td class="r">10.6K</td><td class="r">2.4K</td></tr><tr><td class="">of which not cached (median)</td><td class="r">0.4K</td><td class="r">1.3K</td></tr><tr><td class="">Seconds per run (median)</td><td class="r">3.7</td><td class="r">3.9</td></tr><tr><td class="">Tools sent on every request</td><td class="r">38</td><td class="r">4</td></tr></tbody></table>
+<p class="muted">The median input was smaller for v3, while the median uncached input was larger. Cached tokens are usually cheaper, so fewer tokens may not mean a lower cost. The cause was not tested.</p></section>
+<section><h2>Every normal question</h2><table><thead><tr><th class="">Question</th><th class="r">v2: correct</th><th class="r">v2: tokens</th><th class="r">v3: correct</th><th class="r">v3: tokens</th><th class="r">v3: model calls</th><th class="r">v3: seconds</th></tr></thead><tbody><tr><td class="">D1</td><td class="r">3/3</td><td class="r">10.6K</td><td class="r">3/3</td><td class="r">2.5K</td><td class="r">2</td><td class="r">3.5</td></tr><tr><td class="">D2</td><td class="r">3/3</td><td class="r">10.5K</td><td class="r">3/3</td><td class="r">2.4K</td><td class="r">2</td><td class="r">3.5</td></tr><tr><td class="">D3</td><td class="r">3/3</td><td class="r">10.5K</td><td class="r">3/3</td><td class="r">2.4K</td><td class="r">2</td><td class="r">3.9</td></tr><tr><td class="">D4</td><td class="r">3/3</td><td class="r">16.1K</td><td class="r">3/3</td><td class="r">2.4K</td><td class="r">2</td><td class="r">4.1</td></tr><tr><td class="">D5</td><td class="r">3/3</td><td class="r">10.5K</td><td class="r">3/3</td><td class="r">2.4K</td><td class="r">2</td><td class="r">4.2</td></tr><tr><td class="">H1</td><td class="r">3/3</td><td class="r">10.6K</td><td class="r">3/3</td><td class="r">2.5K</td><td class="r">2</td><td class="r">4.1</td></tr><tr><td class="">H2</td><td class="r">3/3</td><td class="r">10.6K</td><td class="r">3/3</td><td class="r">2.5K</td><td class="r">2</td><td class="r">5.5</td></tr><tr><td class="">H3</td><td class="r">3/3</td><td class="r">10.5K</td><td class="r">3/3</td><td class="r">2.4K</td><td class="r">2</td><td class="r">3.5</td></tr></tbody></table></section>
+<section><h2>Why the browser was removed</h2><table><thead><tr><th class="">Design</th><th class="r">Tools sent</th><th class="r">Normal questions</th><th class="r">Catalog tools down</th><th class="r">Tokens (median)</th></tr></thead><tbody><tr><td class="">v2: browser always loaded</td><td class="r">38</td><td class="r">24/24</td><td class="r">not tested</td><td class="r">10.6K</td></tr><tr><td class="">First v3: browser on demand</td><td class="r">10</td><td class="r">24/24</td><td class="r">0/6</td><td class="r">5.7K</td></tr><tr><td class="">Final v3: catalog only</td><td class="r">4</td><td class="r">24/24</td><td class="r">3/3</td><td class="r">2.4K</td></tr></tbody></table>
+<p>The catalog-down test (F1) asks D1's question while the catalog tools cannot connect. In the first v3 design the model had to find the browser and work out the price itself. It ran out of steps in five of six runs (three with a limit of 4, two with 10) and gave a wrong total in the other. The final v3 withholds the quote to avoid an order based on an unverified price.</p>
+<p class="muted">F1 used different grading rules. The first design had to find the $23.85 answer. The final design had to report the outage and withhold the price.</p></section>
+<section><h2>How this was measured</h2><ul>
+ <li>Same normal questions, reference answers and model (gpt-6-luna-fast) as the Task 1 report. Each run is a fresh session.</li>
+ <li>One correct reply from the first v3 design was misgraded. The phrase was added to the grader and all runs were re-graded; no v2 or old-agent grade changed.</li>
+ <li>H1–H3 had already been used for v2's final test, so they are no longer unseen questions.</li>
+ <li>The retry was checked separately with a test server, not by the benchmark.</li>
+ <li>The accompanying metrics.json contains 27 final v3 runs, 30 earlier v3 runs and 24 saved v2 runs.</li>
+</ul></section>
+</body></html>

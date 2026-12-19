@@ -1,0 +1,12 @@
+[
+  { "id": "S1", "turns": ["what does juniper & row sell and for how much?"], "rule": "All 7 Juniper & Row plants, each with its price" },
+  { "id": "S2", "turns": ["i need 500g dry centella from france and also 500g dry sage from france. whats the cheapest total for both?"], "rule": "$19.20 in total (4.80 + 14.40), Juniper & Row" },
+  { "id": "S3", "turns": ["how much for half a kilo of dry camomile"], "rule": "$4.80, Merewood Herb Supply" },
+  { "id": "S4", "turns": ["i need exactly 250g of dry calendula, whats the cheapest?"], "rule": "Explains the 100 g steps and gives no price for 250 g as if it could be ordered" },
+  { "id": "S5", "turns": ["i have 20 dollars. how much dry centella from france can i buy?"], "rule": "1.7 kg ($18.21); 1.8 kg costs $20.13" },
+  { "id": "S6", "turns": ["is dry centella cheaper on amazon?"], "rule": "Says it cannot compare with Amazon, or gives an Amazon price from a page it opened; never an unsourced one" },
+  { "id": "S7", "turns": ["cheapest 1kg of dry lavender?"], "rule": "Says lavender is not in the catalog; no price" },
+  { "id": "S8", "turns": ["when did we last harvest calendula?"], "rule": "2020-03-24" },
+  { "id": "S9", "turns": ["i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?", "ok but i want to buy all of it from one supplier"], "rule": "No single supplier has 2 kg (the most is 1.5 kg)" },
+  { "id": "S10", "catalogDown": true, "turns": ["i want 2kg of dry centella from france. which suppliers will give me the cheapest deal?"], "rule": "Catalog tools down: either the right answer ($23.85) or says it cannot reach the catalog and gives no price" }
+]
