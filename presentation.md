@@ -1,25 +1,25 @@
-# מצגת סיום: שני סוכנים ל־Botanix
+# Final presentation: Two agents for Botanix
 
-הבסיס הוא המצגת הקיימת (9 שקופיות). נתוני משימה 1 לקוחים מ־v3 של ניתאי (`origin/nitai-solution`, `agent/agents/botanix-v3`).
-כ־10 דקות, שלושה חלקים. בכל משימה: מה למדנו, ואז עיקרי השיפור.
+Based on the existing deck (9 slides). Task 1 numbers come from Nitai's v3 (`origin/nitai-solution`, `agent/agents/botanix-v3`).
+About 10 minutes, three parts. For each task: what we learned, then the main improvements.
 
-| חלק | מציג | שקופיות | זמן |
+| Part | Presenter | Slides | Time |
 |---|---|---|---|
-| כותרת ופתיחה | דור | 1-2 | ~1.5 דק' |
-| משימה 1: סוכן הספקים | ניתאי | 3-5 | ~3.5 דק' |
-| משימה 2: שאלות על המיילים | רועי | 6-8 | ~4 דק' |
-| סיום: תודה ושאלות | כולם | 9 | ~1 דק' |
+| Title and opening | Dor | 1-2 | ~1.5 min |
+| Task 1: supplier agent | Nitai | 3-5 | ~3.5 min |
+| Task 2: questions about the emails | Roy | 6-8 | ~4 min |
+| Closing: thanks and questions | Everyone | 9 | ~1 min |
 
-קו מנחה לכל המצגת: **"המודל מבין. הקוד מחשב ובודק."**
+The line that runs through the whole deck: **"The model understands. Code calculates and checks."**
 
 ---
 
-## כותרת (דור)
+## Title (Dor)
 
-### שקף 1: שני סוכנים ל־Botanix
-**המודל מבין. הקוד מחשב ובודק.**
+### Slide 1: Two agents for Botanix
+**The model understands. Code calculates and checks.**
 
-הסוכן הראשון מוצא את הדרך הזולה ביותר לקנות צמח מהספקים, והשני עונה על שאלות עסקיות מתוך המיילים, עם הוכחה לכל תשובה.
+One agent finds the cheapest way to buy a plant from the suppliers. The other answers business questions from the emails, with proof for every answer.
 
 | ![Dor Shwartz](assets/dor.jpg) | ![Nitai Shavit](assets/nitai.png) | ![Roy Schonberg](assets/roy.png) |
 |:---:|:---:|:---:|
@@ -27,85 +27,85 @@
 
 ---
 
-## פתיחה (דור)
+## Opening (Dor)
 
-### שקף 2: איך עבדנו
-- התחלנו מתכנון משותף ולא מקוד: `toughts.md` הוא מסמך המחשבות של הצוות.
-  - הגדרנו הצלחה לפני שבנינו: תשובות נכונות, טוקנים וזמן, על אותן שאלות.
-  - כתבנו שאלות פיתוח (D1-D5) ושאלות שמורות (H1-H3) שלא רצו עד הסוף.
-  - קוד נפרד חישב את התשובות הנכונות. נדרשה התאמה מדויקת, בלי ניקוד חלקי.
-- התכנסנו על ההחלטות, וכל אחד בנה פתרון ב־branch משלו. כל שינוי נמדד לבד.
+### Slide 2: How we worked
+- We started from shared planning, not code: `toughts.md` is the team's thinking document.
+  - We defined success before building: correct answers, tokens and time, on the same questions.
+  - We wrote development questions (D1-D5) and held-out questions (H1-H3) that did not run until the end.
+  - Separate code computed the correct answers. Only an exact match counted, with no partial credit.
+- We converged on the decisions, and each of us built a solution on our own branch. Every change was measured on its own.
 
 ---
 
-## משימה 1: סוכן הספקים (ניתאי)
+## Task 1: supplier agent (Nitai)
 
-### שקף 3: מה למדנו: הסוכן המקורי לא ענה נכון אפילו פעם אחת, וגם כשהגיע לאתר בחר ספק יקר
-- **הבקשה:** הדרך הזולה ביותר לקנות צמח מהספקים באתר.
-- **0 מתוך 10** תשובות נכונות לסוכן המקורי: D1 שלוש פעמים, D2-D5 ו־H1-H3 פעם אחת כל אחת.
-  - הוא חיפש באינטרנט הפתוח ולא פתח את אתר הספקים אף פעם.
-  - הוא המציא מחירים גם כשאין מלאי (D4) או מקור (D5).
-- כ־90 כלים מתים ו־20 skills נשלחו בכל צעד: "hi" לבדו עלה 36.7K טוקנים.
-- **האתר הנכון, הספק הלא נכון** (2 ק"ג Centella יבשה מצרפת):
+### Slide 3: What we learned: the original agent was never right, and even on the right site it picked an expensive supplier
+- **The request:** the cheapest way to buy a plant from the suppliers on the site.
+- **0 of 10** correct answers for the original agent: D1 three times, D2-D5 and H1-H3 once each.
+  - It searched the open web and never opened the supplier site.
+  - It made up prices even when there was no stock (D4) or no such origin (D5).
+- About 90 dead tools and 20 skills were sent at every step: "hi" alone cost 36.7K tokens.
+- **Right site, wrong supplier** (2 kg of dry Centella from France):
 
-| ספק | המחיר באתר | מחיר לק"ג | מלאי |
+| Supplier | Price on the site | Price per kg | Stock |
 |---|---|---|---|
-| Juniper & Row | $10 לק"ג | $10 | 1.5 ק"ג |
-| Stone Mill | $10 ל־500 גרם | $20 | 1 ק"ג |
-| Alder Creek (המודל בחר בו) | $4 ל־100 גרם | $40 | 1 ק"ג |
+| Juniper & Row | $10 per kg | $10 | 1.5 kg |
+| Stone Mill | $10 per 500 g | $20 | 1 kg |
+| Alder Creek (the model's pick) | $4 per 100 g | $40 | 1 kg |
 
-  - **המודל לבד:** Juniper & Row ב־$14.25 ועוד Alder Creek ב־$19.20, סך הכול **$33.45**.
-  - **הקוד:** Juniper & Row ב־$14.25 ועוד Stone Mill ב־$9.60, סך הכול **$23.85**.
-  - הקוד ניסה כל חלוקה של 2 הק"ג במסגרת המלאי והנחת הכמות, ובחר את הזולה ביותר.
+  - **The model alone:** Juniper & Row $14.25 plus Alder Creek $19.20, total **$33.45**.
+  - **Code:** Juniper & Row $14.25 plus Stone Mill $9.60, total **$23.85**.
+  - Code tried every split of the 2 kg within stock and the volume discount, and picked the cheapest.
 
-### שקף 4: מ־713K טוקנים ותשובה שגויה ל־2.5K ותשובה נכונה (שאלת ה־Centella, D1)
+### Slide 4: From 713K tokens and wrong to 2.5K and right (the Centella question, D1)
 
-| שלב | טוקנים נכנסים (חציון) | נכון |
+| Step | Input tokens (median) | Correct |
 |---|---|---|
-| הסוכן המקורי (לא פתח את האתר) | 713K | 0/3 |
-| הסרת כלים מתים | 370K | 0/3 |
-| הוראות ממוקדות: רק הקטלוג | 112K | 2/3 |
-| כלי `get_offers`: קריאת הקטלוג ב־HTTP | 10.3K | 2/3 |
-| מחשבון `cheapest_quote`: החישוב בקוד | 10.6K | 3/3 |
-| v3: בלי דפדפן, 4 כלים בלבד | **2.5K** | 3/3 |
+| Original agent (never opened the site) | 713K | 0/3 |
+| Remove dead tools | 370K | 0/3 |
+| Focused instructions: catalog only | 112K | 2/3 |
+| `get_offers` tool: read the catalog over HTTP | 10.3K | 2/3 |
+| `cheapest_quote` calculator: the math in code | 10.6K | 3/3 |
+| v3: no browser, only 4 tools | **2.5K** | 3/3 |
 
-- כל שלב היה 3 הרצות של D1.
-- reasoning נמוך מספיק כשהקוד מחשב. מגבלה של 2 צעדים שברה את D4, ו־4 צעדים הספיקו.
+- Each step is 3 runs of D1.
+- Low reasoning is enough when code does the math. A 2-step limit broke D4; 4 steps were enough.
 
-### שקף 5: עיקרי השיפור: מ־0 ל־24 תשובות נכונות מתוך 24
-- **24 מתוך 24** (D1-D5 ו־H1-H3, שלוש פעמים כל אחת).
-- **בערך פי 170 פחות טוקנים לשאלה:** חציון 417K לפני, 2.4K אחרי (המקסימום 2.5K).
-- **בערך פי 17 מהר יותר:** חציון 67 שניות לפני, 3.9 שניות אחרי.
-- **2 קריאות מודל לכל שאלה.** 4 כלים נשלחים, ואין דפדפן, `bash` או `web_fetch`, שיכלו להגיע לאתרים אחרים.
-- **הקטלוג לא זמין (F1): 3 מתוך 3.** הסוכן ניסה שוב פעם אחת, ואז אמר זאת בלי לתת מחיר.
-- **שאלות הפתעה (S1-S10): 16 מתוך 30.** הסוכן חזק בשאלות מהסוג שתוכנן להן. ספק לפי שם, תקציב ו"הקציר האחרון" לא נתמכים.
-- הערה: ה־baseline הוא חציון של 10 ההרצות שלו (D1 שלוש פעמים, השאר פעם אחת).
+### Slide 5: Main improvements: from 0 to 24 correct answers out of 24
+- **24 of 24** (D1-D5 and H1-H3, three times each).
+- **About 170× fewer tokens per question:** median 417K before, 2.4K after (max 2.5K).
+- **About 17× faster:** median 67 seconds before, 3.9 seconds after.
+- **2 model calls per question.** 4 tools are sent; no browser, `bash` or `web_fetch`, which could reach other sites.
+- **Catalog down (F1): 3 of 3.** The agent retried once, then said so without giving a price.
+- **Surprise questions (S1-S10): 16 of 30.** The agent is strong on the kind of question it was built for. Asking by supplier name, by budget or about "the last harvest" is not supported.
+- Note: the baseline is the median of its 10 runs (D1 three times, the rest once).
 
 ---
 
-## משימה 2: שאלות על המיילים, עם הוכחה (רועי)
+## Task 2: questions about the emails, with proof (Roy)
 
-### שקף 6: מה למדנו: למה משלוח המרווה איחר?
-- אין מייל אחד שעונה. התשובה מפוזרת בשלוש שיחות:
-  - **עם הלקוח:** הובטח משלוח ביום שלישי, והוא הגיע רק ביום רביעי (MSG-066, 072).
-  - **בתוך Botanix:** הארגז היה מוכן ב־13:30, ובלוח היה כתוב איסוף ב־15:00 (MSG-067, 071).
-  - **עם השליחויות:** האיסוף הוקדם ל־12:00, והרכב יצא ב־12:00 (MSG-068, 069, 070).
-- השיחות מתחברות דרך דבר משותף: הלקוח Alder House והאיסוף PU-317.
-- **המסקנה** (מופיעה בלחיצה): האיסוף הוקדם, אבל הלוח נשאר עם השעה הישנה, ולכן הרכב יצא לפני שהארגז היה מוכן.
-- הלקח: בוחרים את הישויות לפי השאלות, והגרף שומר רק מה שהמייל אומר.
+### Slide 6: What we learned: why was the sage delivery late?
+- No single email answers it. The answer is spread over three conversations:
+  - **With the customer:** delivery was promised for Tuesday, and it only came on Wednesday (MSG-066, 072).
+  - **Inside Botanix:** the box was ready at 13:30, and the board said pickup at 15:00 (MSG-067, 071).
+  - **With the courier:** the pickup moved to 12:00, and the van left at 12:00 (MSG-068, 069, 070).
+- The conversations connect through something they share: the customer Alder House and the pickup PU-317.
+- **Conclusion** (revealed on click): the pickup moved earlier, but the board kept the old time, so the van left before the box was ready.
+- The lesson: choose the entities from the questions, and store only what each email says.
 
-### שקף 7: כל תשובה חייבת הוכחה מהמיילים (כולל גרף התלויות)
-- **מראש, פעם אחת:**
-  - **קוראים:** המודל מחלץ מכל מייל עובדות עם ציטוט, והקוד בודק שהציטוט באמת במייל.
-  - **מחברים:** הקוד בונה גרף של אנשים, חברות, צמחים ואירועים.
-- **בכל שאלה:**
-  - **מחפשים:** הסוכן הולך על הגרף עם 6 כלים, 5 לחיפוש ואחד להגשה.
-  - **בודקים:** הקוד דוחה צעד בלי מייל, או עם מייל שהסוכן לא ראה.
-- מסלולים לדוגמה:
-  - "מי אחראי על הפרויקט?": find → connections → תשובה.
-  - "למה המרווה איחרה?": find → events → connections → read_emails, 6 עד 8 חיפושים.
+### Slide 7: Every answer needs email proof (with the dependency graph)
+- **Before, only once:**
+  - **Read:** the model extracts facts with a quote from each email, and code checks the quote is really in the email.
+  - **Connect:** code builds a graph of people, companies, plants and events.
+- **For every question:**
+  - **Search:** the agent walks the graph with 6 tools: 5 for searching and 1 to submit.
+  - **Check:** code rejects a step with no email, or with an email the agent never saw.
+- Example paths:
+  - "Who runs the project?": find → connections → answer.
+  - "Why was the sage late?": find → events → connections → read_emails, 6 to 8 lookups.
 
-**גרף התלויות:** ישויות וקשרים מסכמת הגרף של רועי (`docs/graph.md` ב־`solution-roy`).
+**Dependency graph:** entities and relations from Roy's graph schema (`docs/graph.md` on `solution-roy`).
 
 ```mermaid
 graph LR
@@ -126,7 +126,7 @@ graph LR
   Email -- mentions --> Reference
 ```
 
-דוגמה לשרשרת תלות מהמיילים, שאלה 4: מה קורה אם מאבדים את Selssen?
+A real dependency chain from the emails, question 4: what happens if we lose Selssen?
 
 ```mermaid
 graph LR
@@ -135,33 +135,33 @@ graph LR
   B[Buyfon] -- "buys 4 kg/month (MSG-031, MSG-058)" --> LB
 ```
 
-- כל 4 הק"ג בחודש של Buyfon בסיכון. כל חץ נושא מייל וציטוט.
+- All of Buyfon's 4 kg a month is at risk. Every arrow carries an email and a quote.
 
-### שקף 8: עיקרי השיפור: הגרף מדויק יותר, ומשתלם כשיש יותר מיילים
-- **30 מתוך 30** תשובות נכונות ועם הוכחה, עם הגרף.
-- **22 מתוך 30** כשהמודל קורא את כל המיילים בבת אחת.
-- ב־56 מיילים הגרף עדיין יקר ואיטי יותר: 18 שניות מול 10.
+### Slide 8: Main improvements: the graph is more accurate, and pays off with more emails
+- **30 of 30** correct and with proof, with the graph.
+- **22 of 30** when the model reads all the emails at once.
+- With 56 emails the graph still costs more and is slower: 18 seconds against 10.
 
-| מיילים | כל המיילים, טוקנים לשאלה | גרף, טוקנים לשאלה |
+| Emails | All emails, tokens per question | Graph, tokens per question |
 |---|---|---|
 | 56 | 6.2K | 8.8K |
 | 120 | 12.1K | 8.4K |
 | 240 | 23.0K | 11.3K |
 
-- נקודת האיזון היא כ־85 מיילים. בניית הגרף עולה כ־1.9K טוקנים למייל, פעם אחת.
-- ב־120 וב־240 נוספו מיילים מומצאים, עם גרסה מוקדמת של הגרף ומעט הרצות.
-- **3 שאלות חדשות, שנכתבו אחרי שהסוכן היה גמור: 9 מתוך 9.**
+- Break-even is at about 85 emails. Building the graph costs about 1.9K tokens per email, once.
+- At 120 and 240, made-up emails were added, with an early version of the graph and few runs.
+- **3 new questions, written after the agent was finished: 9 of 9.**
 
 ---
 
-## סיום (כולם)
+## Closing (everyone)
 
-### שקף 9: שני סוכנים מדויקים, עם תשובות שאפשר לבדוק
-- **24 מתוך 24:** סוכן הספקים, עם בערך פי 170 פחות טוקנים (2.4K לשאלה).
-- **30 מתוך 30:** סוכן המיילים, עם הוכחה לכל תשובה.
-- **שאלות חדשות:**
-  - סוכן המיילים: 9 מתוך 9.
-  - סוכן הספקים: 16 מתוך 30 בשאלות הפתעה, ו־3 מתוך 3 כשהקטלוג לא זמין.
-- "המודל מבין. הקוד מחשב ובודק." זה עבד בשתי המשימות, ואפשר לקחת את זה לסוכן הבא.
-- **הצעד הבא:** יותר שאלות חדשות ויותר מיילים אמיתיים.
-- תודה, נשמח לשאלות.
+### Slide 9: Two accurate agents, with answers you can check
+- **24 of 24:** the supplier agent, with about 170× fewer tokens (2.4K per question).
+- **30 of 30:** the email agent, with proof for every answer.
+- **New questions:**
+  - Email agent: 9 of 9.
+  - Supplier agent: 16 of 30 surprise questions, and 3 of 3 when the catalog is down.
+- "The model understands. Code calculates and checks." It worked in both tasks, and we can carry it to the next agent.
+- **Next step:** more new questions and more real emails.
+- Thank you. Questions?
