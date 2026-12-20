@@ -744,7 +744,7 @@
     ],
     "conflicts": [
      {
-      "description": "pickup change accepted at 12:00 on 2020-03-31: Michael of botanix agrees that noon works for Tuesday pickup. / schedule shown at 15:00 on 2020-03-31: The board said the courier was coming at 3.. MSG-069 is the agreement or the report itself. The other message only repeats what a board or list showed.",
+      "description": "MSG-069 says \"Yes, noon works for Tuesday pickup. Thanks for letting me know.\" / MSG-071 says \"Our board said the courier was coming at 3.\". MSG-069 is the agreement or the report itself. The other message only repeats what a board or list showed.",
       "status": "first_hand",
       "evidence": [
        {
@@ -768,7 +768,7 @@
       ]
      },
      {
-      "description": "pickup completed at 12:00 on 2020-03-31: Lee of courier reports their van left Botanix at noon today. / schedule shown at 15:00 on 2020-03-31: The board said the courier was coming at 3.. MSG-070 is the agreement or the report itself. The other message only repeats what a board or list showed.",
+      "description": "MSG-070 says \"our van left Botanix at noon today.\" / MSG-071 says \"Our board said the courier was coming at 3.\". MSG-070 is the agreement or the report itself. The other message only repeats what a board or list showed.",
       "status": "first_hand",
       "evidence": [
        {
@@ -1730,6 +1730,8 @@
       "truncated": false,
       "messages": [
        "MSG-002",
+       "MSG-017",
+       "MSG-018",
        "MSG-031",
        "MSG-032",
        "MSG-057",
@@ -2813,7 +2815,7 @@
     ],
     "conflicts": [
      {
-      "description": "pickup change accepted at 10:00 on 2020-03-31: Tomas of botanix agrees that 10 am works for Tuesday pickup. / schedule shown at 16:00 on 2020-03-31: The board said the courier was coming at 4.. MSG-769 is the agreement or the report itself. The other message only repeats what a board or list showed.",
+      "description": "MSG-769 says \"Yes, 10 am works for Tuesday pickup.\" / MSG-771 says \"Our board said the courier was coming at 4.\". MSG-769 is the agreement or the report itself. The other message only repeats what a board or list showed.",
       "status": "first_hand",
       "evidence": [
        {
@@ -2837,7 +2839,7 @@
       ]
      },
      {
-      "description": "pickup completed at 10:00 on 2020-03-31: Lee of courier reports their van left Botanix at 10 am today. / schedule shown at 16:00 on 2020-03-31: The board said the courier was coming at 4.. MSG-770 is the agreement or the report itself. The other message only repeats what a board or list showed.",
+      "description": "MSG-770 says \"our van left Botanix at 10 am today.\" / MSG-771 says \"Our board said the courier was coming at 4.\". MSG-770 is the agreement or the report itself. The other message only repeats what a board or list showed.",
       "status": "first_hand",
       "evidence": [
        {
@@ -3223,8 +3225,135 @@
   }
  ],
  "replay": {
-  "checked": 123,
-  "accepted": 123,
-  "differences": []
+  "checked": 221,
+  "accepted": 203,
+  "differences": [
+   {
+    "run": "20261219-1423-gemini-3.5-flash-lite-all",
+    "key": "shared Q2 #1",
+    "problems": [
+     "Conclusion: \"only ready at 1:30 PM\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1423-gemini-3.5-flash-lite-all",
+    "key": "shared N1 #1",
+    "problems": [
+     "Finding 2: \"until 1:30 PM\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1423-gemini-3.5-flash-lite-all",
+    "key": "challenge C06 #1",
+    "problems": [
+     "Conclusion: \"until 1:30 pm\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1449-gemini-3.1-flash-lite-all",
+    "key": "shared Q2 #1",
+    "problems": [
+     "Finding 3: \"only ready by 1:30 PM\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1449-gemini-3.1-flash-lite-all",
+    "key": "shared N1 #1",
+    "problems": [
+     "Finding 3: \"until 1:30 PM\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1449-gemini-3.1-flash-lite-all",
+    "key": "challenge C15 #1",
+    "problems": [
+     "Conclusion: \"until 1:30 PM\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1449-gemini-3.1-flash-lite-all",
+    "key": "challenge C16 #1",
+    "problems": [
+     "Finding 4: \"until 2:15 PM\" is too strong, because the message says \"by 2:15\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1528-gemini-3.1-flash-lite-all",
+    "key": "shared Q2 #1",
+    "problems": [
+     "Finding 3: \"until 1:30 PM\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1528-gemini-3.1-flash-lite-all",
+    "key": "challenge C16 #1",
+    "problems": [
+     "Finding 3: \"until 2:15 PM\" is too strong, because the message says \"by 2:15\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1800-gpt-6-luna-all",
+    "key": "shared N1 #1",
+    "problems": [
+     "Finding 2: \"until 1:30 p.m\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1800-gpt-6-luna-all",
+    "key": "challenge C16 #1",
+    "problems": [
+     "Finding 3: \"only by 2:15 pm\" is too strong, because the message says \"by 2:15\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1808-gpt-6-luna-all",
+    "key": "challenge C15 #1",
+    "problems": [
+     "Finding 2: \"only by 1:30 p.m\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1808-gpt-6-luna-all",
+    "key": "challenge C16 #1",
+    "problems": [
+     "Finding 3: \"until 2:15 pm\" is too strong, because the message says \"by 2:15\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1833-gpt-6-luna-all",
+    "key": "shared N1 #1",
+    "problems": [
+     "Conclusion: \"until 1:30 p.m\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1833-gpt-6-luna-all",
+    "key": "challenge C15 #1",
+    "problems": [
+     "Finding 2: \"until 1:30 p.m\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1833-gpt-6-luna-all",
+    "key": "challenge C16 #1",
+    "problems": [
+     "Conclusion: \"until 2:15 pm\" is too strong, because the message says \"by 2:15\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1841-gpt-6-luna-all",
+    "key": "shared Q2 #1",
+    "problems": [
+     "Finding 2: \"until 1:30 p.m\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   },
+   {
+    "run": "20261219-1841-gpt-6-luna-all",
+    "key": "shared N1 #1",
+    "problems": [
+     "Conclusion: \"only at 1:30 p.m\" is too strong, because the message says \"by 1:30\", and it can have been earlier. Keep the time and write it as the message does, with \"by\"."
+    ]
+   }
+  ]
  }
 }

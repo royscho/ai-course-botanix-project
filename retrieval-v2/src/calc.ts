@@ -12,6 +12,8 @@ export type Operand = Measure & {
   per: string | null;
   /** Minutes since 1970 for moments. Two moments can only be subtracted. */
   moment?: boolean;
+  /** A moment that is a whole day. With one of these the difference is in days. */
+  day?: boolean;
   certainty: string;
   messages: string[];
   quote: string | null;
@@ -31,12 +33,18 @@ const weaker = (a: string, b: string) => (weakness.indexOf(a) >= weakness.indexO
 const baseOf = (product: string | null) => product?.replace(/ \[.*\]$/, "") ?? null;
 /** "lemon balm" and "lemon balm [fresh]" fit. "[seeds]" and "[fresh]" do not. */
 const fits = (a: string | null, b: string | null) => a === null || b === null || a === b || (baseOf(a) === baseOf(b) && (a === baseOf(a) || b === baseOf(b)));
-const show = ({ value, units, moment }: Measure & { moment?: boolean }) => {
-  if (moment) return new Date(value * 60_000).toISOString().slice(0, 16).replace("T", " ");
+const show = ({ value, units, moment, day }: Measure & { moment?: boolean; day?: boolean }) => {
+  if (moment) return new Date(value * 60_000).toISOString().slice(0, day ? 10 : 16).replace("T", " ");
   const unit = showUnits(units);
   return `${round(value)}${unit ? ` ${unit}` : ""}`;
 };
-const friendly = (value: number, units: Units) => (sameUnits(units, { minute: 1 }) && Math.abs(value) >= 60 ? `${round(value)} minutes = ${round(value / 60)} hours` : show({ value, units }));
+const friendly = (value: number, units: Units) => (sameUnits(units, { minute: 1 }) && Math.abs(value) >= 60 ? `${round(value)} minutes = ${round(value / 60)} hours = ${duration(value)}` : show({ value, units }));
+/** 4387 -> "3 days 1 hour 7 minutes" */
+function duration(minutes: number): string {
+  const left = Math.round(Math.abs(minutes));
+  const parts = [[Math.floor(left / 1440), "day"], [Math.floor((left % 1440) / 60), "hour"], [left % 60, "minute"]] as const;
+  return parts.filter(([n]) => n > 0).map(([n, unit]) => `${n} ${unit}${n === 1 ? "" : "s"}`).join(" ");
+}
 
 /** Works through typed steps in order. There is no expression text to evaluate. */
 export function calculate(id: string, steps: Step[], resolve: (ref: string) => Operand): { calculation: Calculation; operand: Operand; parts: Map<string, Operand> } {
@@ -82,6 +90,7 @@ function apply(op: Step["op"], a: Operand, b: Operand): Operand {
   const base = { ref: "", label: "", certainty: weaker(a.certainty, b.certainty), messages: [], quote: null, per: null };
   if (a.moment || b.moment) {
     if (op !== "subtract" || !a.moment || !b.moment) throw new CalculationError("Moments can only be subtracted from each other.");
+    if (a.day || b.day) return { ...base, value: Math.floor(a.value / 1440) - Math.floor(b.value / 1440), units: { day: 1 }, of: null };
     return { ...base, value: a.value - b.value, units: { minute: 1 }, of: null };
   }
   if (op === "multiply" || op === "divide") {
@@ -92,7 +101,10 @@ function apply(op: Step["op"], a: Operand, b: Operand): Operand {
     if (rate) {
       const other = rate === a ? b : a;
       const wanted = op === "multiply" ? rate.per : rate.of;
-      if (other.of && !fits(other.of, wanted)) throw new CalculationError(`${rate.ref} is for ${wanted}, not for ${other.of}.`);
+      // From seeds to kilos one multiplies by a yield, and from kilos back to seeds one divides.
+      const goal = op === "multiply" ? rate.of : rate.per;
+      const wrongWay = op === "multiply" ? fits(other.of, goal) && Object.entries(rate.units).some(([unit, power]) => power > 0 && other.units[unit] === power) : false;
+      if ((other.of && !fits(other.of, wanted)) || wrongWay) throw new CalculationError(`${rate.ref} turns ${rate.per} into ${rate.of}. ${op === "multiply" ? `To get ${rate.per} from ${rate.of}, divide by it instead of multiplying` : `To get ${rate.of} from ${rate.per}, multiply by it instead of dividing`}.`);
       return { ...base, ...result, of: op === "multiply" ? rate.of : rate.per };
     }
     if (op === "divide" && sameUnits(a.units, b.units) && !fits(a.of, b.of)) throw new CalculationError(`These are different products: ${a.of} and ${b.of}.`);
@@ -100,7 +112,10 @@ function apply(op: Step["op"], a: Operand, b: Operand): Operand {
     const share = op === "divide" && a.of !== null && b.of !== null;
     return { ...base, ...result, of: share || Object.keys(result.units).length === 0 ? null : (a.of ?? b.of) };
   }
-  if (!sameUnits(a.units, b.units)) throw new CalculationError(`Units do not match: ${showUnits(a.units) || "a plain number"} and ${showUnits(b.units) || "a plain number"}.`);
+  if (!sameUnits(a.units, b.units)) {
+    const perPeriod = [a, b].some(({ units }) => (units.month ?? units.week ?? units.day ?? 0) > 0 && Object.keys(units).length > 1);
+    throw new CalculationError(`Units do not match: ${showUnits(a.units) || "a plain number"} and ${showUnits(b.units) || "a plain number"}.${perPeriod ? ' Only an amount per month can be multiplied by months. Use the monthly amount, or multiply an amount without a period by the number alone, such as "3".' : ""}`);
+  }
   if (!fits(a.of, b.of)) throw new CalculationError(`These are different products: ${a.of} and ${b.of}.`);
   const of = a.of && a.of.endsWith("]") ? a.of : (b.of ?? a.of);
   if (op === "percent_of") {

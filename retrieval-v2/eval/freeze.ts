@@ -5,7 +5,7 @@ import { variant, variants, type RawThread } from "./mutate.ts";
 
 // node eval/freeze.ts            checks the suites against the manifest
 // node eval/freeze.ts --write "reason"   records a change; the older hashes stay in the history
-export const suiteFiles = ["eval/suites/assignment.json", "eval/suites/roy-main.json", "eval/suites/roy-new.json", "eval/suites/challenge.json", "eval/mutate.ts", "eval/suites/shared-rubric.json", "eval/suites/extraction-gold.json"];
+export const suiteFiles = ["eval/suites/assignment.json", "eval/suites/roy-main.json", "eval/suites/roy-new.json", "eval/suites/challenge.json", "eval/mutate.ts", "eval/suites/shared-rubric.json", "eval/suites/extraction-gold.json", "eval/suites/side-by-side.json"];
 const root = new URL("../", import.meta.url);
 const file = new URL("eval/suites/manifest.json", root);
 const hash = (path: string) => createHash("sha256").update(readFileSync(new URL(path, root))).digest("hex");
@@ -13,6 +13,7 @@ const hash = (path: string) => createHash("sha256").update(readFileSync(new URL(
 const writtenLater = {
   "eval/suites/shared-rubric.json": "The second scoring of the shared questions. Written after development runs on these questions, before any recorded run.",
   "eval/suites/extraction-gold.json": "Labels for the reading of the emails. They were used to improve the reading prompt, so this score is not a blind test.",
+  "eval/suites/side-by-side.json": "The new questions of docs/COMPARISON.md. Written by another model after the code was frozen, and frozen before the first answer to them.",
 };
 type Manifest = { frozenAt: string; note: string; writtenLater: Record<string, string>; files: Record<string, string>; datasets: Record<string, string>; history: { at: string; reason: string; files: Record<string, string> }[] };
 

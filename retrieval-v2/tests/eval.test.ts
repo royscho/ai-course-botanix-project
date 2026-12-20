@@ -4,6 +4,7 @@ import { investigate } from "../src/agent.ts";
 import type { Answer } from "../src/answer.ts";
 import { keywordRank, retrievalScore } from "../eval/baseline.ts";
 import { corpusFor, royQuestions, suites } from "../eval/data.ts";
+import { Tools } from "../src/tools.ts";
 import { checkManifest } from "../eval/freeze.ts";
 import { checkCitations, citedBy, median, p95, royGrade, rubricGrade, type Rubric } from "../eval/grade.ts";
 import { layout } from "../eval/layout.ts";
@@ -95,4 +96,29 @@ test("the check of the pages reports a script that fails", () => {
   assert.equal(page.text("b"), "hello");
   assert.deepEqual(citedBy({ findings: [], conflicts: [] }), []);
   assert.throws(() => new Page("", "x.html").run("const top = 1;"), /already been declared/, "a browser refuses this name too");
+});
+
+test("a message counts as seen only when the result of the tool names it", () => {
+  // The renamed emails have deliveries without an amount, which a sum lists apart.
+  const apart = new Tools(corpusFor("renamed").graph, "How much?");
+  const sum = JSON.stringify(apart.run("aggregate", { metric: "sum_quantity", group_by: "type" }));
+  for (const id of apart.ledger.messages) assert.ok(sum.includes(id), `the sum does not show ${id}`);
+  const { graph } = corpusFor("original");
+  const calls: [string, object][] = [["events", { limit: 50 }], ["aggregate", { metric: "count_events", group_by: "type" }], ["searchEmails", { query: "lemon balm seeds" }]];
+  for (const { id, kind } of graph.nodes.values()) {
+    if (["person", "organization", "product", "project", "reference"].includes(kind)) calls.push(["neighbors", { ids: [id], limit: 50 }]);
+    if (["person", "organization"].includes(kind)) calls.push(["events", { participants: [id] }]);
+  }
+  for (const { id } of graph.dataset.emails) calls.push(["readEmails", { ids: [id] }]);
+  for (const [name, input] of calls) {
+    const tools = new Tools(graph, "What happened?");
+    const result = JSON.stringify(tools.run(name, input));
+    for (const id of tools.ledger.messages) assert.ok(result.includes(id), `${name} ${JSON.stringify(input)} does not show ${id}`);
+  }
+  // The reply that confirms a delivery is cited with the question that it answers, so a search has to show both.
+  const tools = new Tools(graph, "What did Selssen deliver?");
+  tools.run("searchEmails", { query: "signed slip", sender: "Liv" });
+  const confirmed = [...graph.events.values()].filter(({ id, evidence }) => tools.ledger.items.has(id) && evidence.length > 1);
+  assert.ok(confirmed.length > 0);
+  for (const { evidence } of confirmed) for (const { message_id } of evidence) assert.ok(tools.ledger.messages.has(message_id));
 });

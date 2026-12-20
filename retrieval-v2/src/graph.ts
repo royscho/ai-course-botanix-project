@@ -300,7 +300,8 @@ export function findConflicts(graph: Graph): Conflict[] {
   const says = (item: string) => {
     const claim = graph.claims.get(item);
     const event = graph.events.get(item);
-    if (event) return `${event.type.replaceAll("_", " ")}${event.time?.clock ? ` at ${event.time.clock}` : ""}${event.time?.date ? ` on ${event.time.date}` : ""}: ${event.summary}`;
+    // Its own words, because the name of an event type can say more than the message does.
+    if (event) return `${event.message_id} says "${event.evidence[0]!.quote}"`;
     const { quantity, time } = claim!;
     return [graph.nodes.get(item)!.name, quantity && `${quantity.value} ${quantity.unit}${quantity.per_unit ? ` per ${quantity.per_value === 1 ? "" : `${quantity.per_value} `}${quantity.per_unit}` : ""}`, time?.date].filter(Boolean).join(", ");
   };

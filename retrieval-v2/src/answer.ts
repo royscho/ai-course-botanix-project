@@ -1,12 +1,12 @@
 import { z } from "zod";
 import type { Calculation } from "./calc.ts";
-import { clockTimes, writtenDays } from "./dates.ts";
-import { displayPerson, localDate, type Email } from "./emails.ts";
+import { clockTimes, relativeDays, withoutDays, writtenDays } from "./dates.ts";
+import { displayPerson, localDate, sentText, type Dataset, type Email } from "./emails.ts";
 import type { Conflict, Graph } from "./graph.ts";
 import { numbersIn } from "./grounding.ts";
 import type { Usage } from "./provider.ts";
-import { findSpan, isHebrew, numberWords, plain } from "./text.ts";
-import type { Ledger } from "./tools.ts";
+import { findSpan, isEnglish, isHebrew, numberWords, plain } from "./text.ts";
+import type { Aggregate, Ledger } from "./tools.ts";
 import { round } from "./units.ts";
 
 const evidence = z.array(z.object({ message_id: z.string(), quote: z.string().describe("Exact words from that message. Keep the original language.") }));
@@ -17,14 +17,14 @@ export const draftSchema = z.object({
     statement: z.string().min(1).describe("One step towards the answer."),
     kind: z.enum(["fact", "computed", "inference"]).describe("fact: a message says it. computed: from calculate or aggregate. inference: follows from several facts, but no message says it."),
     evidence,
-    result_ids: z.array(z.string()).describe('Results this rests on: "calc-1", "agg-1", one group of a count such as "agg-1.late_delivery", or the id of a claim or event. Their messages are cited for you. Empty if none.'),
+    result_ids: z.array(z.string()).describe('Results this rests on: "calc-1", "agg-1", one group of a count such as "agg-1.late_delivery", the contacts "mail-1", or the id of a claim or event such as "MSG-900#e1". Their messages are cited and quoted for you, so a long list needs no quotes of its own. Empty if none.'),
   })),
   conflicts: z.array(z.object({ description: z.string().min(1).describe("Both sides, which one you follow and why, or that it stays open."), evidence })).describe("Messages that disagree. Empty if none."),
   missing: z.array(z.string()).describe("What the emails do not say and the reader should know. Empty if nothing."),
 });
 export type Draft = z.infer<typeof draftSchema>;
 
-export type Citation = { message_id: string; quote: string; field: "body" | "subject" | "sender" | "sent_at"; start: number | null };
+export type Citation = { message_id: string; quote: string; field: "body" | "subject" | "sender" | "recipients" | "sent_at"; start: number | null };
 export type Finding = { statement: string; kind: Draft["findings"][number]["kind"]; evidence: Citation[]; results: string[] };
 export type Status = Draft["status"] | "error";
 export type TraceStep = { step: number; tool: string; input: unknown; ok: boolean; repeated: boolean; note: string; total: number | null; truncated: boolean; messages: string[]; preview: string; ms: number };
@@ -46,18 +46,24 @@ export type Answer = {
 
 type Checked = { problems: string[]; review: string[]; findings: Finding[]; conflicts: Answer["conflicts"]; badFindings: Set<number> };
 
-/** Finds a quote in the body, or in the subject, sender or time of the message. */
+/** Finds a quote in the body, or in the subject, sender, recipients or time of the message. */
 export function cite(email: Email, quote: string): Citation | null {
   const inBody = findSpan(email.body, quote);
   if (inBody) return { message_id: email.id, quote: inBody.text, field: "body", start: inBody.start };
-  for (const [field, text] of [["subject", email.subject], ["sender", displayPerson(email.sender)], ["sent_at", email.sentAt]] as const) {
+  for (const [field, text] of [["subject", email.subject], ["sender", displayPerson(email.sender)], ["recipients", email.to.map(displayPerson).join(", ")], ["sent_at", email.sentAt]] as const) {
     const found = findSpan(text, quote);
     if (found) return { message_id: email.id, quote: found.text, field, start: null };
   }
+  // The tools show the time as "Monday 2020-03-30 09:05". A part of it that has the date is enough.
+  const shown = plain(quote).replace(/^[^\p{L}\d]*sent\b[^\p{L}\d]*|[^\p{L}\d]+$/gu, "");
+  if (/\d{4}-\d{2}-\d{2}/.test(shown) && plain(sentText(email)).includes(shown)) return { message_id: email.id, quote: email.sentAt, field: "sent_at", start: null };
   return null;
 }
 
-type Support = { text: string; numbers: Set<number>; days: Set<string>; clocks: Set<string>; messages: Set<string> };
+const tooStrong = /" is too strong, because/;
+const keepTime = 'Keep the time and write it as the message does, with "by".';
+
+type Support = { text: string; numbers: Set<number>; days: Set<string>; /** Whole days between any two dates of the cited messages. */ gaps: Set<number>; clocks: Set<string>; messages: Set<string> };
 
 /**
  * Checks a draft against what the tools returned. Code can prove that a source was seen, that a quote is exact and that
@@ -85,7 +91,7 @@ export function checkDraft(draft: Draft, { graph, ledger, question }: { graph: G
         if (citation) found.push(citation);
         else {
           const known = [...ledger.items].filter((item) => item.startsWith(`${message_id}#`)).flatMap((item) => stated(graph, item)).filter((c) => c.message_id === message_id);
-          problem = `These words are not in ${message_id}: "${quote.slice(0, 80)}". Copy them exactly${known.length ? `, for example: ${[...new Set(known.map((c) => `"${c.quote}"`))].slice(0, 2).join(" or ")}` : ""}.`;
+          problem = `These words are not in ${message_id}: "${quote.slice(0, 80)}". Copy them exactly${known.length ? `, for example: ${[...new Set(known.map((c) => `"${c.quote}"`))].slice(0, 2).join(" or ")}, or put ${[...ledger.items].find((item) => item.startsWith(`${message_id}#`))} in result_ids` : ""}.`;
         }
       }
       if (problem) {
@@ -97,7 +103,7 @@ export function checkDraft(draft: Draft, { graph, ledger, question }: { graph: G
   };
 
   const supportOf = (ids: Iterable<string>, results: string[]): Support => {
-    const support: Support = { text: question, numbers: numbersIn(question), days: new Set(writtenDays(question).map(({ monthDay }) => monthDay)), clocks: clockTimes(question), messages: new Set(ids) };
+    const support: Support = { text: question, numbers: numbersIn(question), days: new Set(writtenDays(question).map(({ monthDay }) => monthDay)), gaps: new Set(), clocks: clockTimes(question), messages: new Set(ids) };
     for (const id of support.messages) {
       const email = dataset.byId.get(id)!;
       support.text += `\n${email.subject}\n${email.body}\n${[email.sender, ...email.to].map((p) => `${p.name} ${graph.name(`organization:${p.organization}`)} ${p.organization}`).join(" ")}`;
@@ -105,6 +111,7 @@ export function checkDraft(draft: Draft, { graph, ledger, question }: { graph: G
       for (const { monthDay } of writtenDays(email.body)) support.days.add(monthDay);
       for (const clock of clockTimes(email.body)) support.clocks.add(clock);
       support.days.add(localDate(email.sentAt).slice(5));
+      for (const date of relativeDays(email.body, email.sentAt)) support.days.add(date.slice(5));
       support.numbers.add(Number(email.sentAt.slice(0, 4)));
       support.clocks.add(email.sentAt.slice(11, 16));
       for (const item of [...graph.claims.values(), ...graph.events.values()]) {
@@ -122,11 +129,14 @@ export function checkDraft(draft: Draft, { graph, ledger, question }: { graph: G
       const aggregate = ledger.aggregates.get(id);
       if (aggregate) {
         support.numbers.add(aggregate.total).add(aggregate.groups.length);
-        for (const g of aggregate.groups) if (!group || plain(g.name) === plain(group)) support.numbers.add(g.value);
+        for (const g of aggregate.groups) if (!group || plain(g.name) === plain(group)) for (const n of [g.value, ...Object.values(g.types ?? {})]) support.numbers.add(n);
+        for (const n of Object.values(aggregate.types ?? {})) support.numbers.add(n);
         support.text += `\n${aggregate.groups.map(({ name, customers }) => [name, ...customers].join(" ")).join("\n")}`;
       }
     }
     support.numbers.add(support.messages.size);
+    const dates = [...new Set([...support.messages].flatMap((id) => [localDate(dataset.byId.get(id)!.sentAt), ...relativeDays(dataset.byId.get(id)!.body, dataset.byId.get(id)!.sentAt), ...[...graph.claims.values(), ...graph.events.values()].filter(({ message_id }) => message_id === id).flatMap(({ time }) => time?.date ?? [])]))].map((date) => Date.parse(date) / 86_400_000);
+    for (const a of dates) for (const b of dates) if (a > b) support.gaps.add(a - b);
     return support;
   };
 
@@ -144,13 +154,18 @@ export function checkDraft(draft: Draft, { graph, ledger, question }: { graph: G
       if (!known) wrong.push(`"${code}" is not in the cited messages`);
     }
     let rest = codes.reduce((text, code) => text.replace(code, " "), statement);
-    for (const { monthDay } of writtenDays(rest)) if (!support.days.has(monthDay)) wrong.push(`the day ${monthDay} (month-day) is not in the cited messages`);
-    const months = "jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sep(?:tember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?";
-    rest = rest.replace(new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?(?: of)? (?:${months})\\b|\\b(?:${months}) \\d{1,2}(?:st|nd|rd|th)?\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b`, "gi"), " ");
+    for (const { monthDay } of writtenDays(rest)) if (!support.days.has(monthDay)) wrong.push(`the day ${monthDay} (month-day) is not in the cited messages${seenIn((email) => localDate(email.sentAt).slice(5) === monthDay || writtenDays(email.body).some((day) => day.monthDay === monthDay))}`);
+    rest = withoutDays(rest);
     const clocks = rest.match(/\b\d{1,2}:\d{2}(?:\s*[ap]\.?m\b)?|\b\d{1,2}\s*[ap]\.?m\b|\b(?:noon|midday|midnight)\b/gi) ?? [];
     for (const clock of clocks) {
       if (![...clockTimes(clock)].some((time) => support.clocks.has(time))) wrong.push(`the time "${clock}" is not in the cited messages${seenIn((email) => [...clockTimes(clock)].some((time) => clockTimes(email.body).has(time)))}`);
       rest = rest.replace(clock, " ");
+    }
+    // The days between two cited messages can be checked without a calculation.
+    for (const [words, n] of rest.matchAll(/\b(\d+)(?= calendar)?[- ](?:calendar )?days?\b/gi)) if (support.gaps.has(Number(n))) rest = rest.replace(words, " ");
+    for (const [words, clock] of statement.matchAll(/\b(?:until|only(?: \w+){0,2} (?:at|by)) (\d{1,2}(?::\d{2})?(?:\s*[ap]\.?m\b)?|noon|midday)/gi)) {
+      const said = [...support.text.matchAll(/\b(by|until|till|at|from|after|before|since|around|about) (\d{1,2}(?::\d{2})?(?:\s*[ap]\.?m\b)?|noon|midday)/gi)].filter(([, , other]) => [...clockTimes(other!)].some((time) => clockTimes(clock!).has(time)));
+      if (said.length > 0 && said.every(([, word]) => word!.toLowerCase() === "by")) wrong.push(`"${words}" is too strong, because the message says "by ${said[0]![2]}", and it can have been earlier`);
     }
     for (const [digits] of rest.matchAll(/\d+(?:,\d{3})*(?:\.\d+)?/g)) {
       const value = Number(digits.replaceAll(",", ""));
@@ -206,23 +221,26 @@ export function checkDraft(draft: Draft, { graph, ledger, question }: { graph: G
         const named = aggregate && !part ? aggregate.groups.filter(({ name }) => plain(finding.statement).includes(plain(name)) || plain(finding.statement).includes(plain(name.replaceAll("_", " ")))) : [];
         const members = part?.members ?? (named.length ? named.flatMap((g) => g.members) : aggregate?.members) ?? [];
         for (const item of members) if (!quoted.has(item.split("#")[0]!)) found.push(...stated(graph, item));
+        if (aggregate?.group_by === "contact") found.push(...headersOf(aggregate, part?.name ?? null, finding.statement, dataset).filter(({ message_id }) => !quoted.has(message_id)));
         for (const operand of calculation?.operands ?? []) found.push(...sourcesOf(operand, graph, ledger));
       }
     }
     if (found.length === 0 && problems.length === before) problems.push(`${where}: it has no evidence. Every finding needs a message with a quote, or a result.`);
-    if (finding.kind === "computed" && results.length === 0) problems.push(`${where}: it is marked computed but names no calculate or aggregate result.`);
     const unique = [...new Map(found.map((c) => [`${c.message_id}|${c.field}|${c.quote}`, c])).values()];
     const ids = new Set(unique.map(({ message_id }) => message_id));
-    for (const wrong of unsupported(finding.statement, supportOf(ids, results))) problems.push(`${where}: ${wrong}. Cite the message that says it, or leave it out.`);
+    const wrongs = unsupported(finding.statement, supportOf(ids, results));
+    for (const wrong of wrongs) problems.push(`${where}: ${wrong}. ${tooStrong.test(wrong) ? keepTime : "Cite the message that says it, or leave it out."}`);
+    // Nothing was calculated for it, and every number in it stands in its messages. Then it is a conclusion.
+    const kind = finding.kind === "computed" && results.length === 0 ? "inference" : finding.kind;
     if (problems.length > before) badFindings.add(index);
     else {
       for (const id of ids) allMessages.add(id);
       for (const result of results) allResults.add(result);
       const overlap = plain(finding.statement).split(/[^\p{L}\p{N}]+/u).some((word) => word.length > 3 && plain(unique.map(({ quote }) => quote).join(" ")).includes(word.slice(0, 5)));
       if (!overlap && results.length === 0 && !isHebrew(finding.statement)) review.push(`${where}: its words and its quotes have nothing in common. Check that they mean the same.`);
-      if (finding.kind === "inference") review.push(`${where}: this is a conclusion from several messages. No message says it.`);
+      if (kind === "inference") review.push(`${where}: this is a conclusion from several messages. No message says it.`);
     }
-    findings.push({ statement: finding.statement, kind: finding.kind, evidence: unique, results });
+    findings.push({ statement: finding.statement, kind, evidence: unique, results });
   });
 
   const conflicts: Answer["conflicts"] = draft.conflicts.map(({ description, evidence: list }, index) => {
@@ -237,7 +255,7 @@ export function checkDraft(draft: Draft, { graph, ledger, question }: { graph: G
   if (status !== "answered" && missing.length === 0) problems.push(`For ${status}, say in missing what is not known.`);
   if (status === "no_answer" && ledger.textSearches.length === 0) problems.push("Before no_answer, use searchEmails to look for it in the original messages.");
   if (badFindings.size === 0 && problems.length === 0) {
-    for (const wrong of unsupported(draft.conclusion, supportOf(allMessages, [...allResults]))) problems.push(`Conclusion: ${wrong}. Add a finding that shows it, or leave it out.`);
+    for (const wrong of unsupported(draft.conclusion, supportOf(allMessages, [...allResults]))) problems.push(`Conclusion: ${wrong}. ${tooStrong.test(wrong) ? keepTime : "Add a finding that shows it, or leave it out."}`);
   }
   for (const conflict of ledger.conflicts.values()) {
     if (!isRelevant(conflict, allMessages)) continue;
@@ -246,10 +264,28 @@ export function checkDraft(draft: Draft, { graph, ledger, question }: { graph: G
     if (conflict.status === "unresolved") problems.push(`The messages disagree about ${conflict.kind} (${conflict.id}) and you rest on one side. Report both sides in conflicts.`);
     conflicts.push({ description: `${conflict.sides.map(({ says }) => says).join(" / ")}. ${conflict.why}`, status: conflict.status, evidence: conflict.sides.flatMap(({ item }) => stated(graph, item)) });
   }
-  if (isHebrew(draft.conclusion) !== isHebrew(question)) problems.push(`Answer in the language of the question (${isHebrew(question) ? "Hebrew" : "English"}).`);
+  if (isHebrew(draft.conclusion) !== isHebrew(question) || (!isHebrew(question) && isEnglish(question) && !isEnglish(draft.conclusion))) problems.push(`Answer in the language of the question (${isHebrew(question) ? "Hebrew" : "English"}).`);
   return { problems: [...new Set(problems)], review: [...new Set(review)], findings, conflicts, badFindings };
 }
 
+/** Hours and minutes that no cited message says and no tool worked out. "At 3" is a time of day and does not support "three hours". */
+export function hoursNotShown({ conclusion, findings }: Draft, question: string, cited: string[], { calculations }: Ledger, dataset: Dataset): string[] {
+  const spells = (text: string) => [...plain(text).matchAll(/\b(\d+(?:\.\d+)?|[a-z]+)[- ](hour|minute)s?\b/g)].flatMap(([, n, unit]) => (/\d/.test(n!) ? [`${Number(n)} ${unit}`] : n! in numberWords ? [`${numberWords[n!]} ${unit}`] : []));
+  const shown = new Set(spells([question, ...cited.map((id) => dataset.byId.get(id)!.body), ...[...calculations.values()].flatMap(({ result, steps }) => [result.text, ...steps.map(({ expression }) => expression)])].join("\n")));
+  // A sentence that names both times shows where its hours come from.
+  const named = (text: string) => {
+    const times = [...clockTimes(text)].map((time) => Number(time.slice(0, 2)) * 60 + Number(time.slice(3)));
+    return new Set(times.flatMap((a) => times.filter((b) => b > a).flatMap((b) => [`${(b - a) / 60} hour`, `${b - a} minute`])));
+  };
+  const clear = new Set(findings.flatMap(({ statement }) => [...named(statement)]));
+  return [...new Set([conclusion, ...findings.map(({ statement }) => statement)].flatMap((text) => spells(text).filter((spell) => !shown.has(spell) && !clear.has(spell) && !named(text).has(spell))))].map((spell) => `${spell}${spell.startsWith("1 ") ? "" : "s"}`);
+}
+
+/** A day that only the conclusion names is often the day something was due, not the day it happened. */
+export function daysOnlyInConclusion({ conclusion, findings, conflicts }: Draft, question: string): string[] {
+  const told = new Set(writtenDays([question, ...findings.map(({ statement }) => statement), ...conflicts.map(({ description }) => description)].join("\n")).map(({ monthDay }) => monthDay));
+  return [...new Set(writtenDays(conclusion).map(({ monthDay }) => monthDay))].filter((day) => !told.has(day));
+}
 /** A calculation of this run whose result stands in the sentence with its unit, when the draft forgot to name it. */
 function calculatedHere(statement: string, named: string[], ledger: Ledger): string[] {
   if (named.some((id) => ledger.calculations.has(splitResult(id)[0]))) return [];
@@ -259,8 +295,18 @@ function calculatedHere(statement: string, named: string[], ledger: Ledger): str
     return name !== "" && new RegExp(`(?<![\\d.])${String(value).replace(".", "\\.")} ?${name.replace(/[^\p{L}%]/gu, "")}`, "u").test(written);
   })).slice(-1).map(({ id }) => id);
 }
+/** Who wrote to whom stands in the head of a message. A sentence that names some contacts rests on their messages only. */
+function headersOf({ groups }: Aggregate, only: string | null, statement: string, dataset: Dataset): Citation[] {
+  const word = (name: string) => new RegExp(`(?<![\\p{L}\\p{N}])${plain(name).replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?![\\p{L}\\p{N}])`, "u").test(plain(statement));
+  // The name of the company whose mail this is says nothing about which contact is meant, and their number means all of them.
+  const own = plain(dataset.owner);
+  const named = groups.filter(({ name, customers }) => (only ? name === only : [name, ...customers].some((n) => plain(n) !== own && word(n))));
+  return (named.length > 0 && (only || !numbersIn(statement).has(groups.length)) ? named : groups).flatMap(({ name, messages }) => messages.flatMap((id) => cite(dataset.byId.get(id)!, name) ?? []));
+}
 /** The quotes behind a value: of its claim or event, of what was counted, or of the calculation it was taken from. */
 function sourcesOf({ ref, messages }: Calculation["operands"][number], graph: Graph, ledger: Ledger): Citation[] {
+  const letter = ref.endsWith(".sent") ? graph.dataset.byId.get(messages[0]!) : undefined;
+  if (letter) return [{ message_id: letter.id, quote: letter.sentAt, field: "sent_at", start: null }];
   const own = stated(graph, ref.replace(/ \(.*\)$|\.(time|quantity)$/, ""));
   if (own.length > 0) return own;
   const [id] = splitResult(ref);

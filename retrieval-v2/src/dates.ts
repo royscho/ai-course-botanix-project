@@ -3,6 +3,8 @@ import { plain } from "./text.ts";
 
 const months = ["january", "february", "march", "april", "may", "june", "july", "august", "september", "october", "november", "december"];
 const month = `(${months.map((name) => `${name.slice(0, 3)}(?:${name.slice(3)})?`).join("|")})`;
+const hebrewMonths = ["ינואר", "פברואר", "מרץ|מרס", "אפריל", "מאי", "יוני", "יולי", "אוגוסט", "ספטמבר", "אוקטובר", "נובמבר", "דצמבר"];
+const hebrewDay = new RegExp(`(?<![\\d.])(\\d{1,2}) (?:ב|ל)?(${hebrewMonths.join("|")})(?!\\p{L})(?:,? (\\d{4}))?`, "gu");
 const addDays = (date: string, days: number) => new Date(Date.parse(`${date}T00:00:00Z`) + days * 86_400_000).toISOString().slice(0, 10);
 const monthIndex = (word: string) => months.findIndex((name) => name.startsWith(word.slice(0, 3)));
 
@@ -14,8 +16,24 @@ export function writtenDays(text: string): { monthDay: string; year: number | nu
   const source = plain(text);
   for (const m of source.matchAll(new RegExp(`\\b(\\d{1,2})(?:st|nd|rd|th)?(?: of)? ${month}\\b(?:,? (\\d{4}))?`, "g"))) add(m[1]!, m[2]!, m[3]);
   for (const m of source.matchAll(new RegExp(`\\b${month} (\\d{1,2})(?:st|nd|rd|th)?\\b(?!:)(?:,? (\\d{4}))?`, "g"))) add(m[2]!, m[1]!, m[3]);
+  for (const m of source.matchAll(hebrewDay)) found.push({ monthDay: `${String(hebrewMonths.findIndex((names) => names.split("|").includes(m[2]!)) + 1).padStart(2, "0")}-${m[1]!.padStart(2, "0")}`, year: m[3] ? Number(m[3]) : null });
   for (const m of source.matchAll(/\b(\d{4})-(\d{2})-(\d{2})\b/g)) found.push({ monthDay: `${m[2]}-${m[3]}`, year: Number(m[1]) });
   return found;
+}
+
+/** The text without its written days, so that "20 April" is not taken for the number 20. A year stays. */
+export function withoutDays(text: string): string {
+  const name = months.map((m) => `${m.slice(0, 3)}(?:${m.slice(3)})?`).join("|");
+  return text.replace(hebrewDay, (_, _day, _month, year?: string) => ` ${year ?? ""} `)
+    .replace(new RegExp(`\\b\\d{1,2}(?:st|nd|rd|th)?(?: of)? (?:${name})\\b|\\b(?:${name}) \\d{1,2}(?:st|nd|rd|th)?\\b|\\b\\d{4}-\\d{2}-\\d{2}\\b`, "gi"), " ");
+}
+
+/** The days that "Wednesday", "yesterday" or "tomorrow" can mean in a message: the nearest before and after it was sent. */
+export function relativeDays(text: string, sentAt: string): string[] {
+  const sent = localDate(sentAt);
+  const source = plain(text);
+  const near = Array.from({ length: 15 }, (_, i) => addDays(sent, i - 7));
+  return near.filter((date) => new RegExp(`\\b${weekday(date).toLowerCase()}\\b`).test(source) || (date === addDays(sent, -1) && /\byesterday\b/.test(source)) || (date === addDays(sent, 1) && /\btomorrow\b/.test(source)));
 }
 
 /**
@@ -64,5 +82,17 @@ export function clockTimes(text: string): Set<string> {
     if (new RegExp(`\\bhalf past ${word}\\b`).test(source)) add(index + 1, 30);
     if (new RegExp(`\\bquarter past ${word}\\b`).test(source)) add(index + 1, 15);
   });
+  return found;
+}
+
+/** How many months a text speaks of without saying the number: "January–March" and "the first quarter" are 3. */
+export function monthsSpanned(text: string): Set<number> {
+  const found = new Set<number>();
+  const source = hebrewMonths.reduce((all, names, i) => all.replace(new RegExp(names, "g"), ` ${months[i]} `), text.toLowerCase());
+  const range = new RegExp(`\\b${month}\\b(?:\\s+\\d{4})?\\s*(?:-|–|—|to|through|until|till|עד)\\s*(?:the end of\\s+)?${month}\\b`, "g");
+  for (const [, from, to] of source.matchAll(range)) found.add(((monthIndex(to!) - monthIndex(from!) + 12) % 12) + 1);
+  const named = new Set([...source.matchAll(new RegExp(`\\b${month}\\b`, "g"))].map(([, name]) => monthIndex(name!)));
+  if (named.size > 1) found.add(named.size);
+  if (/\bquarter(ly)?\b|רבעון/.test(source)) found.add(3);
   return found;
 }

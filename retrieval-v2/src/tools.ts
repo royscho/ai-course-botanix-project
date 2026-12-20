@@ -1,15 +1,16 @@
 import { z } from "zod";
 import { calculate, CalculationError, fromQuestion, operations, parseAmount, type Calculation, type Operand } from "./calc.ts";
-import { displayPerson, localDate, period, weekday, type Dataset, type Email } from "./emails.ts";
+import { displayPerson, localDate, period, sentText, type Dataset, type Email } from "./emails.ts";
+import { clockTimes, monthsSpanned, relativeDays, writtenDays } from "./dates.ts";
 import type { Conflict, Edge, Graph, Incident, Node } from "./graph.ts";
 import { numbersIn } from "./grounding.ts";
 import { eventTypes, type Event, type Quantity } from "./schema.ts";
 import { TextIndex } from "./search.ts";
 import { plain, tokens } from "./text.ts";
-import { measure, round, sameUnits, type Measure } from "./units.ts";
+import { combine, measure, round, sameUnits, type Measure } from "./units.ts";
 
-export type AggregateGroup = { name: string; value: number; unit: string | null; members: string[]; messages: string[]; customers: string[] };
-export type Aggregate = { id: string; metric: string; group_by: string; total: number; groups: AggregateGroup[]; members: string[]; messages: string[] };
+export type AggregateGroup = { name: string; value: number; unit: string | null; members: string[]; messages: string[]; customers: string[]; /** How many of each type, when several were counted together. */ types?: Record<string, number> };
+export type Aggregate = { id: string; metric: string; group_by: string; total: number; groups: AggregateGroup[]; members: string[]; messages: string[]; types?: Record<string, number> };
 
 /** What this run has seen. An answer can only cite from here. */
 export class Ledger {
@@ -57,7 +58,7 @@ export const toolInputs = {
     steps: z.array(z.object({
       id: z.string().regex(/^[a-z][a-z0-9_]*$/).describe("A name for later steps, e.g. harvest."),
       op: z.enum(operations),
-      args: z.array(z.string()).min(2).describe('Ids of claims or events that have an amount, e.g. ["MSG-900#c1", "MSG-901#c2"]. A rate such as "2 g per 50 plants" is one amount: multiply by it. Also an event id plus ".time" for its moment, "agg-1.total", "agg-1.<group>", "calc-1", the name of an earlier step in this call, or a value that the question gives, as "given:450 plants/month".'),
+      args: z.array(z.string()).min(2).describe('Ids of claims or events that have an amount, e.g. ["MSG-900#c1", "MSG-901#c2"]. A rate such as "2 g per 50 plants" is one amount: multiply by it. Also an event id plus ".time" for the moment that it is about, a message id plus ".sent" for when it was written ("MSG-900.sent"), a day as "2019-05-01" (subtract two days to get the number of days between them), "agg-1.total", "agg-1.<group>", "calc-1", the name of an earlier step in this call, or a value that the question gives, as "given:450 plants/month".'),
     })).min(1).max(12),
   }),
 };
@@ -67,10 +68,10 @@ const descriptions: Record<ToolName, string> = {
   resolve: "Turn names, booking numbers or message ids into graph ids, several at once. Shows other things the name can mean.",
   neighbors: "What the graph knows about ids: who leads, supplies, orders or grows what, with amounts, rates, dates and certainty, linked threads, who wrote to whom, and events. Every line has its message and quote. The best next step after resolve.",
   events: "List what happened: problems, promises, pickups, deliveries. Filter by type, product, participant, reference and date.",
-  aggregate: "Count, sum, group and rank events. Returns every member and says what was left out.",
+  aggregate: "Count, sum, group and rank events. Returns every member and says what was left out. With two or more types, grouped by product or customer, it also says which groups have every type.",
   searchEmails: "Search the words of the original messages. It also finds what the graph missed. Use it before saying that something is not in the emails.",
   readEmails: "Read whole messages by id.",
-  calculate: "Do arithmetic with amounts and moments from tool results. Checks units and products and keeps the sources. Use it for every number you work out.",
+  calculate: "Do arithmetic with amounts and moments from tool results. Checks units and products and keeps the sources. Grams and kilos, or minutes and hours, are converted for you. Use it for every number you work out.",
 };
 export const toolSpecs = (Object.keys(toolInputs) as ToolName[]).map((name) => {
   const { $schema: _, ...parameters } = z.toJSONSchema(toolInputs[name], { target: "draft-7", io: "input" }) as Record<string, unknown>;
@@ -90,6 +91,7 @@ export class Tools {
   #index: TextIndex;
   #incidentOf = new Map<string, Incident>();
   #results = new Map<string, Operand>();
+  #linksShown = new Set<string>();
 
   constructor(graph: Graph, question: string, index = new TextIndex(graph.dataset)) {
     this.graph = graph;
@@ -108,7 +110,11 @@ export class Tools {
     const fields = Object.keys(toolInputs[tool].shape);
     const unknown = Object.keys(input as object).filter((key) => !fields.includes(key));
     if (unknown.length) throw new ToolError(`Wrong input: ${tool} has no ${unknown.map((key) => `"${key}"`).join(", ")}. It takes: ${fields.join(", ")}.`);
-    const result = (this[tool] as (input: unknown) => unknown).call(this, parsed.data) as object;
+    const before = new Set(this.ledger.messages);
+    const answer = (this[tool] as (input: unknown) => unknown).call(this, parsed.data) as object;
+    const unread = this.unreadLinks([...this.ledger.messages].filter((id) => !before.has(id))).filter(({ messages }) => !this.#linksShown.has(messages.join()));
+    for (const { messages } of unread) this.#linksShown.add(messages.join());
+    const result = { ...answer, ...(unread.length > 0 && { linked_messages_you_have_not_read: unread.slice(0, 6) }) };
     // Nothing found in a wrong year looks the same as nothing found.
     const { sent_from, sent_to } = parsed.data as { sent_from?: string; sent_to?: string };
     const { first, last } = period(this.dataset);
@@ -118,7 +124,32 @@ export class Tools {
 
   #see(messages: Iterable<string>, items: Iterable<string> = []) {
     for (const id of messages) this.ledger.messages.add(id);
-    for (const id of items) this.ledger.items.add(id);
+    for (const id of items) {
+      this.ledger.items.add(id);
+      for (const { message_id } of this.#otherEvidence(id)) this.ledger.messages.add(message_id);
+    }
+  }
+  /** A short reply can only be understood with the message it answers. The result has to show both, because both are cited. */
+  #otherEvidence(id: string) {
+    const item = this.graph.claims.get(id) ?? this.graph.events.get(id);
+    return item?.evidence.filter(({ message_id }) => message_id !== item.message_id) ?? [];
+  }
+  #together(id: string) {
+    const other = this.#otherEvidence(id).map(({ message_id, quote }) => ({ message: message_id, quote }));
+    return other.length > 0 ? { understood_with: other } : {};
+  }
+  /** Messages of other threads about the same matter that no tool has returned yet. */
+  unreadLinks(messages: Iterable<string>): { messages: string[]; why: string }[] {
+    const links = new Map<string, { messages: string[]; why: string }>();
+    for (const thread of new Set([...messages].map((id) => `thread:${this.dataset.byId.get(id)!.threadId}`))) {
+      for (const edge of [...this.graph.out(thread), ...this.graph.in(thread)]) {
+        if (edge.type !== "same_reference" && edge.type !== "probably_same_matter") continue;
+        const other = edge.from === thread ? edge.to : edge.from;
+        const ids = this.dataset.threads.find(({ id }) => `thread:${id}` === other)!.emails.map(({ id }) => id).filter((id) => !this.ledger.messages.has(id));
+        if (ids.length > 0) links.set(other, { messages: ids, why: edge.basis ?? "" });
+      }
+    }
+    return [...links.values()];
   }
   #conflictsOf(items: Set<string>) {
     const found = this.graph.conflicts.filter(({ sides }) => sides.some(({ item }) => items.has(item)));
@@ -126,7 +157,7 @@ export class Tools {
       this.ledger.conflicts.set(conflict.id, conflict);
       this.#see(conflict.sides.flatMap(({ messages }) => messages), conflict.sides.map(({ item }) => item));
     }
-    return found.length === 0 ? {} : { conflicts: found.map(({ id, kind, status, prefer, why, sides }) => ({ id, kind, status, prefer, why, sides: sides.map(({ item, says }) => ({ item, says })) })) };
+    return found.length === 0 ? {} : { conflicts: found.map(({ id, kind, status, prefer, why, sides }) => ({ id, kind, status, prefer, why, sides: sides.map(({ item, says }) => ({ item, says, ...this.#together(item) })) })) };
   }
   #page<T>(tool: string, all: T[], { limit = 20, offset = 0 }: { limit?: number | undefined; offset?: number | undefined }) {
     const shown = all.slice(offset, offset + limit);
@@ -261,19 +292,41 @@ export class Tools {
             },
       });
     }
+    // One company sells the seeds and another buys the fresh plant. What turns one into the other belongs to neither of them.
+    const products = new Set([...edges].flatMap(({ from: a, to: b }) => [a, b]).filter((id) => this.graph.nodes.get(id)?.kind === "product"));
+    const between = [...products].flatMap((id) => this.graph.out(id)).filter(({ type, to: other, item }) => type === "yields" && products.has(other) && item && !lines.has(item)).slice(0, 6);
     const rank = (type: string) => (type === "event" ? 1 : ["form_of", "works_for", "may_be_kind_of"].includes(type) ? 2 : 0);
     const sorted = [...lines.values()].sort((a, b) => rank(a.type) - rank(b.type));
     const { shown, info } = this.#page("neighbors", sorted, paging);
     const wantContacts = !types || types.includes("wrote_to");
     const people = wantContacts ? [...contacts.values()] : [];
+    this.#see(between.flatMap(({ messages }) => messages), between.map(({ item }) => item!));
     this.#see([...shown.flatMap(({ messages }) => messages), ...people.flatMap(({ wrote, received }) => [...wrote, ...received])], shown.flatMap(({ item }) => item ?? []));
     const counts: Record<string, number> = {};
     for (const { type } of sorted) counts[type] = (counts[type] ?? 0) + 1;
     return {
       of: nodes.map((id) => ({ id, name: this.#describe(id) })), ...info, by_type: counts, connections: shown.map(({ line }) => line),
-      ...(people.length > 0 && { correspondence: { contacts: people.length, note: "Who exchanged messages. That alone does not show who is responsible for whom.", list: people.map(({ with: name, wrote, received }) => ({ with: name, ...(wrote.length && { sent_to_them: wrote }), ...(received.length && { got_from_them: received }) })) } }),
+      ...(between.length > 0 && { what_turns_one_of_these_products_into_another: between.map(({ item }) => `${this.#amountLine(item!)} | ${this.graph.claims.get(item!)!.evidence.map(({ message_id, quote }) => `${message_id}: "${quote}"`).join(" | ")}`) }),
+      ...(people.length > 0 && { correspondence: { id: this.#mailResult(people), contacts: people.length, note: "Who exchanged messages. That alone does not show who is responsible for whom. Put this id in result_ids, and every message is cited for you.", list: people.map(({ with: name, wrote, received }) => ({ with: name, ...(wrote.length && { sent_to_them: wrote }), ...(received.length && { got_from_them: received }) })) } }),
       ...this.#conflictsOf(new Set(shown.flatMap(({ item }) => item ?? []))),
     };
+  }
+
+  /** A long list of contacts is a result of its own, so that an answer can name it instead of quoting every message. */
+  #mailResult(people: { with: string; person: string; wrote: string[]; received: string[] }[]): string {
+    const id = `mail-${[...this.ledger.aggregates.keys()].filter((key) => key.startsWith("mail-")).length + 1}`;
+    const groups = people.map(({ with: name, person, wrote, received }) => {
+      const messages = [...wrote, ...received].sort();
+      const { name: short, organization } = this.dataset.people.get(person)!;
+      return { name, value: messages.length, unit: null, members: [], messages, customers: [short, this.graph.name(`organization:${organization.replace(/[^\p{L}\p{N}]/gu, "")}`)] };
+    });
+    this.ledger.aggregates.set(id, { id, metric: "messages", group_by: "contact", total: people.length, groups, members: [], messages: [...new Set(groups.flatMap(({ messages }) => messages))].sort() });
+    return id;
+  }
+
+  /** A van that left did not have to take what somebody asks about. */
+  #goodsOf({ type, products }: Event): Record<string, unknown> {
+    return products.length === 0 && /^(?:goods_|pickup_completed)/.test(type) ? { goods: "not named: the words do not say what was taken or delivered" } : {};
   }
 
   /** The booking numbers an event writes, or the only one that its thread writes. */
@@ -287,8 +340,8 @@ export class Tools {
     const customer = this.graph.targets(event.id, "complaint_from")[0];
     return {
       id: event.id, type: event.type, sent: localDate(this.graph.sentAt(event.id)), ...(event.time && { when: [event.time.date, event.time.clock].filter(Boolean).join(" ") }),
-      ...(customer && { complaint: event.complaint, customer: this.graph.name(customer) }), ...this.#referencesOf(event),
-      ...(event.quantity && { amount: showQuantity(event.quantity) }), quote: event.evidence[0]!.quote,
+      ...(customer && { complaint: event.complaint, customer: this.graph.name(customer) }), ...this.#referencesOf(event), ...this.#goodsOf(event),
+      ...(event.quantity && { amount: showQuantity(event.quantity) }), quote: event.evidence[0]!.quote, ...this.#together(event.id),
     };
   }
   #eventLine(event: Event): Record<string, unknown> {
@@ -299,9 +352,9 @@ export class Tools {
       id: event.id, type: event.type, summary: event.summary, sent: localDate(email.sentAt),
       ...(event.time && { when: [event.time.date, event.time.clock].filter(Boolean).join(" ") }),
       ...(customer && { complaint: event.complaint, customer: this.graph.name(customer) }),
-      from: displayPerson(email.sender), to: email.to.map(displayPerson).join(", "),
+      from: displayPerson(email.sender), to: email.to.map(displayPerson).join(", "), subject: email.subject,
       products: products.length ? products : event.complaint === "no" ? undefined : "not named",
-      ...this.#referencesOf(event), ...(event.quantity && { amount: showQuantity(event.quantity) }),
+      ...this.#referencesOf(event), ...this.#goodsOf(event), ...(event.quantity && { amount: showQuantity(event.quantity) }),
       ...(event.cause && { cause_given: event.cause }), ...(event.uncertainty && { uncertain: event.uncertainty }),
       evidence: event.evidence.map(({ message_id, quote }) => ({ message: message_id, quote })),
     };
@@ -329,12 +382,15 @@ export class Tools {
       }],
     ];
     const events = [...this.graph.events.values()].sort((a, b) => Date.parse(this.graph.sentAt(a.id)) - Date.parse(this.graph.sentAt(b.id)) || (a.id < b.id ? -1 : 1));
-    const found = events.filter((event) => tests.every(([, test]) => test(event)));
+    // "Your 4 kg arrived" can be about the fresh form without saying so. Without it a total looks complete and is not, so it stays in and is marked.
+    const formOpen = products ? new Set([...products].flatMap((id) => this.graph.out(id).filter(({ type }) => type === "form_of").map(({ to }) => to)).filter((id) => !products.has(id))) : new Set<string>();
+    const open = formOpen.size > 0 ? events.filter((event) => tests.every(([name, test]) => name === "products" || test(event)) && !tests[2]![1](event) && this.graph.targets(event.id, "about").some((id) => formOpen.has(id))) : [];
+    const found = events.filter((event) => open.includes(event) || tests.every(([, test]) => test(event)));
     // What only one filter kept out is what somebody may wonder about.
     const leftOut: Record<string, Record<string, number>> = {};
     for (const event of events) {
       const failed = tests.filter(([, test]) => !test(event)).map(([name]) => name);
-      if (failed.length !== 1 || failed[0] === "dates") continue;
+      if (failed.length !== 1 || failed[0] === "dates" || open.includes(event)) continue;
       const by = (leftOut[failed[0]!] ??= {});
       by[event.type] = (by[event.type] ?? 0) + 1;
     }
@@ -343,6 +399,7 @@ export class Tools {
     return {
       found,
       notes: {
+        ...(open.length && { form_not_stated: { note: `Included, but these messages name only ${[...formOpen].map((id) => this.graph.name(id)).join(", ")}. Check that they mean the form you asked for.`, events: open.map(({ id }) => id) } }),
         ...(Object.keys(leftOut).length && { left_out_by_filter: leftOut }),
         ...(variants.length && { other_products_with_a_similar_name: [...new Set(variants)].map((id) => ({ id, events: this.graph.in(id).filter(({ type }) => type === "about").length })) }),
         ...(emptyThreads && { threads_without_claims_or_events: emptyThreads }),
@@ -355,7 +412,8 @@ export class Tools {
     const { shown, info } = this.#page("events", found, { limit, offset });
     const ids = new Set(shown.map(({ id }) => id));
     this.#see(shown.flatMap(({ evidence }) => evidence.map(({ message_id }) => message_id)), ids);
-    return { ...info, events: shown.map((event) => this.#eventLine(event)), ...notes, ...this.#conflictsOf(ids) };
+    const customers = [...new Set(found.flatMap(({ id }) => this.graph.targets(id, "complaint_from").map((customer) => this.graph.name(customer))))];
+    return { ...info, ...(customers.length > 1 && { customers: { count: customers.length, names: customers } }), events: shown.map((event) => this.#eventLine(event)), ...notes, ...this.#conflictsOf(ids) };
   }
 
   aggregate({ metric, group_by, ...input }: z.infer<typeof toolInputs.aggregate>) {
@@ -407,13 +465,29 @@ export class Tools {
     const result: Aggregate = { id: `agg-${this.ledger.aggregates.size + 1}`, metric, group_by, total, groups: list, members: units.map(({ id }) => id), messages: [...new Set(units.map(({ message_id }) => message_id))] };
     this.ledger.aggregates.set(result.id, result);
     this.#see(result.messages, result.members);
+    const typesOf = ({ members }: { members: string[] }) => Object.fromEntries([...Map.groupBy(members, (id) => this.graph.events.get(id)!.type)].map(([type, ids]) => [type, ids.length]));
+    const asked = input.types ?? [];
+    const byType = metric !== "sum_quantity" && group_by !== "type" && asked.length !== 1;
+    if (byType) {
+      result.types = typesOf(result);
+      for (const group of list) group.types = typesOf(group);
+    }
+    const here = new Map(group_by === "product" ? list.map(({ name, members }) => [this.graph.targets(members[0]!, "about").find((id) => this.graph.name(id) === name) ?? "", name]) : []);
+    const related = [...here].flatMap(([id, name]) => this.graph.out(id).filter(({ type, to }) => type === "may_be_kind_of" && here.has(to)).map(({ to }) => [here.get(to)!, name]));
+    const every = list.filter((group) => asked.every((type) => type in typesOf(group))).map(({ name }) => name);
     const unclear = units.filter(({ id, complaint }) => incidents && complaint === "unclear" && this.#incidentOf.get(id)!.unclear).map(({ id }) => id);
     const duplicates = units.flatMap(({ id }) => (incidents ? this.#incidentOf.get(id)!.possibleDuplicateOf.map((other) => ({ event: id, may_repeat: other })) : []));
     return {
-      id: result.id, metric, total, ...(unit && { unit }), groups: list.map((group) => ({ ...group, details: group.members.map((id) => this.#memberLine(id)), members: undefined, messages: undefined, unit: group.unit ?? undefined, customers: undefined })),
+      id: result.id, metric, total, ...(unit && { unit }), ...(result.types && { total_by_type: result.types }), groups: list.map((group) => ({ ...group, details: group.members.map((id) => this.#memberLine(id)), members: undefined, messages: undefined, unit: group.unit ?? undefined, customers: undefined })),
+      ...(asked.length > 1 && group_by !== "type" && group_by !== "none" && { groups_with_every_type: every }),
       ...(group_by === "product" && { note: "An event about two products is in both groups." }),
+      ...(related.length > 0 && { perhaps_the_same_plant: { groups: related.map((names) => {
+        const both = list.filter(({ name }) => names.includes(name));
+        const ids = [...new Set(both.flatMap(({ members }) => members))];
+        return { names, ...(metric !== "sum_quantity" && { together: ids.length }), sent: ids.map((id) => localDate(this.dataset.byId.get(this.graph.events.get(id)!.message_id)!.sentAt)).sort() };
+      }), note: "Counted apart, because no message says that they are the same. If the question groups varieties or is about the plant in general, put them together and say so." } }),
       ...(ungrouped.length && { not_in_a_group: { reason: `no ${group_by} is named`, events: ungrouped.map((id) => this.#memberLine(id)) } }),
-      ...(noAmount.length && { without_an_amount: noAmount }), ...(unclear.length && { unclear_complaints: unclear }),
+      ...(noAmount.length && { without_an_amount: noAmount.map((id) => this.#memberLine(id)) }), ...(unclear.length && { unclear_complaints: unclear }),
       ...(unclearOnly.length && { not_complaints: { count: unclearOnly.length, types: [...new Set(unclearOnly.map(({ type }) => type))] } }),
       ...(duplicates.length && { possible_duplicates: duplicates }), ...notes,
     };
@@ -421,7 +495,7 @@ export class Tools {
   #memberLine = (id: string) => {
     const event = this.graph.events.get(id)!;
     const customer = this.graph.targets(id, "complaint_from")[0];
-    return [id, customer && this.graph.name(customer), event.type, this.graph.targets(id, "about").map((p) => this.graph.name(p)).join(" + ") || "product not named", event.quantity && showQuantity(event.quantity), event.references.join(", ")].filter(Boolean).join(" | ");
+    return [id, `sent ${localDate(this.dataset.byId.get(event.message_id)!.sentAt)}`, customer && this.graph.name(customer), event.type, this.graph.targets(id, "about").map((p) => this.graph.name(p)).join(" + ") || "product not named", event.quantity && showQuantity(event.quantity), event.references.join(", "), ...this.#otherEvidence(id).map(({ message_id }) => `with ${message_id}`)].filter(Boolean).join(" | ");
   };
 
   searchEmails({ query, sender, sent_from, sent_to, ...paging }: z.infer<typeof toolInputs.searchEmails>) {
@@ -440,7 +514,7 @@ export class Tools {
     this.ledger.shown.add(email.id);
     return this.#fullEmail(email);
   };
-  #fullEmail = (email: Email) => ({ id: email.id, thread: email.threadId, subject: email.subject, sent: `${weekday(localDate(email.sentAt))} ${email.sentAt.slice(0, 16).replace("T", " ")}`, from: displayPerson(email.sender), to: email.to.map(displayPerson).join(", "), ...(email.inReplyTo && { answers: email.inReplyTo }), text: email.body, ...this.#itemsOf(email.id) });
+  #fullEmail = (email: Email) => ({ id: email.id, thread: email.threadId, subject: email.subject, sent: sentText(email), from: displayPerson(email.sender), to: email.to.map(displayPerson).join(", "), ...(email.inReplyTo && { answers: email.inReplyTo }), text: email.body, ...this.#itemsOf(email.id) });
 
   /** What the graph read from a message, so that words, claims and amounts can be used together. */
   #itemsOf(message: string) {
@@ -448,11 +522,11 @@ export class Tools {
     const events = [...this.graph.events.values()].filter(({ message_id }) => message_id === message);
     this.#see([], [...claims, ...events].map(({ id }) => id));
     if (claims.length + events.length === 0) return { in_graph: "nothing" };
-    return { in_graph: [...claims.map((claim) => this.#amountLine(claim.id)), ...events.map((event) => this.#amountLine(event.id))] };
+    return { in_graph: [...claims, ...events].map(({ id }) => [this.#amountLine(id), ...this.#otherEvidence(id).map(({ message_id, quote }) => `with ${message_id}: "${quote}"`)].join(" | ")) };
   }
   #amountLine(id: string) {
     const item = (this.graph.claims.get(id) ?? this.graph.events.get(id))!;
-    const label = "predicate" in item ? `${this.graph.nodes.get(id)!.name} (${item.certainty})` : `${item.type}: ${item.products.map(({ name }) => name).join(" + ")}`;
+    const label = "predicate" in item ? `${this.graph.nodes.get(id)!.name} (${item.certainty})` : `${item.type}: ${item.products.map(({ name }) => name).join(" + ") || ("goods" in this.#goodsOf(item) ? "goods not named" : "")}`;
     return [id, label, item.quantity && showQuantity(item.quantity), item.time && [item.time.date, item.time.clock].filter(Boolean).join(" ")].filter(Boolean).join(" | ");
   }
 
@@ -466,9 +540,27 @@ export class Tools {
     return { emails: emails.slice(0, 20).map(this.#emailLine), ...(emails.length > 20 && { truncated: true, not_shown: emails.slice(20).map(({ id }) => id) }), ...(unknown.length && { unknown }), ...this.#conflictsOf(items) };
   }
 
+  /** The amounts the agent has come across. What somebody stated comes before what happened once. */
+  amountsFound(): string[] {
+    const has = (id: string) => (this.graph.claims.get(id) ?? this.graph.events.get(id))?.quantity;
+    return [...this.ledger.items].filter(has).sort((a, b) => Number(this.graph.events.has(a)) - Number(this.graph.events.has(b))).slice(0, 14).map((id) => this.#amountLine(id));
+  }
+
+  /** Which of these amounts lead to another one: a rate, and an amount of what the rate starts from. */
+  amountsThatFit(): string[] {
+    const claims = [...this.ledger.items].flatMap((id) => this.graph.claims.get(id) ?? []).filter(({ quantity }) => quantity);
+    return claims.filter(({ predicate }) => predicate === "yields").flatMap(({ id }) => {
+      const rate = this.#operand(id);
+      const start = claims.find((claim) => claim.id !== id && rate.per !== null && this.#operand(claim.id).of === rate.per);
+      return start && rate.of ? [`${start.id} multiplied by ${id} gives the planned amount of ${this.graph.name(rate.of)}`] : [];
+    });
+  }
+
   calculate({ steps }: z.infer<typeof toolInputs.calculate>) {
     try {
-      const { calculation, operand, parts } = calculate(`calc-${this.ledger.calculations.size + 1}`, steps, (ref) => this.#operand(ref));
+      // Before the first result, "calc-1" can only mean the first step of this call.
+      const own = this.ledger.calculations.size > 0 ? steps : steps.map((step, i) => ({ ...step, args: step.args.map((ref) => steps.slice(0, i)[Number(/^calc-(\d+)$/.exec(ref)?.[1]) - 1]?.id ?? ref) }));
+      const { calculation, operand, parts } = calculate(`calc-${this.ledger.calculations.size + 1}`, own, (ref) => this.#operand(ref));
       this.ledger.calculations.set(calculation.id, calculation);
       // Under its own name a step means the latest calculation that has such a step.
       for (const [name, part] of parts) this.#results.set(name, part).set(`${calculation.id}.${name}`, part);
@@ -476,19 +568,36 @@ export class Tools {
       return calculation;
     } catch (error) {
       if (error instanceof CalculationError) {
-        const usable = [...this.ledger.items].filter((id) => (this.graph.claims.get(id) ?? this.graph.events.get(id))?.quantity).slice(0, 14).map((id) => this.#amountLine(id));
+        const usable = this.amountsFound();
         throw new ToolError(`${error.message}${usable.length ? ` Amounts you have found: ${usable.join("; ")}.` : " You have not found any amounts yet. Try neighbors for the product or the organization."}`);
       }
       throw error;
     }
   }
+  /** A written day has to come from a message of this run, or from the question. */
+  #dayOperand(ref: string, date: string, clock?: string): Operand {
+    const base = { ref, label: ref, value: Date.parse(`${date}T${clock ?? "00:00"}:00Z`) / 60_000, units: {}, moment: true, day: !clock, of: null, per: null, quote: null };
+    const about = [...this.ledger.items].filter((id) => (this.graph.claims.get(id) ?? this.graph.events.get(id))?.time?.date === date);
+    const messages = [...this.ledger.messages].filter((id) => {
+      const email = this.dataset.byId.get(id)!;
+      if (clock && !clockTimes(email.body).has(clock) && email.sentAt.slice(11, 16) !== clock) return false;
+      return localDate(email.sentAt) === date || about.some((item) => item.startsWith(`${id}#`)) || relativeDays(email.body, email.sentAt).includes(date) || writtenDays(email.body).some(({ monthDay, year }) => monthDay === date.slice(5) && (year === null || String(year) === date.slice(0, 4)));
+    });
+    if (messages.length > 0) return { ...base, certainty: "stated", messages: [] };
+    if (writtenDays(this.question).some(({ monthDay }) => monthDay === date.slice(5))) return { ...base, certainty: "assumption", messages: [] };
+    throw new CalculationError(`No message that you have seen is from ${date} or names it${clock ? ` together with ${clock}` : ""}.`);
+  }
   #operand(ref: string): Operand {
     const earlier = this.#results.get(ref.replace(/\.(total|result)$/, ""));
     if (earlier) return earlier;
+    const [, date, clock] = /^(?:given:)?\s*(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?$/.exec(ref) ?? [];
+    if (date) return this.#dayOperand(ref, date, clock);
     const amount = parseAmount(ref);
     if (amount) {
       const question = numbersIn(this.question);
       if (question.has(amount.number)) return fromQuestion(ref, amount, question);
+      // "From January to March" gives three months, although the question does not say the number.
+      if ((sameUnits(amount.units, { month: 1 }) || Object.keys(amount.units).length === 0) && monthsSpanned(this.question).has(amount.value)) return { ...fromQuestion(ref, amount, new Set([amount.number])), certainty: "stated" };
       // An amount copied from a message stands for the claim it was copied from, so it keeps its source.
       const items = [...this.ledger.items].sort((a, b) => Number(this.graph.claims.has(b)) - Number(this.graph.claims.has(a)));
       const isSame = (m: Measure) => m.value === amount.value && sameUnits(m.units, amount.units);
@@ -502,6 +611,8 @@ export class Tools {
         if (!q?.per_unit) continue;
         const rate = this.#operand(id);
         if (isSame(measure(q.value, q.unit))) return { ...rate, ...amount, ref: `${id} (${ref})`, per: null };
+        // "100 seeds per kg" is the same rate the other way round.
+        if (rate.per && sameUnits(combine({ value: 1, units: {} }, rate, -1).units, amount.units) && Math.abs(amount.value * rate.value - 1) < 1e-9) return { ...rate, ...amount, ref: `${id} (${ref})`, of: rate.per, per: rate.of };
         if (rate.per && isSame(measure(q.per_value!, q.per_unit))) return { ...rate, ...amount, ref: `${id} (${ref})`, of: rate.per, per: null };
       }
       // So does an amount copied from an earlier result.
@@ -514,9 +625,14 @@ export class Tools {
           if (q?.value === amount.number) throw new CalculationError(`A bare number has no source. For ${amount.number} use "${id}", which is ${showQuantity(q)}.`);
           if (q?.per_unit && q.per_value === amount.number) throw new CalculationError(`${amount.number} belongs to the rate "${id}", which is ${showQuantity(q)}. Do not divide: multiply the amount by "${id}".`);
         }
-        throw new CalculationError(`Write ${amount.number} with its unit, or use the id of the claim or event it comes from.`);
+        throw new CalculationError(`Write ${amount.number} with its unit, or use the id of the claim or event it comes from. Units are converted for you, so grams can be subtracted from kilos.`);
       }
       return fromQuestion(ref, amount, question);
+    }
+    const letter = this.dataset.byId.get(/^([^#]+)(?:(?:#[ce]\d+)?\.sent|\.(?:time|when|date|day))$/.exec(ref)?.[1] ?? "");
+    if (letter) {
+      if (!this.ledger.messages.has(letter.id)) throw new CalculationError(`No tool has returned ${letter.id} yet. Look it up first.`);
+      return { ref, label: `when ${letter.id} was sent`, messages: [letter.id], quote: null, certainty: "stated", value: Date.parse(`${letter.sentAt.slice(0, 16)}:00Z`) / 60_000, units: {}, moment: true, of: null, per: null };
     }
     const [, aggregateId, part] = /^(agg-\d+)\.(.+)$/.exec(ref) ?? [];
     const aggregate = aggregateId && this.ledger.aggregates.get(aggregateId);
@@ -525,16 +641,18 @@ export class Tools {
       if (!group) throw new CalculationError(`${aggregateId} has no group "${part}". It has ${aggregate.groups.map(({ name }) => name).join(", ")}.`);
       return { ...measure(group.value, group.unit), ref, label: `${aggregate.metric} ${group.name}`, of: null, per: null, certainty: "stated", messages: group.messages, quote: null };
     }
-    const [, item, field] = /^(.+#[ce]\d+)(\.time|\.quantity)?$/.exec(ref) ?? [];
+    const [, item, field] = /^(.+#[ce]\d+)(\.time|\.when|\.date|\.quantity|\.amount)?$/.exec(ref) ?? [];
     const claim = item ? this.graph.claims.get(item) : undefined;
     const event = item ? this.graph.events.get(item) : undefined;
     const found = claim ?? event;
+    if (!found && /^calc-\d+$/.test(ref)) throw new CalculationError(`There is no ${ref} yet. Inside one call, use the name of the earlier step.`);
     if (!found) throw new CalculationError(`"${ref}" is not a claim, an event, a count, an earlier step or a value from the question.`);
     if (!this.ledger.items.has(item!)) throw new CalculationError(`No tool has returned ${item} yet. Look it up first.`);
     const messages = [...new Set(found.evidence.map(({ message_id }) => message_id))];
     const base = { ref, label: this.graph.nodes.get(item!)!.name, messages, quote: found.evidence[0]!.quote, certainty: claim?.certainty ?? "stated" };
-    if (field === ".time") {
-      if (!found.time?.date || !found.time.clock) throw new CalculationError(`${item} has no day and clock time.`);
+    if (field === ".time" || field === ".when" || field === ".date") {
+      if (found.time?.date && (!found.time.clock || field === ".date")) return { ...base, value: Date.parse(`${found.time.date}T00:00:00Z`) / 60_000, units: {}, moment: true, day: true, of: null, per: null };
+      if (!found.time?.date || !found.time.clock) throw new CalculationError(`${item} has no day and clock time. For when the message was written use "${item!.split("#")[0]}.sent".`);
       return { ...base, value: Date.parse(`${found.time.date}T${found.time.clock}:00Z`) / 60_000, units: {}, moment: true, of: null, per: null };
     }
     if (!found.quantity) throw new CalculationError(`${item} has no amount.`);

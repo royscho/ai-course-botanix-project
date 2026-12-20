@@ -53,6 +53,46 @@
    "ok": true
   },
   {
+   "name": "an amount that nobody wrote down is asked about once, with the amounts that were found",
+   "ok": true
+  },
+  {
+   "name": "a long list of contacts is cited through its result, and a sentence about some of them only through theirs",
+   "ok": true
+  },
+  {
+   "name": "messages with the same booking number are named, and asked about once before giving up on a reason",
+   "ok": true
+  },
+  {
+   "name": "an answer keeps the language of the question and the exact sense of a time",
+   "ok": true
+  },
+  {
+   "name": "a day that only the conclusion names is asked about once",
+   "ok": true
+  },
+  {
+   "name": "hours that no message says are asked about once, unless the sentence names both times",
+   "ok": true
+  },
+  {
+   "name": "an answer about a delay is asked once when the thing came",
+   "ok": true
+  },
+  {
+   "name": "several points about one answer are asked together, and a refused time says how to write it",
+   "ok": true
+  },
+  {
+   "name": "an answer that speaks of the graph or the tools is asked once to speak of the emails",
+   "ok": true
+  },
+  {
+   "name": "a number that nobody wrote and no tool worked out is asked about once",
+   "ok": true
+  },
+  {
    "name": "near the limit only the answer is left to give",
    "ok": true
   },
@@ -85,6 +125,14 @@
    "ok": true
   },
   {
+   "name": "the judge sees both solutions in the same form, and nothing that tells them apart",
+   "ok": true
+  },
+  {
+   "name": "V2 is only called better when all three conditions hold and nothing is missing",
+   "ok": true
+  },
+  {
    "name": "the supplied emails load with their text, offset and place in the file",
    "ok": true
   },
@@ -110,6 +158,10 @@
   },
   {
    "name": "search words match other forms of a word and html is escaped",
+   "ok": true
+  },
+  {
+   "name": "only the small words of another language make a text not English",
    "ok": true
   },
   {
@@ -154,6 +206,10 @@
   },
   {
    "name": "the check of the pages reports a script that fails",
+   "ok": true
+  },
+  {
+   "name": "a message counts as seen only when the result of the tool names it",
    "ok": true
   },
   {
@@ -217,11 +273,19 @@
    "ok": true
   },
   {
+   "name": "the months of the question can be used as a number, and calc-1 is the first step before there is any result",
+   "ok": true
+  },
+  {
    "name": "a step of an earlier calculation can be used by its name or its amount, and keeps its sources",
    "ok": true
   },
   {
    "name": "a problem counts once, and unclear, unnamed and similar cases are shown",
+   "ok": true
+  },
+  {
+   "name": "a count shows when each case was, and what similar names come to together",
    "ok": true
   },
   {
@@ -258,6 +322,30 @@
   },
   {
    "name": "threads are joined by a booking number,and only suggested by customer, product and day",
+   "ok": true
+  },
+  {
+   "name": "a count over several types says which groups have all of them",
+   "ok": true
+  },
+  {
+   "name": "a filter by the form of a product keeps the events that do not say which form they mean, and marks them",
+   "ok": true
+  },
+  {
+   "name": "a yield works in both directions, and the time a message was sent can be subtracted",
+   "ok": true
+  },
+  {
+   "name": "days and durations are worked out, shown in every form and accepted in an answer",
+   "ok": true
+  },
+  {
+   "name": "an event about goods says when the message does not name them",
+   "ok": true
+  },
+  {
+   "name": "the supplier of the seeds and the buyer of the plant are joined by what the seeds yield",
    "ok": true
   }
  ]

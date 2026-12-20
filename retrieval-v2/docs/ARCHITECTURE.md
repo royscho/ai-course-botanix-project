@@ -61,7 +61,7 @@ sequenceDiagram
   end
   M->>A: submitAnswer with findings and quotes
   A->>C: Check
-  C-->>M: Problems to repair, at most three times
+  C-->>M: Problems to repair, at most five times
   C-->>P: Answer, evidence, calculations, gaps, steps
 ```
 
@@ -72,17 +72,32 @@ There is no list of question types and no fixed route. The model sees a result a
 | Tool | What it does |
 | --- | --- |
 | `resolve` | Finds people, companies, products, projects and codes for several names at once, and says when a name fits more than one |
-| `neighbors` | Follows links in both directions, by type and date, with amounts, quotes and conflicts |
-| `events` | Lists what happened, by type, product, participant, code and date |
-| `aggregate` | Counts incidents or events, or adds up amounts, with the members of each group and what was left out |
+| `neighbors` | Follows links in both directions, by type and date, with amounts, quotes and conflicts. It also shows what turns one of the products it lists into another, such as seeds into plants, and gives the list of contacts an id, so that an answer can cite all of them at once. |
+| `events` | Lists what happened, by type, product, participant, code and date, and how many customers that were |
+| `aggregate` | Counts incidents or events, or adds up amounts, with the members of each group, the day of each and what was left out. Names that may be the same plant are counted apart, with their common number next to them. Over several types it also counts each type and names the groups that have all of them. |
 | `searchEmails` | Searches the original messages, also what the graph missed |
 | `readEmails` | Reads chosen messages, if wanted with the messages around them |
-| `calculate` | Works through typed steps with values from claims, earlier results or the question. Units and products have to fit: seeds times kilos per seed gives kilos, kilos of basil minus kilos of mint gives an error. |
+| `calculate` | Works through typed steps with values from claims, earlier results or the question. Units and products have to fit: seeds times kilos per seed gives kilos, kilos of basil minus kilos of mint gives an error. It also subtracts days and times, such as the times two messages were sent. "From January to March" in the question can be used as three months. |
 | `submitAnswer` | Hands in the answer for checking |
 
 The tools can only read the emails and the graph. There is no shell, file, network or mail tool, and the questions and expected answers of the evaluation are never loaded by `src/`.
 
-**Limits** for one question: 18 model steps, 30 tool calls, 250,000 input tokens, 240 seconds and 3 repairs. After four lookups in a row that bring nothing new, the agent has to answer. The last steps are kept for the answer. When a limit is reached or the model is not available, the result says so. It never says that the emails do not contain the answer.
+**Limits** for one question: 18 model steps, 30 tool calls, 250,000 input tokens, 240 seconds and 5 repairs. After four lookups in a row that bring nothing new, the agent has to answer. The last steps are kept for the answer. When a limit is reached or the model is not available, the result says so. It never says that the emails do not contain the answer.
+
+**Questions back.** Some answers are right in form and still look like a mistake. The agent is then asked about it, each of these points at most once, and all that apply in one round. It may stay with its answer, and this does not count as a repair.
+
+- The question asks why, or the answer is that the emails do not say. Messages with the same booking number as the cited ones have not been read. Do they change the answer?
+- The question asks for an amount, the answer is that the emails do not state it, at least two amounts were found and nothing was calculated. Do these amounts lead to the answer? The question back names the amounts that fit together, such as seeds and their yield.
+- The question asks how many, no message says the number of the answer, and no tool has counted. Does `aggregate` give the same?
+- The conclusion names a day that no finding names, or the question asks when or why and the conclusion gives a day only as "a day late". Which day was it?
+- The question is about something that was late, and the conclusion does not say when it came. Does a message tell it?
+- The answer speaks of "the graph" or "the tool", which the reader does not know. What do the messages say?
+- The answer says "three hours", but no message says it, nothing was calculated and the sentence does not name both times. Between which two moments is it?
+- The status is `answered`, but the conclusion says that the emails do not say something. Is that the thing that was asked?
+
+**Filters that would hide something.** "Your 4 kg arrived" can be about the fresh plant without saying so. A filter for the fresh form keeps such events and marks them. An event about a delivery or a pickup says when its message does not name the goods.
+
+**Seen messages.** A result names every message that it counts as seen. When a short reply can only be understood with the message it answers, the result shows both, because the answer will cite both.
 
 ### What the checks prove, and what they do not
 
@@ -90,12 +105,13 @@ The tools can only read the emails and the graph. There is no shell, file, netwo
 | --- | --- |
 | The cited message was returned by a tool in this run | Whether the quote really means what the sentence says |
 | The quote is in the message, word for word | Whether an inference is reasonable |
-| Numbers, dates, times, codes and names of a sentence are in its sources or results | Whether something important was left out |
-| A computed number has a calculation or a count behind it | Whether words such as "probably" are strong enough |
+| Numbers, dates, times, codes and names of a sentence are in its sources or results. A number of days may also be the distance between two of their dates. | Whether something important was left out |
+| A number that no source has needs a calculation or a count | Whether words such as "probably" are strong enough |
+| "Not ready until 1:30" is refused when the message says "by 1:30" | |
 | Both sides of an unresolved conflict are shown | |
 | "Not in the emails" comes only after a text search and says what is missing | |
 
-The answer lists the sentences a person should look at. An answer that still fails after three repairs is not shown as a full answer. Only the findings that passed are kept, and the answer is marked as partial with a technical reason.
+The answer lists the sentences a person should look at. An answer that still fails after five repairs is not shown as a full answer. Only the findings that passed are kept, and the answer is marked as partial with a technical reason.
 
 ### One real investigation
 

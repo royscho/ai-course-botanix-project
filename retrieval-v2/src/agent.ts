@@ -1,8 +1,10 @@
 import { z } from "zod";
-import { checkDraft, draftSchema, type Answer, type Draft, type TraceStep } from "./answer.ts";
+import { checkDraft, daysOnlyInConclusion, draftSchema, hoursNotShown, type Answer, type Draft, type TraceStep } from "./answer.ts";
+import { withoutDays } from "./dates.ts";
 import { period } from "./emails.ts";
 import type { Knowledge } from "./extract.ts";
 import type { Graph } from "./graph.ts";
+import { numbersIn } from "./grounding.ts";
 import { addUsage, emptyUsage, ProviderError, type ChatProvider, type Message, type ToolCall } from "./provider.ts";
 import type { TextIndex } from "./search.ts";
 import { isHebrew } from "./text.ts";
@@ -14,8 +16,9 @@ How to work
 - Split the question into its parts and keep every condition: names, products, dates, negations, "each", "only".
 - Start with resolve for all names in the question at once. The emails are in English, so look for English names and words also when the question is in another language.
 - Then look at what the graph knows about these ids with neighbors or events, and choose the next tool from what you have just learned. Follow a chain across threads: a shared booking number, customer or product joins messages of different threads. Ask for several ids at once.
-- Use aggregate to count, sum or rank. Never count lines yourself. Use calculate for every number you work out, and never do arithmetic in your head.
+- Use aggregate to count, sum or rank. Never count lines yourself. To find what two kinds of events have in common, give aggregate both types and group by product or customer. Use calculate for every number you work out, and never do arithmetic in your head.
 - Do not look up again what you already have.
+- If a result names linked messages that you have not read, read them before you explain why something happened or say that the emails do not tell.
 - If a result is truncated and the rest can matter, go on with next_offset.
 - The graph can have missed something. When a part of the question has no answer in it, use searchEmails with other words.
 - An answer that follows from several messages is an answer. If nobody writes a total, a remainder or a duration, look for the amounts it depends on and work it out.
@@ -23,11 +26,19 @@ How to work
 
 What to say
 - Every finding rests on messages that a tool returned in this run, with exact quotes. Give one finding for each step that leads to the conclusion, in order.
-- For "why" questions give the whole chain: what was planned, what changed, who agreed, who still worked with the old information, what happened instead and on which day. Put the chain in the conclusion too. Include only links that the messages show, and say which link is your inference.
-- Keep goals, estimates and planned figures apart from facts, and say which they are. A planned amount is not stock.
-- A "what if" question supposes something that no message has to report. Never answer that it has not happened. Say what would follow from the facts in the messages, and what stays unknown, such as stock, other sources, timing or money.
+- For "why" questions give the whole chain: what was planned, what changed, who agreed, who still worked with the old information, what happened instead and on which day. Give the clock time of every step that has one. Put the chain in the conclusion too. Include only links that the messages show, and say which link is your inference.
+- Keep goals, estimates and planned figures apart from facts, and say which they are. A planned amount is not stock, but an estimate from planning figures is an answer when you call it an estimate.
+- A "what if" question supposes something that no message has to report. Never answer that it has not happened. Say what would follow from the facts in the messages, and what stays unknown, such as stock, other sources, timing or money. Follow the chain to its end with its amounts: who supplies what, what is made of it, how much, and who buys it. If a person or a company is supposed to be gone, the answer is everybody and everything that the emails connect with them: name all of them, and say that contact alone does not prove dependence.
+- Write days as the weekday or the date, not only "yesterday", "that day" or "a day late". The subject line of a message is part of what it says.
+- The type of an event is only how the graph files it. What happened is what its words say: a van that left did not necessarily take the goods.
+- Keep the exact sense of a time: "ready by 1:30" does not mean that it was not ready before 1:30. Say that one thing came before or after another only as the messages show it.
+- Products that may be kinds of the same plant are kept apart by the tools. If the question groups varieties or asks about the plant in general, put them together and say which names you joined.
+- Add no detail that the messages do not give, such as where something lay, who exactly was meant or what a price was for. When you are not sure, stay with their words.
+- Call every problem what it is, such as a late delivery or no stock, and then give its details. Say what it led to when the message tells it.
+- A short reply such as "yes" or "it did" confirms what the message before it says, with its time and amount. Cite both.
+- Keep the details of a message that answer the question, such as which part broke or what exactly was changed. Do not put a general word in their place.
 - Write for a reader who does not know the tools. Say "late delivery", not late_delivery, and leave ids such as agg-1 out of the text.
-- Name the customers, people and products, and give amounts with their unit and period. When the question asks which or who, name all of them, not examples.
+- Name the customers, people and products, and give amounts with their unit and period. Say which person asked, agreed, reported or decided, not only the company. With a calculated amount, give the amounts that it was worked out from. When the question asks which or who, name all of them, not examples.
 - If messages disagree, report both sides. A newer message does not prove that the older one is wrong, unless it says that it corrects it.
 - If a name fits several people and the answer depends on it, answer for each of them or use needs_clarification.
 - A complaint without a reason has no known cause. Never borrow the cause of another case.
@@ -39,7 +50,7 @@ const { $schema: _, ...answerParameters } = z.toJSONSchema(draftSchema, { target
 const submitSpec = { name: "submitAnswer", description: "Submit the final answer. It is checked. If something is wrong you get the problems and can repair it.", parameters: answerParameters };
 
 export type Limits = { steps: number; toolCalls: number; inputTokens: number; seconds: number; repairs: number; idleCalls: number; resultChars: number };
-export const defaultLimits: Limits = { steps: 18, toolCalls: 30, inputTokens: 250_000, seconds: 240, repairs: 3, idleCalls: 4, resultChars: 24_000 };
+export const defaultLimits: Limits = { steps: 18, toolCalls: 30, inputTokens: 250_000, seconds: 240, repairs: 5, idleCalls: 4, resultChars: 24_000 };
 export type Corpus = { graph: Graph; knowledge: Knowledge; index: TextIndex };
 
 /** Lets the model choose one tool after another until it submits an answer that passes the checks, or a limit is reached. */
@@ -58,7 +69,47 @@ export async function investigate(question: string, corpus: Corpus, provider: Ch
   let best: { draft: Draft; problems: string[] } | null = null;
   let stopped: string | null = null;
   let idle = 0;
-  let askedAboutStatus = false;
+  const askedAbout = new Set<string>();
+
+  /** An answer can be right in form and still look like a mistake. The agent is asked about it once and may stay with its answer. */
+  const doubt = (draft: Draft, cited: string[]): string | null => {
+    const once = (about: string, ask: () => string | null) => {
+      const text = askedAbout.has(about) ? null : ask();
+      if (text) askedAbout.add(about);
+      return text;
+    };
+    // All at once: every further round costs time, and with each one the answer loses details.
+    const points = [once("links", () => {
+      if (draft.status === "answered" && !asksForReason.test(question)) return null;
+      const unread = tools.unreadLinks(cited);
+      return unread.length === 0 ? null : `You have not read messages that belong to the ones you cite: ${unread.map(({ messages: ids, why }) => `${ids.join(", ")} (${why})`).join("; ")}. Read them with readEmails. If they change nothing, submit the same answer again.`;
+    }), once("amount", () => {
+      // Models tend to look for a message with the total and stop there.
+      const amounts = draft.status === "no_answer" && asksForAmount.test(question) && tools.ledger.calculations.size === 0 ? tools.amountsFound() : [];
+      return amounts.length < 2 ? null : `Nobody wrote this amount down, but perhaps it follows from amounts that you have found: ${amounts.join("; ")}.${tools.amountsThatFit().map((text) => ` ${text}.`).join("")} If they lead to what is asked, call calculate and change the status to answered. A figure that follows from planning amounts is an answer when you call it an estimate, and what is not measured goes in missing. Only if they are about something else, submit the same answer again.`;
+    }), once("count", () => {
+      const { aggregates, calculations } = tools.ledger;
+      if (!asksForCount.test(question) || draft.status !== "answered" || aggregates.size + calculations.size > 0) return null;
+      const written = new Set(cited.flatMap((id) => [...numbersIn(corpus.graph.dataset.byId.get(id)!.body)]));
+      const own = [...numbersIn(withoutDays(draft.conclusion))].filter((n) => !written.has(n) && n !== 0);
+      return own.length === 0 ? null : `The question asks how many. No message says ${own.join(" or ")}, and no tool has worked it out. Count with aggregate, or use calculate for days and amounts, and compare. If it stays the same, submit the same answer again.`;
+    }), once("days", () => {
+      // "A day late" leaves the reader to look up which day that was.
+      if ((asksForReason.test(question) || asksAboutDelay.test(question) || asksWhen.test(question)) && saysDayOnlyByAnother.test(draft.conclusion) && !namesDay.test(draft.conclusion)) return 'Your conclusion gives a day only by its distance from another one. Keep these words and add the days to them, with weekday and date, as in "a day late, on Friday 7 May instead of Thursday". Submit it again with this addition.';
+      const days = draft.findings.length > 0 ? daysOnlyInConclusion(draft, question) : [];
+      return days.length === 0 ? null : `Your conclusion names ${days.join(", ")} (month-day), but no finding does. Check what happened on that day and what was only due then. If the conclusion is right, submit the same answer again.`;
+    }), once("delay", () => (draft.status === "answered" && asksAboutDelay.test(question) && !saysWhenItCame.test(draft.conclusion)
+      ? "The question is about something that was late, and your conclusion does not say when it came. Look for the message that tells it, often one of the receiver, and say when it was due and when it came, with the days. If no message tells it, submit the same answer again." : null)), once("hours", () => {
+      const hours = hoursNotShown(draft, question, cited, tools.ledger, corpus.graph.dataset);
+      return hours.length === 0 ? null : `You say ${hours.join(" and ")}, but no message says that and you did not use calculate. Between which two moments is it? Check that your sentence is about exactly these two, and name both times in it. If it is right, submit the same answer again.`;
+    }), once("inside", () => {
+      const text = [draft.conclusion, ...draft.findings.map(({ statement }) => statement), ...draft.missing].find((part) => insideTalk.test(part));
+      const word = text && insideTalk.exec(text)![0];
+      if (!word || [question, ...cited.map((id) => corpus.graph.dataset.byId.get(id)!.body)].some((part) => part.toLowerCase().includes(word.toLowerCase()))) return null;
+      return `Your answer speaks of "${word}". The reader only knows the emails. Say what the messages say or do not say, and leave out how you looked for it.`;
+    }), once("status", () => (saysItIsMissing(draft) ? "The status is answered, but your conclusion says that the emails do not say something. If that is what the question asks for, use no_answer. If it is one part of the question, use partial. If it is only a side detail, or if your explanation follows from several messages although nobody writes it as the reason, submit the same answer again." : null))].filter((text) => text !== null);
+    return points.length < 2 ? (points[0] ?? null) : `Look at these points together, then submit once. Keep everything in your answer that they are not about.\n${points.map((text) => `- ${text}`).join("\n")}`;
+  };
 
   const finish = (draft: Draft | null, passed: boolean, problems: string[], error: Answer["error"]): Answer => {
     const checked = draft && checkDraft(draft, { graph: corpus.graph, ledger: tools.ledger, question });
@@ -102,16 +153,11 @@ export async function investigate(question: string, corpus: Corpus, provider: Ch
     step.input = input;
     if (name === "submitAnswer") {
       const parsed = draftSchema.safeParse(input);
-      const problems = parsed.success
-        ? checkDraft(parsed.data, { graph: corpus.graph, ledger: tools.ledger, question }).problems
-        : parsed.error.issues.slice(0, 5).map(({ path, message }) => `${path.join(".")}: ${message}`);
+      const checked = parsed.success ? checkDraft(parsed.data, { graph: corpus.graph, ledger: tools.ledger, question }) : null;
+      const problems = parsed.success ? checked!.problems : parsed.error.issues.slice(0, 5).map(({ path, message }) => `${path.join(".")}: ${message}`);
       if (parsed.success && (!best || problems.length <= best.problems.length)) best = { draft: parsed.data, problems };
-      if (parsed.success && problems.length === 0 && !askedAboutStatus && saysItIsMissing(parsed.data)) {
-        // Only the model can tell whether the missing part is what was asked. It is asked once, and either reply is accepted.
-        askedAboutStatus = true;
-        const ask = "The status is answered, but your conclusion says that the emails do not say something. If that is what the question asks for, use no_answer. If it is one part of the question, use partial. If it is only a side detail, submit the same answer again.";
-        return done(JSON.stringify({ accepted: false, check: ask }), false, ask);
-      }
+      const ask = parsed.success && problems.length === 0 ? doubt(parsed.data, checked!.findings.flatMap(({ evidence }) => evidence.map(({ message_id }) => message_id))) : null;
+      if (ask) return done(JSON.stringify({ accepted: false, check: ask }), false, ask);
       if (parsed.success && problems.length === 0) return { ...done("accepted", true, "accepted"), accepted: parsed.data };
       repairs++;
       return done(JSON.stringify({ accepted: false, problems, note: "Repair these points. Look something up only if a source is really missing, then submit again." }), false, problems.join(" "));
@@ -190,6 +236,17 @@ export async function investigate(question: string, corpus: Corpus, provider: Ch
 }
 
 const denial = /\b(?:do(?:es)? not|don't|doesn't|did not|never) (?:\w+ )?(?:say|state|specify|mention|name|give|provide|identify|explain|show|contain|record|indicate)|\bno (?:\w+ ){0,2}(?:reason|cause|evidence|information|mention|explanation)\b|\bnot (?:stated|specified|mentioned|given|named|known|recorded)\b|לא (?:כתוב|נכתב|מציינ|צוינ|מוזכר|נאמר|מפרט|אומר|ידוע)|אין (?:מידע|אזכור|סיבה|פירוט)/iu;
+const asksForAmount = /\bhow (?:much|many|long)\b|\b(?:total|sum|remainder|difference|average)\b|כמה|סך הכ|סה"כ|הפרש|ממוצע/i;
+const asksForCount = /\bhow many\b|\bnumber of\b|כמה|מספר ה/i;
+const asksWhen = /\bwhen\b|\b(?:what|which) (?:day|date)\b|מתי|באיזה (?:יום|תאריך)/i;
+/** The reader knows the emails, not how the answer was found. */
+const insideTalk = /\b(?:knowledge graph|the graph|event records?|calculat(?:ion|or) tools?|the tools?|(?:text|message|email|original-message) search(?:es)?|result ids?)\b|הגרף|כלי החישוב|הכלים/i;
+/** Whoever asks about a delay wants to know how long it was. */
+const asksAboutDelay = /\b(late|delay(ed|s)?|overdue)\b|איחר|איחור|התעכב/i;
+const saysWhenItCame = /\b(arriv|reach|receiv|came\b|got (there|it|them)\b)|הגיע|התקבל|קיבל/i;
+const asksForReason = /\bwhy\b|\breasons?\b|\bcaused?\b|למה|מדוע|סיב[הת]/i;
+const saysDayOnlyByAnother = /\b(?:a|one|two|three|\d+) days? (?:late|later|after|early|earlier|before)\b|\bthe (?:next|previous|following|agreed|promised) (?:\w+ )?(?:day|morning|afternoon)\b|\bthe day (?:before|after)\b|\byesterday\b/i;
+const namesDay = /\b(?:(?:mon|tues|wednes|thurs|fri|satur|sun)day|\d{4}-\d{2}-\d{2}|(?:january|february|march|april|may|june|july|august|september|october|november|december) \d|\d{1,2} (?:january|february|march|april|may|june|july|august|september|october|november|december))\b/i;
 const saysItIsMissing = ({ status, conclusion, missing }: Draft) => status === "answered" && missing.length > 0 && denial.test(conclusion);
 const stable = (value: unknown): string => JSON.stringify(value, (_, v) => (v && typeof v === "object" && !Array.isArray(v) ? Object.fromEntries(Object.entries(v).sort(([a], [b]) => (a < b ? -1 : 1))) : v));
 

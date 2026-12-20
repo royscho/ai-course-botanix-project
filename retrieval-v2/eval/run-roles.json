@@ -4,5 +4,9 @@
  "20261219-1528-gemini-3.1-flash-lite-all": { "role": "recheck", "title": "Third run, recheck after fixes" },
  "20261219-1540-gemini-3-flash-preview-shared": { "role": "recheck", "title": "One question with a third model" },
  "20261219-1800-gpt-6-luna-all": { "role": "scored", "title": "Fourth run, first with a stronger model" },
- "20261219-1808-gpt-6-luna-all": { "role": "recheck", "title": "Fifth run, recheck after a fix" }
+ "20261219-1808-gpt-6-luna-all": { "role": "recheck", "title": "Fifth run, recheck after a fix" },
+ "20261219-1832-gpt-6-luna-all": { "role": "recheck", "title": "Sixth run, calculation questions after a second fix" },
+ "20261219-1833-gpt-6-luna-all": { "role": "recheck", "title": "Seventh run, recheck of all questions after the second fix" },
+ "20261219-1841-gpt-6-luna-all": { "role": "recheck", "title": "Eighth run, recheck of all questions after the third fix" },
+ "20261220-0254-gpt-6-luna-all": { "role": "recheck", "title": "Ninth run, recheck of all questions with the code of the comparison" }
 }

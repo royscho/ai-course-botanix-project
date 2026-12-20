@@ -3,7 +3,8 @@
  "note": "Frozen before the agent answered any question, except for the files in writtenLater. Self-authored cases are not an independent blind test: their author had read the emails.",
  "writtenLater": {
   "eval/suites/shared-rubric.json": "The second scoring of the shared questions. Written after development runs on these questions, before any recorded run.",
-  "eval/suites/extraction-gold.json": "Labels for the reading of the emails. They were used to improve the reading prompt, so this score is not a blind test."
+  "eval/suites/extraction-gold.json": "Labels for the reading of the emails. They were used to improve the reading prompt, so this score is not a blind test.",
+  "eval/suites/side-by-side.json": "The new questions of docs/COMPARISON.md. Written by another model after the code was frozen, and frozen before the first answer to them."
  },
  "files": {
   "eval/suites/assignment.json": "2335c2207597dd6bc993563ac920607167c83d338875877ffe502e58db48522f",
@@ -12,7 +13,8 @@
   "eval/suites/challenge.json": "52ba05a2cc1d9c3e320d97ad4df83b3761167ee9cdcaf03e20b3929d7d8f662d",
   "eval/mutate.ts": "cf1e80adbb4f2e6468c4277bee28216db47f9b9a1a0eaf67e3875582648194c0",
   "eval/suites/shared-rubric.json": "e0d6d3cc5e9755d738fb429186b96a3b7326d15e0c5e356f86159869eef7d1d1",
-  "eval/suites/extraction-gold.json": "64f508a2a6a51ea2ca417c55d506b7aada1d5c4cde2b656bbf5984fcfe75b6c8"
+  "eval/suites/extraction-gold.json": "64f508a2a6a51ea2ca417c55d506b7aada1d5c4cde2b656bbf5984fcfe75b6c8",
+  "eval/suites/side-by-side.json": "df63780f6289c26e3e72baaa3fd04a4eee97e8adf2f26f8e84fa3838bdb07ae4"
  },
  "datasets": {
   "original": "2ebfd3e7c37ddc352cfd991fdcab9631f1d33b8032bafcec1143bd10d23b322a",
@@ -42,6 +44,19 @@
     "eval/suites/challenge.json": "52ba05a2cc1d9c3e320d97ad4df83b3761167ee9cdcaf03e20b3929d7d8f662d",
     "eval/mutate.ts": "cf1e80adbb4f2e6468c4277bee28216db47f9b9a1a0eaf67e3875582648194c0",
     "eval/suites/shared-rubric.json": "2fe0c7b892f27eea2df3ea954042aa9f431556ee4d45e367bc342374fe886a35",
+    "eval/suites/extraction-gold.json": "64f508a2a6a51ea2ca417c55d506b7aada1d5c4cde2b656bbf5984fcfe75b6c8"
+   }
+  },
+  {
+   "at": "2026-12-19T22:56:04.013Z",
+   "reason": "Added the new questions for the comparison with solution-roy, before the first answer to them.",
+   "files": {
+    "eval/suites/assignment.json": "2335c2207597dd6bc993563ac920607167c83d338875877ffe502e58db48522f",
+    "eval/suites/roy-main.json": "b15f80963d18ba73fea0900806b83da1ed492c7b494915faf6c22863c397a50a",
+    "eval/suites/roy-new.json": "804faec7f9c650b1a08d2f02456bdf26f0d31d6db55ba4858a4f08139f1241d1",
+    "eval/suites/challenge.json": "52ba05a2cc1d9c3e320d97ad4df83b3761167ee9cdcaf03e20b3929d7d8f662d",
+    "eval/mutate.ts": "cf1e80adbb4f2e6468c4277bee28216db47f9b9a1a0eaf67e3875582648194c0",
+    "eval/suites/shared-rubric.json": "e0d6d3cc5e9755d738fb429186b96a3b7326d15e0c5e356f86159869eef7d1d1",
     "eval/suites/extraction-gold.json": "64f508a2a6a51ea2ca417c55d506b7aada1d5c4cde2b656bbf5984fcfe75b6c8"
    }
   }

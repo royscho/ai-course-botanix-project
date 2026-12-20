@@ -2,12 +2,12 @@ import assert from "node:assert/strict";
 import { spawn } from "node:child_process";
 import { test } from "node:test";
 import { investigate } from "../src/agent.ts";
-import { checkDraft, type Draft } from "../src/answer.ts";
+import { checkDraft, daysOnlyInConclusion, type Draft } from "../src/answer.ts";
 import { codexAccess } from "../src/codex.ts";
 import { emptyUsage, openAiCompatible, ProviderError, readModelConfig, liveAuthorized, type ChatProvider, type Message, type ModelConfig } from "../src/provider.ts";
 import { render } from "../src/render.ts";
 import { Tools } from "../src/tools.ts";
-import { claim, corpusOf, mintCorpus, person, project, thread } from "./helpers/corpus.ts";
+import { claim, corpusOf, event, mintCorpus, person, product, project, thread } from "./helpers/corpus.ts";
 
 type Call = [tool: string, input: unknown];
 /** Plays a fixed list of tool calls against the real tools. It says nothing about how well a model works. */
@@ -71,7 +71,7 @@ test("answers without real evidence are refused", () => {
   assert.match(problems(finding("Booking AB-99 is for seeds.", "M-1", "mint seeds")), /AB-99/);
   assert.match(problems({ findings: [] }), /at least one finding/);
   assert.match(problems({ findings: [{ statement: "Seedco sells mint.", kind: "fact", evidence: [], result_ids: [] }] }), /no evidence/);
-  assert.match(problems({ findings: [{ statement: "Seedco sells mint.", kind: "computed", evidence: [{ message_id: "M-1", quote: "Seedco" }], result_ids: [] }] }), /marked computed/);
+  assert.match(problems({ findings: [{ statement: "Seedco sends 900 seeds in three months.", kind: "computed", evidence: [{ message_id: "M-1", quote: "Seedco" }], result_ids: [] }] }), /number 900.*call calculate/);
   assert.match(problems({ findings: [{ statement: "Seedco sells mint.", kind: "fact", evidence: [{ message_id: "M-1", quote: "Seedco" }], result_ids: ["agg-9"] }] }), /no result "agg-9"/);
   assert.equal(problems({ findings: [{ ...draft().findings[0]!, result_ids: ["organization:seedco"] }] }), "", "an id that is no result does no harm beside a quote");
   assert.match(problems({ findings: [{ ...draft().findings[0]!, evidence: [], result_ids: ["organization:seedco"] }] }), /no result|no evidence/);
@@ -172,6 +172,148 @@ test("an answer that says something is missing is asked once which status it mea
   assert.deepEqual([interrupted.status, interrupted.error], ["answered", null], "it had passed every check");
   const clear = await investigate(question, mintCorpus(), script([look], [["submitAnswer", draft()]]));
   assert.equal(clear.trace.length, 2);
+});
+
+test("an amount that nobody wrote down is asked about once, with the amounts that were found", async () => {
+  const none = draft({ status: "no_answer", conclusion: "The emails do not say how much mint is left.", missing: ["The amount that is left."] });
+  const search: Call = ["searchEmails", { query: "mint left" }];
+  const ask = "How much mint is left each month after Orchid's order?";
+  const found: Call = ["neighbors", { ids: ["mint", "Orchid"] }];
+  const model = script([found], [search], [["submitAnswer", none]], [["submitAnswer", none]]);
+  const kept = await investigate(ask, mintCorpus(), model);
+  assert.deepEqual([kept.status, kept.checks.repairs, kept.run.steps], ["no_answer", 0, 4], "the same answer is accepted the second time");
+  const asked = String(model.seen[3]!.at(-1)!.content);
+  for (const part of ["M-1#c2", "M-2#c1", "M-3#c1", "M-1#c2 multiplied by M-2#c1 gives the planned amount of mint (fresh)", "call calculate"]) assert.ok(asked.includes(part), `${part} is not in: ${asked}`);
+  // Other questions, and answers after a calculation, are not asked.
+  assert.equal((await investigate("Who picks the mint?", mintCorpus(), script([found], [search], [["submitAnswer", none]]))).run.steps, 3);
+  const worked: Call = ["calculate", { steps: [{ id: "harvest", op: "multiply", args: ["M-1#c2", "M-2#c1"] }] }];
+  assert.equal((await investigate(ask, mintCorpus(), script([found], [search], [worked], [["submitAnswer", none]]))).run.steps, 4);
+});
+
+test("a long list of contacts is cited through its result, and a sentence about some of them only through theirs", async () => {
+  const everyone: Call = ["neighbors", { ids: ["Kim"] }];
+  const list = draft({ conclusion: "Kim is in touch with Sol, Bo and Pat.", findings: [
+    { statement: "Kim wrote to 3 people: Sol, Bo and Pat.", kind: "fact", evidence: [], result_ids: ["mail-1"] },
+    { statement: "Pat (Orchid) got two messages.", kind: "fact", evidence: [], result_ids: ["mail-1"] },
+  ] });
+  const answer = await investigate("If Kim leaves, who is affected?", mintCorpus(), script([everyone], [["submitAnswer", list]]));
+  assert.deepEqual([answer.status, answer.error], ["answered", null]);
+  assert.deepEqual(answer.findings.map(({ evidence }) => evidence.map(({ message_id, field }) => `${message_id} ${field}`)), [["M-1 recipients", "M-2 recipients", "M-3 recipients", "M-4 recipients"], ["M-3 recipients", "M-4 recipients"]]);
+  const whole = await investigate("If Kim leaves, who is affected?", mintCorpus(), script([everyone], [["submitAnswer", draft({ conclusion: "Kim is in touch with 3 people.", findings: [{ statement: "Kim of Acme wrote to 3 contacts, among them Pat.", kind: "fact", evidence: [], result_ids: ["mail-1"] }] })]]));
+  assert.equal(whole.findings[0]!.evidence.length, 4, "their number means all of them");
+  const invented = await investigate("If Kim leaves, who is affected?", mintCorpus(), script([everyone], [["submitAnswer", draft({ conclusion: "Kim is in touch with 7 people.", findings: [{ statement: "Kim wrote to 7 people.", kind: "fact", evidence: [], result_ids: ["mail-1"] }] })]]));
+  assert.notEqual(invented.error, null, "the number has to fit the list");
+});
+
+test("messages with the same booking number are named, and asked about once before giving up on a reason", async () => {
+  const corpus = corpusOf([
+    thread("T1", "Mint for Orchid", { id: "M-1", from: "pat@orchid.example", body: "The mint came a day late. What happened? The booking was AB-12." }),
+    thread("T2", "Pickup", { id: "M-2", from: "lou@vans.example", body: "Our van for AB-12 left at 9 am, as you agreed." }),
+  ], {
+    T1: { events: [event("M-1", "late_delivery", "The mint came a day late", { complaint: "yes", products: [product("mint")], references: ["AB-12"] })] },
+    T2: { events: [event("M-2", "pickup_completed", "Our van for AB-12 left at 9 am", { references: ["AB-12"] })] },
+  });
+  const why = "Why was the mint late?";
+  const read: Call = ["readEmails", { ids: ["M-1"] }];
+  const search: Call = ["searchEmails", { query: "mint late" }];
+  const gaveUp = draft({ status: "no_answer", conclusion: "The emails do not explain it.", findings: [{ statement: "The mint came a day late.", kind: "fact", evidence: [{ message_id: "M-1", quote: "The mint came a day late" }], result_ids: [] }], missing: ["The reason."] });
+  const model = script([read], [search], [["submitAnswer", gaveUp]], [["submitAnswer", gaveUp]]);
+  const answer = await investigate(why, corpus, model);
+  assert.deepEqual([answer.status, answer.checks.repairs, answer.run.steps], ["no_answer", 0, 4], "the same answer is accepted the second time");
+  assert.match(String(model.seen[1]!.at(-1)!.content), /linked_messages_you_have_not_read.*M-2.*AB-12/);
+  assert.match(String(model.seen[3]!.at(-1)!.content), /You have not read messages.*M-2/);
+  const knows = await investigate(why, corpus, script([["readEmails", { ids: ["M-1", "M-2"] }]], [search], [["submitAnswer", gaveUp]]));
+  assert.equal(knows.run.steps, 3, "nothing is left to read");
+});
+
+test("an answer keeps the language of the question and the exact sense of a time", () => {
+  const corpus = corpusOf([thread("T1", "Packing", { id: "M-1", from: "lou@vans.example", body: "I had the mint packed by 1:30 this afternoon. The van was here until 12:15." })]);
+  const tools = new Tools(corpus.graph, "When was the mint packed and ready for the van?");
+  tools.run("readEmails", { ids: ["M-1"] });
+  const problems = (text: string, quote = "I had the mint packed by 1:30 this afternoon") => checkDraft(draft({ conclusion: text, findings: [{ statement: text, kind: "fact", evidence: [{ message_id: "M-1", quote }], result_ids: [] }] }), { graph: corpus.graph, ledger: tools.ledger, question: tools.question }).problems;
+  assert.deepEqual(problems("The mint was packed by 1:30 and the van was there until 12:15."), []);
+  for (const text of ["The mint was not packed until 1:30 pm, so the van left without it.", "The mint was ready only by 1:30, so the van left without it."]) assert.match(problems(text)[0]!, /too strong.*by 1:30/);
+  assert.match(problems("La menta estaba empaquetada a la 1:30 y la furgoneta ya se había ido.").join(), /language of the question \(English\)/);
+});
+
+test("a day that only the conclusion names is asked about once", async () => {
+  const corpus = corpusOf([thread("T1", "Late mint", { id: "M-1", from: "pat@orchid.example", at: "2020-01-17T10:00:00+00:00", body: "The mint arrived today instead of yesterday." })]);
+  const says = (conclusion: string) => draft({ conclusion, findings: [{ statement: "Pat wrote on January 17 that the mint arrived that day, a day late.", kind: "fact", evidence: [{ message_id: "M-1", quote: "The mint arrived today instead of yesterday" }], result_ids: [] }] });
+  const read: Call = ["readEmails", { ids: ["M-1"] }];
+  const model = script([read], [["submitAnswer", says("The mint arrived on 17 January 2020.")]]);
+  assert.equal((await investigate("When did the mint arrive?", corpus, model)).run.steps, 2);
+  const vague = script([read], [["submitAnswer", says("The mint arrived a day after the agreed day.")]], [["submitAnswer", says("The mint arrived on Friday, 17 January 2020, a day late.")]]);
+  const named = await investigate("When did the mint arrive?", corpus, vague);
+  assert.deepEqual([named.run.steps, named.checks.repairs], [3, 0]);
+  assert.match(String(vague.seen[2]!.at(-1)!.content), /Keep these words and add the days/);
+  const list = script([read], [["submitAnswer", says("The mint arrived a day after the agreed day.")]]);
+  assert.equal((await investigate("What problems were there with mint?", corpus, list)).run.steps, 2, "a list of problems does not need every day");
+  assert.deepEqual(daysOnlyInConclusion(says("The mint arrived on January 16."), "When did the mint arrive?"), ["01-16"]);
+  assert.deepEqual(daysOnlyInConclusion(says("The mint arrived on January 16."), "Did the mint arrive on January 16?"), []);
+});
+
+test("hours that no message says are asked about once, unless the sentence names both times", async () => {
+  const corpus = corpusOf([thread("T1", "Pickup", { id: "M-1", from: "lou@vans.example", body: "The van left at noon. The mint was packed by 1:30 pm, and the board said 3 pm." })]);
+  const says = (statement: string) => ({ ...draft({ conclusion: "The van was gone before the mint was packed." }), findings: [{ statement, kind: "inference", evidence: [{ message_id: "M-1", quote: "The van left at noon" }], result_ids: [] }] });
+  const wrong = says("The van left three hours before the mint was packed.");
+  const asked = await investigate("Why did the mint miss the van?", corpus, script([["readEmails", { ids: ["M-1"] }]], [["submitAnswer", wrong]], [["submitAnswer", wrong]]));
+  assert.equal(asked.error, null);
+  assert.equal(asked.run.steps, 3, "asked once, and the same answer is accepted then");
+  assert.match(JSON.stringify(asked.trace), /Between which two moments/);
+  const clear = await investigate("Why did the mint miss the van?", corpus, script([["readEmails", { ids: ["M-1"] }]], [["submitAnswer", says("The board said 3 pm, three hours after the van left at noon.")]]));
+  assert.deepEqual([clear.error, clear.run.steps], [null, 2]);
+});
+
+test("an answer about a delay is asked once when the thing came", async () => {
+  const corpus = corpusOf([
+    thread("T1", "Pickup", { id: "M-1", from: "lou@vans.example", body: "The van broke down on Monday, so the mint stayed here." }),
+    thread("T2", "Mint", { id: "M-2", from: "pat@orchid.example", at: "2021-05-05T09:00:00+02:00", body: "The mint arrived this morning." }),
+  ]);
+  const finding = { statement: "The van broke down on Monday.", kind: "fact" as const, evidence: [{ message_id: "M-1", quote: "The van broke down on Monday" }], result_ids: [] };
+  const short = draft({ conclusion: "The van broke down on Monday.", findings: [finding] });
+  const read: [string, unknown] = ["readEmails", { ids: ["M-1", "M-2"] }];
+  const full = draft({ conclusion: "The van broke down on Monday, and the mint arrived on Wednesday 5 May.", findings: [finding, { statement: "The mint arrived on Wednesday 5 May.", kind: "fact", evidence: [{ message_id: "M-2", quote: "The mint arrived this morning" }], result_ids: [] }] });
+  const asked = await investigate("Why was the mint late?", corpus, script([read], [["submitAnswer", short]], [["submitAnswer", full]]));
+  assert.deepEqual([asked.error, asked.run.steps], [null, 3]);
+  assert.match(JSON.stringify(asked.trace), /does not say when it came/);
+  const stays = await investigate("Why was the mint late?", corpus, script([read], [["submitAnswer", short]], [["submitAnswer", short]]));
+  assert.deepEqual([stays.error, stays.run.steps], [null, 3], "it may stay with its answer");
+  assert.equal((await investigate("What happened to the van?", corpus, script([read], [["submitAnswer", short]]))).run.steps, 2, "other questions are not asked");
+});
+
+test("several points about one answer are asked together, and a refused time says how to write it", async () => {
+  const corpus = corpusOf([thread("T1", "Pickup", { id: "M-1", from: "lou@vans.example", body: "The van left at noon. The mint was packed by 1:30 pm." })]);
+  const says = (conclusion: string) => draft({ conclusion, missing: ["Who forgot it."], findings: [{ statement: "The van left at noon and the mint was packed by 1:30 pm.", kind: "fact", evidence: [{ message_id: "M-1", quote: "The van left at noon" }], result_ids: [] }] });
+  const answer = says("The van left two hours too early. The emails do not say who forgot the mint.");
+  const model = script([["readEmails", { ids: ["M-1"] }]], [["submitAnswer", answer]], [["submitAnswer", answer]]);
+  const asked = await investigate("Why was the mint late?", corpus, model);
+  assert.deepEqual([asked.error, asked.run.steps, asked.checks.repairs], [null, 3, 0], "one round for all points");
+  const text = String(model.seen[2]!.at(-1)!.content);
+  for (const point of [/Look at these points together/, /does not say when it came/, /2 hours/, /does not say something|do not say something/]) assert.match(text, point);
+  const strong = script([["readEmails", { ids: ["M-1"] }]], [["submitAnswer", says("The mint was not packed until 1:30 pm and arrived later.")]], [["submitAnswer", says("The mint was packed by 1:30 pm and arrived later.")]]);
+  await investigate("What happened to the mint?", corpus, strong);
+  assert.match(String(strong.seen[2]!.at(-1)!.content), /Keep the time and write it as the message does/);
+});
+
+test("an answer that speaks of the graph or the tools is asked once to speak of the emails", async () => {
+  const corpus = corpusOf([thread("T1", "Pickup", { id: "M-1", from: "lou@vans.example", body: "The van left at noon. Please bring the tools back." })]);
+  const says = (conclusion: string) => draft({ conclusion, findings: [{ statement: conclusion, kind: "fact", evidence: [{ message_id: "M-1", quote: "The van left at noon" }], result_ids: [] }] });
+  const read: Call = ["readEmails", { ids: ["M-1"] }];
+  const steps = async (...answers: string[]) => (await investigate("What did the van do?", corpus, script([read], ...answers.map((text): Call[] => [["submitAnswer", says(text)]])))).run.steps;
+  assert.equal(await steps("The knowledge graph says that the van left at noon.", "The van left at noon."), 3);
+  assert.equal(await steps("The van left at noon."), 2);
+  assert.equal(await steps("The van left at noon, and the tools should come back."), 2, "here the email speaks of tools");
+});
+
+test("a number that nobody wrote and no tool worked out is asked about once", async () => {
+  const corpus = corpusOf([1, 2, 3].map((n) => thread(`T${n}`, "Late", { id: `M-${n}`, from: `pat@shop${"abc"[n - 1]}.example`, body: "The mint came late." })), Object.fromEntries([1, 2, 3].map((n) => [`T${n}`, { events: [event(`M-${n}`, "late_delivery", "The mint came late", { complaint: "yes", products: [product("mint")] })] }])));
+  const says = (n: string) => draft({ conclusion: `${n} customers complained that the mint came late.`, findings: [{ statement: "Customers complained that the mint came late.", kind: "fact", evidence: ["M-1", "M-2"].map((message_id) => ({ message_id, quote: "The mint came late" })), result_ids: [] }] });
+  const list: Call = ["events", { types: ["late_delivery"] }];
+  const model = script([list], [["submitAnswer", says("Two")]], [["aggregate", { metric: "count_incidents", group_by: "customer" }]], [["submitAnswer", { ...says("Three"), findings: [{ ...says("Three").findings[0]!, result_ids: ["agg-1"] }] }]]);
+  const answer = await investigate("How many customers complained about late mint?", corpus, model);
+  assert.deepEqual([answer.status, answer.checks.repairs, answer.run.steps], ["answered", 0, 4]);
+  assert.match(String(model.seen[1]!.at(-1)!.content), /"customers":\{"count":3/);
+  assert.match(String(model.seen[2]!.at(-1)!.content), /No message says 2/);
 });
 
 test("near the limit only the answer is left to give", async () => {

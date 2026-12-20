@@ -29,6 +29,12 @@
 <p><b>Invalid quotes</b> are quotes that are not in the message word for word, or come from a message no tool returned. <b>Unsupported claims</b> need a reader, so a person or an assistant has to look.</p>
 <p id="frozen"></p></article>
 </div>
+<section id="side" hidden>
+<h2>V2 and Roy's solution on the same day</h2>
+<p>Both with the same model, every question three times. The rules were written first, and another model judged the new questions without knowing which solution had answered. <a href="../docs/COMPARISON.md">Rules, limits and what rereading changed</a>.</p>
+<div class="scroll" tabindex="0" role="region" aria-label="V2 and Roy's solution on the same day"><table><thead><tr><th></th><th class="number">V2</th><th class="number">Roy</th></tr></thead><tbody id="side-rows"></tbody></table></div>
+<p class="note" id="side-note"></p>
+</section>
 <section id="matched" hidden>
 <h2>V2 and Roy's solution with the same small model</h2>
 <p id="matched-intro"></p>
@@ -107,6 +113,16 @@ for(const s of bars){
 $('bars-note').textContent = 'gpt-6-luna-fast is the same model as gpt-6-luna with faster service. The saved run has 10 of the 13 questions, each asked three times, and more reasoning than V2 was given. The first version also has a separate test of 91 questions about choosing a rule: ' + share(M.v1.hybrid, M.v1.of) + ' with its local model and ' + share(M.v1.rules, M.v1.of) + ' with rules alone. That test does not score answers.';
 $('frozen').textContent = (M.frozen ? 'The question sets match the hashes that were saved before the first recorded run.' : 'The question sets changed after they were saved.') + ' The challenge questions were written by the author of V2, so they are not an independent blind test.';
 
+if(M.side){
+  const {reread, judge} = M.side, of = s => share(s.right, s.total), claims = s => s.unsupported + ' of ' + s.total;
+  $('side').hidden = false;
+  for(const [name, value] of [['Shared questions, right', s => of(s.reread.shared)], ['New questions, right', s => of(s.reread.new)], ['New questions, right by the judge alone', s => of(s.judge.new)], ['Answers with an unsupported claim', s => claims(s.reread)], ['The same by the judge alone', s => claims(s.judge)], ['Median time', s => secs(s.reread.median_seconds)], ['Median input tokens', s => num(s.reread.median_input)]]){
+    const tr = $('side-rows').insertRow();
+    tr.insertCell().textContent = name;
+    for(const who of ['v2', 'roy']){ const cell = tr.insertCell(); cell.className = 'number'; cell.textContent = value({reread: reread[who], judge: judge[who]}); }
+  }
+  $('side-note').textContent = (reread.better && judge.better ? 'V2 is better by the rules, but the lead is small.' : 'V2 is not better by the rules.') + ' The author of V2 ran the comparison and read the wrong answers again, and most new questions are about facts that V2 had practised.';
+}
 if(M.matched.length){
   const roy = M.runs.find(r => r.mode === 'same-model');
   $('matched').hidden = false;
@@ -229,7 +245,7 @@ for(const run of M.runs.filter(r => r.mode === 'live')){
 const roySame = M.runs.find(r => r.mode === 'same-model');
 if(roySame) gaps.push(roySame.note);
 if(!of('same-model', 'shared').length) gaps.push("Roy's solution was not run with the model of V2, so there is no like-for-like comparison of accuracy with it.");
-gaps.push("Roy's saved runs were not repeated on the same day as the runs of V2 with gpt-6-luna, and they have no challenge questions.");
+gaps.push(M.side ? "Roy's solution was not asked the challenge questions with the strong model." : "Roy's saved runs were not repeated on the same day as the runs of V2 with gpt-6-luna, and they have no challenge questions.");
 if(challenge && challenge.asked === challenge.cases) gaps.push('Each challenge question was asked once per run, so little is known about how much those answers vary.');
 gaps.push('The mailbox has 56 messages. Nothing here shows how the system behaves with thousands of messages.');
 gaps.push('Code checks that sources, quotes, numbers, dates and names are real. Whether a sentence means what its quote says still needs a reader' + (M.about.reviewer ? '. Reading was done by ' + M.about.reviewer.name + '.' : '.'));

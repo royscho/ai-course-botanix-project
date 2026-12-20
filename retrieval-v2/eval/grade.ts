@@ -2,7 +2,7 @@ import { cite, type Answer } from "../src/answer.ts";
 import type { Dataset } from "../src/emails.ts";
 import { isHebrew } from "../src/text.ts";
 
-export type RoyQuestion = { id: string; question: string; status: "answered" | "no_answer"; mustSay: string[]; mustCite: string[]; evidence: string[] };
+export type RoyQuestion = { id: string; question: string; status: "answered" | "no_answer"; answer: string; mustSay: string[]; mustCite: string[]; evidence: string[] };
 export type Rubric = { id: string; question: string; data: string; status: string[]; facts: string[][]; forbidden: string[]; evidence: string[][]; allowed: string[]; language?: string; conflict?: boolean; tags?: string[]; gold?: string; duplicateOf?: string };
 
 /** What both scores need. Answers of the earlier solutions are brought into this form, so every system is scored by the same code. */

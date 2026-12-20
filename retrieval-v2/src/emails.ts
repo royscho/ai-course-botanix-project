@@ -146,4 +146,6 @@ export function period({ emails }: Dataset): { first: string; last: string } {
   return { first: days[0] ?? "", last: days.at(-1) ?? "" };
 }
 export const weekdays = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"] as const;
+/** When a message was sent, as the tools show it: "Monday 2020-03-30 09:05". */
+export const sentText = ({ sentAt }: { sentAt: string }) => `${weekday(localDate(sentAt))} ${sentAt.slice(0, 16).replace("T", " ")}`;
 export const weekday = (date: string) => weekdays[new Date(`${date}T00:00:00Z`).getUTCDay()]!;

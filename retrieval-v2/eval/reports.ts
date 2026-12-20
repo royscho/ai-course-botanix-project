@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { summarize as summarizeSide } from "./side-summary.ts";
 import type { Answer, TraceStep } from "../src/answer.ts";
 import { displayPerson, localDate } from "../src/emails.ts";
 import type { Edge, Node } from "../src/graph.ts";
@@ -148,6 +149,10 @@ const headline = liveRuns.filter(({ role }) => role === "scored" || role === "co
 /** The run with the model that Roy's solution was also asked with. */
 const paired = liveRuns.filter(({ role }) => role === "compared").at(-1);
 
+/** Both solutions on the same day with the same model, docs/COMPARISON.md. */
+const sideParts = ["shared", "new"].map((part) => folder(`reports/side-by-side/${part}`)).filter((part) => existsSync(`${part}/answers.jsonl`));
+const side = sideParts.length ? { reread: summarizeSide(sideParts), judge: summarizeSide(sideParts, false) } : null;
+
 /** Two runs on the questions that both of them were asked and the model answered. */
 function matched(a: string, b: string) {
   const usable = (run: string) => Map.groupBy(rows.filter((row) => row.run === run && !row.outage), ({ suite, id }) => `${suite}/${id}`);
@@ -201,7 +206,7 @@ const v1 = (() => {
 const tests = existsSync(folder("reports/offline/tests.json")) ? readJson<{ node: string; tests: { name: string; ok: boolean }[] }>("reports/offline/tests.json") : null;
 const measurements = {
   about: { code: codeHash(), dataset: graph.dataset.hash.slice(0, 16), headline: headline?.id ?? null, paired: paired?.id ?? null, reviewer: reviews ? { name: reviews.reviewer, method: reviews.method } : null },
-  runs, summaries, matched: paired && sameModel ? matched(paired.id, sameModel.id) : [], rows,
+  runs, summaries, side, matched: paired && sameModel ? matched(paired.id, sameModel.id) : [], rows,
   cases: [...suites.shared!, ...suites.challenge!].map(({ id, question, data, tags, duplicateOf, gold, evidence: required }) => ({ id, suite: /^C/.test(id) ? "challenge" : "shared", question, data, tags: tags ?? [], duplicate_of: duplicateOf ?? null, gold: gold ?? null, required })),
   reading: { ...offline.reading[0]!, models: knowledge.coverage.models, nothing_found: knowledge.coverage.messagesWithNothing, input_tokens: knowledge.usage.input, output_tokens: knowledge.usage.output + knowledge.usage.reasoning, seconds: knowledge.seconds },
   changed_data: offline.reading.slice(1), extraction: offline.extraction, retrieval: offline.retrieval, scripted: scriptedRows, replay: offline.replay, frozen: offline.suites.length === 0, tests, v1,

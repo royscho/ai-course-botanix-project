@@ -4,9 +4,10 @@ import { dirname, join, relative, resolve } from "node:path";
 import vm from "node:vm";
 import { loadDataset } from "../src/emails.ts";
 import { paths } from "../src/corpus.ts";
-import { folder, royQuestions, suites } from "./data.ts";
+import { codeHash, folder, royQuestions, suites } from "./data.ts";
 import { checkManifest } from "./freeze.ts";
 import { Page } from "./page.ts";
+import { table } from "./side-summary.ts";
 
 // node eval/verify.ts    checks what is about to be published: pages, links, numbers, hidden secrets and the freeze of the questions
 
@@ -85,6 +86,16 @@ for (const s of M.summaries) {
 }
 check(`the data fits together (${M.rows.length} answers, ${attempts} recorded live attempts, ${nodeIds.size} nodes)`, data);
 
+// The comparison with solution-roy: the document says what the stored answers say, about the code that is here.
+const side = "reports/side-by-side";
+if (existsSync(folder(side))) {
+  const parts = readdirSync(folder(side)).filter((name) => existsSync(folder(`${side}/${name}/answers.jsonl`))).sort();
+  const differs: string[] = [];
+  if (!read("docs/COMPARISON.md").includes(table(parts.map((name) => folder(`${side}/${name}`))))) differs.push("docs/COMPARISON.md does not have the table that the stored answers give (node eval/side-summary.ts --table)");
+  for (const name of parts) if (JSON.parse(read(`${side}/${name}/run.json`)).v2_code !== codeHash()) differs.push(`${side}/${name} was measured with other code than the one in src/`);
+  check("the comparison with solution-roy shows the stored answers and was made with this code", differs);
+}
+
 // Runs the scripts of the pages in a small stand-in for a browser and reads what they show.
 const shown: string[] = [];
 const headline = (suite: string) => M.summaries.find((s: Any) => s.run === M.about.headline && s.suite === suite);
@@ -111,6 +122,7 @@ for (const name of pages) {
       const s = headline(suite);
       if (s && !page.text("stats").includes(`${s.correct}/${s.scored}`)) shown.push(`index.html does not show ${s.correct}/${s.scored} for ${suite}`);
     }
+    if (M.side && !page.text("side-rows").includes(`${M.side.reread.v2.new.right}/${M.side.reread.v2.new.total}`)) shown.push("index.html does not show the comparison with solution-roy");
     if (!page.text("reading").includes(`${M.reading.read} of ${M.reading.messages} messages`)) shown.push("index.html does not show the coverage");
   }
   if (name === "benchmark.html" && !page.text("count").includes(`${M.cases.length} of ${M.cases.length}`)) shown.push("benchmark.html does not show every question");

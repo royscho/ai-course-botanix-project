@@ -77,4 +77,12 @@ export function escapeHtml(text: unknown): string {
 /** "rose hill" -> "Rose Hill". */
 export const titleCase = (name: string) => name.replace(/(^|[\s-])(\p{L})/gu, (_, gap: string, letter: string) => gap + letter.toUpperCase());
 
+const english = new Set("the of and is are was were that for by with from not it to on at".split(" "));
+const other = new Set("el la y et le los las que una del para con por pero der das und ist nicht ein eine mit les des est une dans pour avec il che di della sono het een van niet".split(" "));
+/** False only when the small words of another language outweigh the English ones. A bare list of names and numbers passes. */
+export function isEnglish(text: string): boolean {
+  const words = plain(text).split(/[^\p{L}']+/u);
+  const count = (set: Set<string>) => words.filter((word) => set.has(word)).length;
+  return count(other) < 2 || count(other) <= count(english);
+}
 export const isHebrew = (text: string) => /[\u0590-\u05FF]/.test(text);

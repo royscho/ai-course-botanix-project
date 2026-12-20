@@ -1,8 +1,8 @@
 import assert from "node:assert/strict";
 import { test } from "node:test";
-import { checkDay, clockTimes, writtenDays } from "../src/dates.ts";
+import { checkDay, clockTimes, relativeDays, withoutDays, writtenDays } from "../src/dates.ts";
 import { DatasetError, parseDataset } from "../src/emails.ts";
-import { escapeHtml, findSpan, plain, tokens } from "../src/text.ts";
+import { escapeHtml, findSpan, isEnglish, plain, tokens } from "../src/text.ts";
 import { courseThreads, thread } from "./helpers/corpus.ts";
 
 test("the supplied emails load with their text, offset and place in the file", () => {
@@ -64,10 +64,18 @@ test("days and times are worked out from the words", () => {
   assert.ok(clockTimes("packed by 1:30 this afternoon").has("13:30"));
   assert.ok(!clockTimes("we need 4 kg").has("04:00"));
   assert.deepEqual(writtenDays("on April 20th, 2020"), [{ monthDay: "04-20", year: 2020 }]);
+  assert.deepEqual(writtenDays("ב-20 באפריל 2020 ושוב ב-3 בפברואר"), [{ monthDay: "04-20", year: 2020 }, { monthDay: "02-03", year: null }]);
+  assert.deepEqual([withoutDays("20 April, 4 kg"), withoutDays("ב-26 בפברואר הגיעו 4 ק״ג")].map((text) => text.match(/\d+/g)), [["4"], ["4"]]);
+  assert.deepEqual(relativeDays("It was booked for Wednesday and came today.", "2020-01-31T09:00:00+02:00"), ["2020-01-29", "2020-02-05"]);
 });
 
 test("search words match other forms of a word and html is escaped", () => {
   assert.deepEqual(tokens("Deliveries were packed"), tokens("delivery packing"));
   assert.equal(plain("  A\n B "), "a b");
   assert.equal(escapeHtml(`<img src=x onerror="a('b')">`), "&lt;img src=x onerror=&quot;a(&#39;b&#39;)&quot;&gt;");
+});
+
+test("only the small words of another language make a text not English", () => {
+  for (const text of ["Willowarch: 1 day late; Flintlane: 2 days late, Friday instead of Wednesday.", "Larkspur Lab, Ochreleaf, Indigo Fold, Thistledown Works, Kestrel House, Maple Quill, La Perla", "It was late."]) assert.equal(isEnglish(text), true, text);
+  for (const text of ["Perder a Selssen pondría en riesgo la continuidad de las ventas.", "Die Lieferung war nicht pünktlich und der Kunde war verärgert."]) assert.equal(isEnglish(text), false, text);
 });
