@@ -1,0 +1,418 @@
+{
+ "written_by": "gpt-6.3-astra",
+ "written_at": "2026-12-20T06:47:55.786Z",
+ "reviewed_by": "gpt-6.2-sol",
+ "for_code": "4d4f707ee1c82820",
+ "note": "Written from the emails alone, after the code was frozen. Every question that the reviewer did not call good was taken out before the first answer.",
+ "questions": [
+  {
+   "id": "B01",
+   "question": "How many customer complaints about late deliveries did Botanix receive in each month of the first quarter of 2020? Count them by the month the customer complained.",
+   "kind": "count",
+   "answerable": true,
+   "expected": "January had 5 complaints, February had 4, and March had 2, for a total of 11.",
+   "required": [
+    "January: 5",
+    "February: 4",
+    "March: 2"
+   ],
+   "emails": [
+    "MSG-001",
+    "MSG-013",
+    "MSG-020",
+    "MSG-029",
+    "MSG-034",
+    "MSG-039",
+    "MSG-042",
+    "MSG-045",
+    "MSG-050",
+    "MSG-054",
+    "MSG-059"
+   ]
+  },
+  {
+   "id": "B02",
+   "question": "Which products did customers report being unable to order because of stock shortages in January, and which customer reported each shortage?",
+   "kind": "complete_list",
+   "answerable": true,
+   "expected": "Rivermillblends reported a shortage of chamomile, Copperfinch of peppermint, Dunefield of calendula, and Cairnstudio of common sage.",
+   "required": [
+    "Rivermillblends: chamomile",
+    "Copperfinch: peppermint",
+    "Dunefield: calendula",
+    "Cairnstudio: common sage"
+   ],
+   "emails": [
+    "MSG-006",
+    "MSG-016",
+    "MSG-022",
+    "MSG-030"
+   ]
+  },
+  {
+   "id": "B03",
+   "question": "איזה לקוח נאלץ להסיר מרכיב מתערובת חדשה בגלל מחסור במלאי בפברואר, ומה היה המרכיב החסר?",
+   "kind": "single_fact",
+   "answerable": true,
+   "expected": "חברת Hazelcourt נאלצה להסיר מליסה מהתערובת החדשה שלה בגלל מחסור במלאי.",
+   "required": [
+    "Hazelcourt",
+    "מליסה"
+   ],
+   "emails": [
+    "MSG-038"
+   ]
+  },
+  {
+   "id": "B04",
+   "question": "How many times had Greenflint been forced to change its purchasing plans because of stock shortages by the time Rosa complained, and which product was unavailable on that occasion?",
+   "kind": "single_fact",
+   "answerable": true,
+   "expected": "It was the third time Greenflint had changed its purchasing plans because of a shortage. The unavailable product was peppermint.",
+   "required": [
+    "Third time",
+    "Peppermint"
+   ],
+   "emails": [
+    "MSG-056"
+   ]
+  },
+  {
+   "id": "B05",
+   "question": "Which customers complained about packaging failures in January and February, and what remedy or change did each request?",
+   "kind": "complete_list",
+   "answerable": true,
+   "expected": "Larkspurlab requested a replacement for the split calendula bag. Ochreleaf wanted the packaging changed before the next consignment. Indigofold wanted the lids secured properly and a credit for the spilled contents. Thistledownworks requested stronger tape on the next box.",
+   "required": [
+    "Larkspurlab: replacement",
+    "Ochreleaf: change the packaging before the next consignment",
+    "Indigofold: secure the lids properly and credit the spilled contents",
+    "Thistledownworks: stronger tape"
+   ],
+   "emails": [
+    "MSG-011",
+    "MSG-033",
+    "MSG-043",
+    "MSG-049"
+   ]
+  },
+  {
+   "id": "B06",
+   "question": "How did the invoice errors reported by Kestrelhouse and Maplequill differ, and which customer said it would withhold payment?",
+   "kind": "comparison",
+   "answerable": true,
+   "expected": "Kestrelhouse was charged a higher rate than the one confirmed in writing, whereas Maplequill was charged twice for the same freight. Maplequill said it would withhold payment until the invoice was corrected.",
+   "required": [
+    "Kestrelhouse: rate higher than agreed",
+    "Maplequill: duplicate freight charge",
+    "Maplequill would withhold payment"
+   ],
+   "emails": [
+    "MSG-027",
+    "MSG-046"
+   ]
+  },
+  {
+   "id": "B07",
+   "question": "For each first-quarter complaint about inconsistent cuts or colour of herbs, which customer raised it, what were they comparing, and what difference did they find?",
+   "kind": "complete_list",
+   "answerable": true,
+   "expected": "Elmglass compared two sage bags and found even leaves in one but coarse stems in the other. Ashfern found its new chopped peppermint lot much coarser than the approved sample. Millstoneatelier found that two bags of calendula differed too much in colour for the batches to match.",
+   "required": [
+    "Elmglass: two sage bags, even leaves versus coarse stems",
+    "Ashfern: new peppermint lot coarser than approved sample",
+    "Millstoneatelier: two calendula bags with differing colours"
+   ],
+   "emails": [
+    "MSG-019",
+    "MSG-040",
+    "MSG-053"
+   ]
+  },
+  {
+   "id": "B08",
+   "question": "Which customers complained in the first quarter that requests for product information had gone unanswered, and what information did each need?",
+   "kind": "complete_list",
+   "answerable": true,
+   "expected": "Fenlight was waiting for a product sheet, and Reedwick was waiting for information about pack sizes.",
+   "required": [
+    "Fenlight: product sheet",
+    "Reedwick: pack sizes"
+   ],
+   "emails": [
+    "MSG-037",
+    "MSG-055"
+   ]
+  },
+  {
+   "id": "B09",
+   "question": "How much longer was Flintlane's delivery delay than Willowarch's, measured in calendar days?",
+   "kind": "comparison",
+   "answerable": true,
+   "expected": "Flintlane's delay was one calendar day longer. Flintlane waited two days beyond the agreed day, while Willowarch waited one.",
+   "required": [
+    "One calendar day longer"
+   ],
+   "emails": [
+    "MSG-020",
+    "MSG-034"
+   ]
+  },
+  {
+   "id": "B10",
+   "question": "How much money did Morningkiln lose because its basil arrived after the production run?",
+   "kind": "missing_amount",
+   "answerable": false,
+   "expected": "The financial loss is not quantified. Morningkiln says it ran the batch without basil and that the delay cost it money.",
+   "required": [],
+   "emails": [
+    "MSG-029"
+   ]
+  },
+  {
+   "id": "B11",
+   "question": "Which customer had to pay for a second unloading slot in February, and what product was being delivered?",
+   "kind": "single_fact",
+   "answerable": true,
+   "expected": "Claybrook had to pay for a second unloading slot for its calendula delivery.",
+   "required": [
+    "Claybrook",
+    "Calendula"
+   ],
+   "emails": [
+    "MSG-042"
+   ]
+  },
+  {
+   "id": "B12",
+   "question": "When did Quietorchard actually accept the delivery after the driver missed its noon receiving cutoff?",
+   "kind": "missing_event",
+   "answerable": false,
+   "expected": "The eventual acceptance time is not given. Quietorchard reported that the driver arrived at 2 pm and that another intake would have to be arranged.",
+   "required": [],
+   "emails": [
+    "MSG-059"
+   ]
+  },
+  {
+   "id": "B13",
+   "question": "Who was Botanix's sole supplier of lemon balm seeds, and what fixed monthly quantity did Botanix arrange to receive?",
+   "kind": "single_fact",
+   "answerable": true,
+   "expected": "Selssen was the sole supplier, and Botanix arranged to receive 600 lemon balm seeds per month.",
+   "required": [
+    "Selssen",
+    "600 seeds per month"
+   ],
+   "emails": [
+    "MSG-002",
+    "MSG-005"
+   ]
+  },
+  {
+   "id": "B14",
+   "question": "Who gave Steph the planning yield for fresh lemon balm, what was that yield, and should he deduct the usual growing losses from it again?",
+   "kind": "fact_and_application",
+   "answerable": true,
+   "expected": "Anna gave Steph a planning yield of 1 kg of saleable fresh lemon balm per 100 seeds sown. He should not deduct the usual losses again because they are already included.",
+   "required": [
+    "Anna",
+    "1 kg of saleable fresh lemon balm per 100 seeds sown",
+    "No further deduction for usual losses"
+   ],
+   "emails": [
+    "MSG-017",
+    "MSG-018"
+   ]
+  },
+  {
+   "id": "B15",
+   "question": "In each month of the first quarter, how many calendar days passed between Botanix receiving its lemon balm seeds and Buyfon confirming receipt of fresh lemon balm in that same month? Which month had the shortest interval?",
+   "kind": "elapsed_time",
+   "answerable": true,
+   "expected": "January's interval was 22 days, from January 6 to January 28. February's was 23 days, from February 3 to February 26, and March's was 24 days, from March 2 to March 26. January had the shortest interval.",
+   "required": [
+    "January: 22 days",
+    "February: 23 days",
+    "March: 24 days",
+    "January was shortest"
+   ],
+   "emails": [
+    "MSG-005",
+    "MSG-031",
+    "MSG-032",
+    "MSG-036",
+    "MSG-047",
+    "MSG-048",
+    "MSG-052",
+    "MSG-057",
+    "MSG-058"
+   ]
+  },
+  {
+   "id": "B16",
+   "question": "If Botanix sowed all the lemon balm seeds it received during the first quarter, how much saleable fresh lemon balm would the planning yield leave after accounting for the full quantity Buyfon confirmed receiving that quarter? Ignore harvest timing and other customers.",
+   "kind": "calculation",
+   "answerable": true,
+   "expected": "The 1,800 seeds received would yield an estimated 18 kg of saleable fresh lemon balm. Buyfon confirmed receiving 12 kg in total, leaving an estimated 6 kg.",
+   "required": [
+    "6 kg of saleable fresh lemon balm remaining"
+   ],
+   "emails": [
+    "MSG-005",
+    "MSG-018",
+    "MSG-031",
+    "MSG-032",
+    "MSG-036",
+    "MSG-047",
+    "MSG-048",
+    "MSG-052",
+    "MSG-057",
+    "MSG-058"
+   ]
+  },
+  {
+   "id": "B17",
+   "question": "What was the actual saleable weight harvested from the lemon balm seeds Selssen delivered in January?",
+   "kind": "missing_measurement",
+   "answerable": false,
+   "expected": "The actual harvest weight is not reported. The January delivery of 600 seeds would imply a planning estimate of 6 kg, but that is not a measured harvest.",
+   "required": [],
+   "emails": [
+    "MSG-005",
+    "MSG-017",
+    "MSG-018"
+   ]
+  },
+  {
+   "id": "B18",
+   "question": "If Buyfon increased its regular monthly fresh lemon balm order by 75%, how many additional seeds per month would Botanix need above its existing monthly seed order to supply Buyfon alone at the planning yield?",
+   "kind": "counterfactual",
+   "answerable": true,
+   "expected": "Buyfon's monthly order would rise from 4 kg to 7 kg, requiring 700 seeds at the planning yield. Botanix would need 100 additional seeds per month above its existing order of 600.",
+   "required": [
+    "100 additional seeds per month"
+   ],
+   "emails": [
+    "MSG-002",
+    "MSG-018",
+    "MSG-031",
+    "MSG-058"
+   ]
+  },
+  {
+   "id": "B19",
+   "question": "What price per kilogram did Botanix charge Buyfon for the March delivery of fresh lemon balm?",
+   "kind": "missing_amount",
+   "answerable": false,
+   "expected": "The price per kilogram is not stated. Gerald and Ellis confirmed the 4 kg quantity but did not provide a price or invoice total.",
+   "required": [],
+   "emails": [
+    "MSG-057",
+    "MSG-058"
+   ]
+  },
+  {
+   "id": "B20",
+   "question": "Who was running the Centella project for Shannel, and through whom did that person's readiness forecast reach Botanix's CEO?",
+   "kind": "communication_chain",
+   "answerable": true,
+   "expected": "Steph was running the project. He provided the forecast to Adam, who relayed it to Ginna, Botanix's CEO.",
+   "required": [
+    "Steph ran the project",
+    "Steph to Adam to Ginna"
+   ],
+   "emails": [
+    "MSG-060",
+    "MSG-061",
+    "MSG-065"
+   ]
+  },
+  {
+   "id": "B21",
+   "question": "How much time elapsed between Ginna asking for Shannel's Centella readiness date and Adam sending her the forecast?",
+   "kind": "elapsed_time",
+   "answerable": true,
+   "expected": "The elapsed time was 3 days, 1 hour and 7 minutes, from March 30 at 09:05 to April 2 at 10:12.",
+   "required": [
+    "3 days, 1 hour and 7 minutes"
+   ],
+   "emails": [
+    "MSG-060",
+    "MSG-065"
+   ]
+  },
+  {
+   "id": "B23",
+   "question": "מי התנדב לעזור לסטף עם שאריות הגיזום של צמחי הסנטלה עבור Shannel, ואיזו עבודה היה עליו לסיים קודם?",
+   "kind": "single_fact",
+   "answerable": true,
+   "expected": "דייגו התנדב לעזור לסטף לאחר שיסיים את העבודה עם הבזיליקום.",
+   "required": [
+    "דייגו",
+    "לסיים את העבודה עם הבזיליקום"
+   ],
+   "emails": [
+    "MSG-063",
+    "MSG-064"
+   ]
+  },
+  {
+   "id": "B24",
+   "question": "How much Centella did Shannel actually receive for its trial?",
+   "kind": "missing_outcome",
+   "answerable": false,
+   "expected": "The actual quantity received by Shannel is not reported. The correspondence establishes a target of 5 kg but does not confirm a delivery.",
+   "required": [],
+   "emails": [
+    "MSG-060",
+    "MSG-065"
+   ]
+  },
+  {
+   "id": "B25",
+   "question": "Who proposed changing the courier pickup for the Alder House sage, who accepted the change on Botanix's behalf, and why was the change requested?",
+   "kind": "communication_chain",
+   "answerable": true,
+   "expected": "Lee from the courier company proposed the change, and Michael accepted it for Botanix. Lee needed the van back at the depot earlier than usual.",
+   "required": [
+    "Lee proposed the change",
+    "Michael accepted it",
+    "The van was needed back at the depot earlier than usual"
+   ],
+   "emails": [
+    "MSG-067",
+    "MSG-068",
+    "MSG-069"
+   ]
+  },
+  {
+   "id": "B27",
+   "question": "Whose assigned responsibility was it to update Botanix's loading board when a courier changed a pickup time?",
+   "kind": "missing_responsibility",
+   "answerable": false,
+   "expected": "The emails do not establish who was assigned responsibility for updating the loading board. Michael accepted the revised pickup time, but that does not establish who was responsible for changing the board.",
+   "required": [],
+   "emails": [
+    "MSG-068",
+    "MSG-069",
+    "MSG-071"
+   ]
+  },
+  {
+   "id": "B28",
+   "question": "How many calendar days late was the sage delivery to Alder House, and who confirmed that it had arrived?",
+   "kind": "cross_message_timeline",
+   "answerable": true,
+   "expected": "The delivery was one calendar day late, arriving on Wednesday, April 1, instead of Tuesday, March 31. Jo at Alder House confirmed its arrival.",
+   "required": [
+    "One calendar day late",
+    "Jo at Alder House"
+   ],
+   "emails": [
+    "MSG-066",
+    "MSG-072"
+   ]
+  }
+ ]
+}

@@ -27,7 +27,7 @@ export class Ledger {
 }
 
 const day = z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional();
-const page = { limit: z.number().int().min(1).max(50).optional(), offset: z.number().int().min(0).optional().describe("Where to go on when a result was cut.") };
+const page = { limit: z.number().int().min(1).transform((n) => Math.min(n, 50)).optional(), offset: z.number().int().min(0).optional().describe("Where to go on when a result was cut.") };
 const filter = {
   types: z.array(z.enum(eventTypes)).optional(),
   complaints: z.enum(["only", "only_and_unclear", "all"]).optional().describe("only: clear customer complaints. Default all."),
@@ -68,17 +68,29 @@ const descriptions: Record<ToolName, string> = {
   resolve: "Turn names, booking numbers or message ids into graph ids, several at once. Shows other things the name can mean.",
   neighbors: "What the graph knows about ids: who leads, supplies, orders or grows what, with amounts, rates, dates and certainty, linked threads, who wrote to whom, and events. Every line has its message and quote. The best next step after resolve.",
   events: "List what happened: problems, promises, pickups, deliveries. Filter by type, product, participant, reference and date.",
-  aggregate: "Count, sum, group and rank events. Returns every member and says what was left out. With two or more types, grouped by product or customer, it also says which groups have every type.",
+  aggregate: "Count, sum, group and rank events. Returns every member and says what was left out. With two or more types, grouped by product or customer, it also says which groups have every type. The filters are the same as those of events.",
   searchEmails: "Search the words of the original messages. It also finds what the graph missed. Use it before saying that something is not in the emails.",
   readEmails: "Read whole messages by id.",
   calculate: "Do arithmetic with amounts and moments from tool results. Checks units and products and keeps the sources. Grams and kilos, or minutes and hours, are converted for you. Use it for every number you work out.",
 };
+const dropped = new Set(["pattern", "minItems", "maxItems", "minLength", "minimum", "maximum"]);
 export const toolSpecs = (Object.keys(toolInputs) as ToolName[]).map((name) => {
   const { $schema: _, ...parameters } = z.toJSONSchema(toolInputs[name], { target: "draft-7", io: "input" }) as Record<string, unknown>;
-  return { name, description: descriptions[name], parameters };
+  const short = brief(parameters) as { type: string; properties: Record<string, object> };
+  // Its filters are those of events and are described there.
+  if (name === "aggregate") for (const key of Object.keys(filter)) short.properties[key] = key === "complaints" ? { type: "string" } : key.startsWith("sent_") ? { type: "string" } : { type: "array", items: { type: "string" } };
+  return { name, description: descriptions[name], parameters: short };
 });
+/** The specs are sent with every step. Limits and patterns are checked in `run` anyway, and a refusal names them. */
+export function brief(schema: unknown): unknown {
+  if (Array.isArray(schema)) return schema.map(brief);
+  if (!schema || typeof schema !== "object") return schema;
+  return Object.fromEntries(Object.entries(schema).flatMap(([key, value]) => (dropped.has(key) && typeof value !== "object" || key === "additionalProperties" ? [] : [[key, brief(value)]])));
+}
 
 export class ToolError extends Error {}
+/** Characters of whole messages that one result may carry along. */
+const textBudget = 4000;
 const mail = new Set(["sent", "received_by", "in_thread", "answers", "stated_in", "needs_context", "claim_about"]);
 const showQuantity = (q: Quantity) => `${q.value} ${q.unit}${q.per_unit ? ` per ${q.per_value === 1 ? "" : `${q.per_value} `}${q.per_unit}` : ""}`;
 
@@ -113,13 +125,70 @@ export class Tools {
     const before = new Set(this.ledger.messages);
     const answer = (this[tool] as (input: unknown) => unknown).call(this, parsed.data) as object;
     const unread = this.unreadLinks([...this.ledger.messages].filter((id) => !before.has(id))).filter(({ messages }) => !this.#linksShown.has(messages.join()));
-    for (const { messages } of unread) this.#linksShown.add(messages.join());
-    const result = { ...answer, ...(unread.length > 0 && { linked_messages_you_have_not_read: unread.slice(0, 6) }) };
+    const result = { ...(this.#withTexts(answer) as object), ...this.#linked(unread.slice(0, 6), tool !== "resolve") };
     // Nothing found in a wrong year looks the same as nothing found.
     const { sent_from, sent_to } = parsed.data as { sent_from?: string; sent_to?: string };
     const { first, last } = period(this.dataset);
     if ((sent_from && sent_from > last) || (sent_to && sent_to < first)) return { ...result, outside: `No message was sent in this time. All messages are from ${first} to ${last}. Check the year.` };
     return result;
+  }
+
+  /** Messages are short. Their whole text instead of a quote saves the step in which the agent would read them. */
+  #withTexts(answer: object): object {
+    const cited = new Set<string>();
+    const messageOf = (part: Record<string, unknown>) => {
+      const id = part.message ?? part.id;
+      return typeof id === "string" && typeof part.quote === "string" ? id.split("#")[0]! : null;
+    };
+    const walk = (part: unknown, visit: (part: Record<string, unknown>) => unknown): unknown => {
+      if (Array.isArray(part)) return part.map((inner) => walk(inner, visit));
+      if (!part || typeof part !== "object") return part;
+      return visit(Object.fromEntries(Object.entries(part).map(([key, value]) => [key, walk(value, visit)])));
+    };
+    walk(answer, (part) => {
+      const id = messageOf(part);
+      if (id && this.dataset.byId.has(id)) cited.add(id);
+      return part;
+    });
+    const fresh = [...cited].filter((id) => !this.ledger.shown.has(id)).map((id) => this.dataset.byId.get(id)!);
+    if (fresh.reduce((sum, { body }) => sum + body.length + 120, 0) > textBudget) return answer;
+    for (const { id } of fresh) this.ledger.shown.add(id);
+    this.#see(fresh.map(({ id }) => id));
+    const short = walk(answer, (part) => {
+      const id = messageOf(part);
+      if (!id || !this.ledger.shown.has(id)) return part;
+      const { quote: _, from, to, subject, ...rest } = part;
+      return rest;
+    }) as object;
+    return { ...short, ...(fresh.length > 0 && { messages: fresh.map((email) => this.#messageLine(email, JSON.stringify(answer))) }) };
+  }
+  #messageLine(email: Email, result: string) {
+    // The result is about one thing that the message says. Its other claims and amounts would otherwise never get an id.
+    const others = [...this.graph.claims.values(), ...this.graph.events.values()].filter(({ id, message_id }) => message_id === email.id && !result.includes(`"${id}"`)).map(({ id }) => id);
+    this.#see([], others);
+    return { id: email.id, sent: sentText(email), from: displayPerson(email.sender), to: email.to.map(displayPerson).join(", "), subject: email.subject, text: email.body, ...(others.length > 0 && { also_in_graph: others.map((id) => this.#itemLine(id)) }) };
+  }
+  #linked(links: { messages: string[]; why: string }[], withText: boolean): object {
+    if (links.length === 0) return {};
+    const emails = links.flatMap(({ messages }) => messages).map((id) => this.dataset.byId.get(id)!);
+    if (!withText || emails.reduce((sum, { body }) => sum + body.length + 120, 0) > textBudget) {
+      for (const { messages } of links) this.#linksShown.add(messages.join());
+      return { linked_messages_you_have_not_read: links };
+    }
+    this.#see(emails.map(({ id }) => id));
+    return { linked_messages: links.map(({ messages, why }) => ({ why, messages: messages.map((id) => this.#emailLine(this.dataset.byId.get(id)!)) })) };
+  }
+  /** Names of the graph that the question writes, so that they need no step of their own. */
+  namesIn(question: string): string[] {
+    const written = ` ${tokens(question).join(" ")} `;
+    const names = new Set<string>();
+    for (const { kind, name } of this.graph.nodes.values()) {
+      if (kind === "claim" || kind === "event" || kind === "message" || kind === "thread") continue;
+      const own = tokens(name).join(" ");
+      if (own.length > 1 && written.includes(` ${own} `)) names.add(name);
+    }
+    const lists = [...names].map((name) => ({ name, own: ` ${tokens(name).join(" ")} ` }));
+    return lists.filter(({ own }, index) => !lists.some((other, i) => i !== index && (other.own.length > own.length ? other.own.includes(own) : i < index && other.own === own))).map(({ name }) => name).slice(0, 12);
   }
 
   #see(messages: Iterable<string>, items: Iterable<string> = []) {
@@ -208,9 +277,9 @@ export class Tools {
         this.#see(unread.slice(0, 5).map(({ email }) => email.id));
         return {
           name,
-          ambiguous: best.length > 1 && new Set(best.map(({ node }) => node.kind)).size < best.length,
-          candidates: found.slice(0, 8).map(({ node, score }) => ({ id: node.id, kind: node.kind, name: this.#describe(node.id), match: score === 1 ? "exact" : score >= 0.7 ? "close" : "weak", ...(node.alternatives?.length && { may_be: node.alternatives }) })),
-          more: Math.max(0, found.length - 8),
+          ...(best.length > 1 && new Set(best.map(({ node }) => node.kind)).size < best.length && { ambiguous: true }),
+          candidates: found.slice(0, 8).map(({ node, score }) => ({ id: node.id, name: this.#describe(node.id), match: score === 1 ? "exact" : score >= 0.7 ? "close" : "weak", ...(node.alternatives?.length && { may_be: node.alternatives }) })),
+          ...(found.length > 8 && { more: found.length - 8 }),
           messages_with_these_words: inText.length,
           ...(unread.length > 0 && { only_in_text: unread.slice(0, 5).map(({ email }) => email.id) }),
         };
@@ -522,8 +591,9 @@ export class Tools {
     const events = [...this.graph.events.values()].filter(({ message_id }) => message_id === message);
     this.#see([], [...claims, ...events].map(({ id }) => id));
     if (claims.length + events.length === 0) return { in_graph: "nothing" };
-    return { in_graph: [...claims, ...events].map(({ id }) => [this.#amountLine(id), ...this.#otherEvidence(id).map(({ message_id, quote }) => `with ${message_id}: "${quote}"`)].join(" | ")) };
+    return { in_graph: [...claims, ...events].map(({ id }) => this.#itemLine(id)) };
   }
+  #itemLine = (id: string) => [this.#amountLine(id), ...this.#otherEvidence(id).map(({ message_id, quote }) => `with ${message_id}: "${quote}"`)].join(" | ");
   #amountLine(id: string) {
     const item = (this.graph.claims.get(id) ?? this.graph.events.get(id))!;
     const label = "predicate" in item ? `${this.graph.nodes.get(id)!.name} (${item.certainty})` : `${item.type}: ${item.products.map(({ name }) => name).join(" + ") || ("goods" in this.#goodsOf(item) ? "goods not named" : "")}`;
@@ -588,7 +658,8 @@ export class Tools {
     throw new CalculationError(`No message that you have seen is from ${date} or names it${clock ? ` together with ${clock}` : ""}.`);
   }
   #operand(ref: string): Operand {
-    const earlier = this.#results.get(ref.replace(/\.(total|result)$/, ""));
+    const name = ref.replace(/\.(total|result)$/, "");
+    const earlier = this.#results.get(name) ?? this.#results.get(name.replace(/^calc-/, ""));
     if (earlier) return earlier;
     const [, date, clock] = /^(?:given:)?\s*(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}))?$/.exec(ref) ?? [];
     if (date) return this.#dayOperand(ref, date, clock);

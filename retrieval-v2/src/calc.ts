@@ -53,7 +53,7 @@ export function calculate(id: string, steps: Step[], resolve: (ref: string) => O
   const used = new Map<string, Operand>();
   const shown: Calculation["steps"] = [];
   const get = (ref: string) => {
-    const earlier = done.get(ref);
+    const earlier = done.get(ref) ?? done.get(ref.replace(/^calc-/, ""));
     if (earlier) return earlier;
     const operand = resolve(ref);
     used.set(ref, operand);

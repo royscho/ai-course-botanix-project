@@ -3,8 +3,9 @@ import { median } from "./grade.ts";
 import type { Verdict } from "./blind.ts";
 import type { SideRow } from "./side-by-side.ts";
 
-// node eval/side-summary.ts <folder> [<folder> ...]    the numbers of docs/COMPARISON.md and its three conditions
+// node eval/side-summary.ts <folder> [<folder> ...]    the numbers of docs/COMPARISON.md and its conditions
 
+const mean = (numbers: number[]) => (numbers.length ? numbers.reduce((sum, n) => sum + n, 0) / numbers.length : null);
 const lines = <T>(path: string): T[] => (existsSync(path) ? readFileSync(path, "utf8").split("\n").filter(Boolean).map((line) => JSON.parse(line) as T) : []);
 
 /** With `reread` false only the verdicts of the judge count, without the corrections made when its answers were read again. */
@@ -18,13 +19,17 @@ export function summarize(folders: string[], reread = true) {
     return {
       shared: count("shared"), new: count("new"), unsupported: own.filter((row) => (verdicts.get(row.key)?.unsupported.length ?? 0) > 0).length, total: own.length, no_answer_accepted: own.filter(({ answer }) => answer === null).length,
       median_seconds: median(own.map(({ seconds }) => seconds)), median_input: median(own.map(({ input }) => input)), median_new_input: median(own.map(({ input, cached }) => input - cached)),
+      mean_input: mean(own.map(({ input }) => input)), mean_new_input: mean(own.map(({ input, cached }) => input - cached)),
     };
   };
   const [v2, roy] = [of("v2"), of("roy")];
-  const conditions = {
+  // The second comparison has its own rules, written before its questions: as good as Roy's solution, and not more expensive.
+  const cost = folders.some((folder) => existsSync(`${folder}/run.json`) && (JSON.parse(readFileSync(`${folder}/run.json`, "utf8")) as { rules?: string }).rules === "quality and cost");
+  const conditions: Record<string, boolean> = {
     "shared questions: V2 has at least as many right": v2.shared.right >= roy.shared.right,
-    "new questions: V2 has more right": v2.new.right > roy.new.right,
+    ...(cost ? { "new questions: V2 has at least as many right": v2.new.right >= roy.new.right } : { "new questions: V2 has more right": v2.new.right > roy.new.right }),
     "V2 does not have more answers with an unsupported claim": v2.unsupported <= roy.unsupported,
+    ...(cost && { "median input tokens: V2 does not need more": v2.median_input! <= roy.median_input!, "median input tokens that are not from the cache: V2 does not need more": v2.median_new_input! <= roy.median_new_input! }),
   };
   const complete = v2.total === roy.total && v2.shared.total > 0 && v2.new.total > 0 && rows.every(({ key }) => verdicts.has(key));
   return { v2, roy, conditions, complete, better: complete && Object.values(conditions).every(Boolean), wrong: rows.filter((row) => !right(row)).map(({ key }) => key).sort() };
@@ -48,8 +53,10 @@ export function table(folders: string[]): string {
     `| Time for one question, median | ${seconds(v2.median_seconds)} | ${seconds(roy.median_seconds)} |`,
     `| Input tokens for one question, median | ${number(v2.median_input)} | ${number(roy.median_input)} |`,
     `| Of these not from the cache | ${number(v2.median_new_input)} | ${number(roy.median_new_input)} |`,
+    `| Input tokens for one question, mean | ${number(v2.mean_input)} | ${number(roy.mean_input)} |`,
+    `| Of these not from the cache | ${number(v2.mean_new_input)} | ${number(roy.mean_new_input)} |`,
     "", "| Condition | Holds | By the judge alone |", "| --- | --- | --- |",
-    ...Object.entries(conditions).map(([name, holds]) => `| ${name[0]!.toUpperCase()}${name.slice(1)} | ${holds ? "yes" : "no"} | ${judge.conditions[name as keyof typeof conditions] ? "yes" : "no"} |`),
+    ...Object.entries(conditions).map(([name, holds]) => `| ${name[0]!.toUpperCase()}${name.slice(1)} | ${holds ? "yes" : "no"} | ${judge.conditions[name] ? "yes" : "no"} |`),
     "", `**V2 is ${better && judge.better ? "" : "not "}better by these rules.**`,
   ].join("\n");
 }

@@ -1,8 +1,9 @@
 {
- "started": "2026-12-19T22:56:12.015Z",
- "v2_code": "3572086b1533a89d",
+ "started": "2026-12-20T06:49:08.739Z",
+ "v2_code": "4d4f707ee1c82820",
  "v2_model": "gpt-6-luna",
  "v2_reasoning": "medium",
  "repeats": 3,
- "parallel": 3
+ "parallel": 3,
+ "rules": "quality and cost"
 }

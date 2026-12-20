@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { checkDraft, daysOnlyInConclusion, draftSchema, hoursNotShown, type Answer, type Draft, type TraceStep } from "./answer.ts";
-import { withoutDays } from "./dates.ts";
+import { clockTimes, withoutDays } from "./dates.ts";
 import { period } from "./emails.ts";
 import type { Knowledge } from "./extract.ts";
 import type { Graph } from "./graph.ts";
@@ -8,38 +8,37 @@ import { numbersIn } from "./grounding.ts";
 import { addUsage, emptyUsage, ProviderError, type ChatProvider, type Message, type ToolCall } from "./provider.ts";
 import type { TextIndex } from "./search.ts";
 import { isHebrew } from "./text.ts";
-import { ToolError, Tools, toolSpecs } from "./tools.ts";
+import { brief, ToolError, Tools, toolSpecs } from "./tools.ts";
+import { createHash } from "node:crypto";
 
 export const agentInstructions = `You investigate questions about a company from its emails. You have a knowledge graph that was read from the emails, the original messages, and tools. You know nothing else about the company.
 
 How to work
-- Split the question into its parts and keep every condition: names, products, dates, negations, "each", "only".
-- Start with resolve for all names in the question at once. The emails are in English, so look for English names and words also when the question is in another language.
-- Then look at what the graph knows about these ids with neighbors or events, and choose the next tool from what you have just learned. Follow a chain across threads: a shared booking number, customer or product joins messages of different threads. Ask for several ids at once.
-- Use aggregate to count, sum or rank. Never count lines yourself. To find what two kinds of events have in common, give aggregate both types and group by product or customer. Use calculate for every number you work out, and never do arithmetic in your head.
-- Do not look up again what you already have.
-- If a result names linked messages that you have not read, read them before you explain why something happened or say that the emails do not tell.
+- Keep every condition of the question: names, products, dates, negations, "each", "only".
+- What the graph knows about names in the question is often already looked up for you, below it. Use resolve only for other names, all at once. The emails are in English, so look for English words also when the question is in another language.
+- Choose the next tool from what you have learned. A shared booking number, customer or product joins messages of different threads. Ask for several ids at once, and call several tools in one step when none needs the result of another.
+- Use aggregate to count, sum or rank, and never count lines yourself. To find what two kinds of events have in common, give it both types and group by product or customer. Use calculate for every number you work out.
+- Results carry the whole text of the messages they are about, and of linked ones. Do not look up again what you have. If a result only names linked messages, read them before you explain why something happened or say that the emails do not tell.
 - If a result is truncated and the rest can matter, go on with next_offset.
 - The graph can have missed something. When a part of the question has no answer in it, use searchEmails with other words.
-- An answer that follows from several messages is an answer. If nobody writes a total, a remainder or a duration, look for the amounts it depends on and work it out.
-- Stop as soon as every part has evidence. Most questions need three to six tool calls.
+- If nobody writes a total, a remainder or a duration, look for the amounts it depends on and work it out. That is an answer.
+- Stop as soon as every part has evidence. Most questions need one to three steps.
 
 What to say
 - Every finding rests on messages that a tool returned in this run, with exact quotes. Give one finding for each step that leads to the conclusion, in order.
-- For "why" questions give the whole chain: what was planned, what changed, who agreed, who still worked with the old information, what happened instead and on which day. Give the clock time of every step that has one. Put the chain in the conclusion too. Include only links that the messages show, and say which link is your inference.
+- For "why" questions give the whole chain, in the conclusion too: what was planned, what changed, who agreed, who still worked with the old information, what happened instead and on which day, with the clock time of every step that has one. Include only links that the messages show, and say which link is your inference.
 - Keep goals, estimates and planned figures apart from facts, and say which they are. A planned amount is not stock, but an estimate from planning figures is an answer when you call it an estimate.
-- A "what if" question supposes something that no message has to report. Never answer that it has not happened. Say what would follow from the facts in the messages, and what stays unknown, such as stock, other sources, timing or money. Follow the chain to its end with its amounts: who supplies what, what is made of it, how much, and who buys it. If a person or a company is supposed to be gone, the answer is everybody and everything that the emails connect with them: name all of them, and say that contact alone does not prove dependence.
-- Write days as the weekday or the date, not only "yesterday", "that day" or "a day late". The subject line of a message is part of what it says.
+- A "what if" question supposes something that no message has to report. Never answer that it has not happened. Say what would follow, to the end of the chain and with its amounts: who supplies what, what is made of it, how much, and who buys it. Say what stays unknown, such as stock, other sources, timing or money. If a person or a company is supposed to be gone, the answer is everybody and everything that the emails connect with them: name all of them, and say that contact alone does not prove dependence.
+- Write days as the weekday or the date, not only "yesterday" or "a day late". The subject line of a message is part of what it says.
 - The type of an event is only how the graph files it. What happened is what its words say: a van that left did not necessarily take the goods.
 - Keep the exact sense of a time: "ready by 1:30" does not mean that it was not ready before 1:30. Say that one thing came before or after another only as the messages show it.
 - Products that may be kinds of the same plant are kept apart by the tools. If the question groups varieties or asks about the plant in general, put them together and say which names you joined.
-- Add no detail that the messages do not give, such as where something lay, who exactly was meant or what a price was for. When you are not sure, stay with their words.
-- Call every problem what it is, such as a late delivery or no stock, and then give its details. Say what it led to when the message tells it.
-- A short reply such as "yes" or "it did" confirms what the message before it says, with its time and amount. Cite both.
-- Keep the details of a message that answer the question, such as which part broke or what exactly was changed. Do not put a general word in their place.
+- Add no detail that the messages do not give, such as where something lay, who was meant or what a price was for.
+- Call every problem what it is, such as a late delivery or no stock, then give its details and what it led to: which part broke, what exactly was changed.
+- A short reply such as "yes" confirms what the message before it says, with its time and amount. Cite both.
 - Write for a reader who does not know the tools. Say "late delivery", not late_delivery, and leave ids such as agg-1 out of the text.
-- Name the customers, people and products, and give amounts with their unit and period. Say which person asked, agreed, reported or decided, not only the company. With a calculated amount, give the amounts that it was worked out from. When the question asks which or who, name all of them, not examples.
-- If messages disagree, report both sides. A newer message does not prove that the older one is wrong, unless it says that it corrects it.
+- Name the customers, people and products, all of them when the question asks which or who, and which person asked, agreed, reported or decided. Give amounts with their unit and period, and with a calculated amount those it was worked out from.
+- If messages disagree, report both sides. A newer message does not prove the older one wrong, unless it says that it corrects it.
 - If a name fits several people and the answer depends on it, answer for each of them or use needs_clarification.
 - A complaint without a reason has no known cause. Never borrow the cause of another case.
 - If the emails do not say what is asked, and it does not follow from them either, use no_answer, also when you found related facts. Say what they do and do not say. If only a side detail is missing, use answered and put the detail in missing.
@@ -47,10 +46,15 @@ What to say
 - Finish with submitAnswer, in the language of the question. Keep quotes in their original language.`;
 
 const { $schema: _, ...answerParameters } = z.toJSONSchema(draftSchema, { target: "draft-7", io: "input" }) as Record<string, unknown>;
-const submitSpec = { name: "submitAnswer", description: "Submit the final answer. It is checked. If something is wrong you get the problems and can repair it.", parameters: answerParameters };
+const submitSpec = { name: "submitAnswer", description: "Submit the final answer. It is checked. If something is wrong you get the problems and can repair it.", parameters: brief(answerParameters) as object };
+
+/** Every question starts with the same text, so all of them share one key. Another text gets another key. It says nothing about the question. */
+const cacheKey = createHash("sha256").update(JSON.stringify([agentInstructions, toolSpecs, submitSpec])).digest("hex").slice(0, 32).replace(/(.{8})(.{4})(.{4})(.{4})(.{12})/, "$1-$2-$3-$4-$5");
 
 export type Limits = { steps: number; toolCalls: number; inputTokens: number; seconds: number; repairs: number; idleCalls: number; resultChars: number };
 export const defaultLimits: Limits = { steps: 18, toolCalls: 30, inputTokens: 250_000, seconds: 240, repairs: 5, idleCalls: 4, resultChars: 24_000 };
+/** The longest result that is sent along with the question. */
+const firstLookChars = 6000;
 export type Corpus = { graph: Graph; knowledge: Knowledge; index: TextIndex };
 
 /** Lets the model choose one tool after another until it submits an answer that passes the checks, or a limit is reached. */
@@ -107,7 +111,15 @@ export async function investigate(question: string, corpus: Corpus, provider: Ch
       const word = text && insideTalk.exec(text)![0];
       if (!word || [question, ...cited.map((id) => corpus.graph.dataset.byId.get(id)!.body)].some((part) => part.toLowerCase().includes(word.toLowerCase()))) return null;
       return `Your answer speaks of "${word}". The reader only knows the emails. Say what the messages say or do not say, and leave out how you looked for it.`;
-    }), once("status", () => (saysItIsMissing(draft) ? "The status is answered, but your conclusion says that the emails do not say something. If that is what the question asks for, use no_answer. If it is one part of the question, use partial. If it is only a side detail, or if your explanation follows from several messages although nobody writes it as the reason, submit the same answer again." : null))].filter((text) => text !== null);
+    }), once("times", () => {
+      // The chain behind a delay is often told without the one time that explains it.
+      if (draft.status !== "answered" || !asksForReason.test(question)) return null;
+      const said = clockTimes([draft.conclusion, ...draft.findings.map(({ statement }) => statement)].join("\n"));
+      const threads = new Set(cited.map((id) => corpus.graph.dataset.byId.get(id)!.threadId));
+      const left = [...corpus.graph.events.values()].filter(({ message_id, time }) => time?.clock && !said.has(time.clock) && tools.ledger.messages.has(message_id) && threads.has(corpus.graph.dataset.byId.get(message_id)!.threadId));
+      return left.length === 0 ? null : `These messages belong to the same matter and give a time that your answer leaves out: ${left.slice(0, 5).map(({ message_id, evidence }) => `${message_id} "${evidence[0]!.quote}"`).join("; ")}. If one is a step of the chain, add it to a finding and to the conclusion with its time. If not, submit the same answer again.`;
+    }), once("if", () => (draft.status === "no_answer" && asksWhatIf.test(question) && draft.findings.length > 0
+      ? "The question supposes something. Whom and what the messages connect with it is the answer, and you have findings about that. If they are about what is asked, change the status to answered, name all of them in the conclusion, and put what stays unknown in missing. If they are about something else, submit the same answer again." : null)), once("status", () => (saysItIsMissing(draft) && !(asksWhatIf.test(question) && draft.findings.length > 0) ? "The status is answered, but your conclusion says that the emails do not say something. If that is what the question asks for, use no_answer. If it is one part of the question, use partial. If it is only a side detail, or if your explanation follows from several messages although nobody writes it as the reason, submit the same answer again." : null))].filter((text) => text !== null);
     return points.length < 2 ? (points[0] ?? null) : `Look at these points together, then submit once. Keep everything in your answer that they are not about.\n${points.map((text) => `- ${text}`).join("\n")}`;
   };
 
@@ -194,6 +206,23 @@ export async function investigate(question: string, corpus: Corpus, provider: Ch
     }
   }
 
+  // The first step is nearly always the same, so code does it: the names of the question, and what the graph says about them.
+  const names = tools.namesIn(question);
+  if (names.length > 0) {
+    const known: string[] = [];
+    const look = (name: string, input: object) => {
+      const { content } = call({ id: name, type: "function", function: { name, arguments: JSON.stringify(input) } });
+      known.push(`${name} ${JSON.stringify(input)}: ${content}`);
+      return JSON.parse(content);
+    };
+    const { results } = look("resolve", { names });
+    const ids: string[] = results.filter(({ ambiguous }: any) => !ambiguous).flatMap(({ candidates }: any) => candidates.filter(({ match }: any) => match === "exact").slice(0, 1).map(({ id }: any) => id));
+    // Tried apart first. A long result would cost more than the step it saves, and what nobody reads must not count as seen.
+    if (ids.length > 0 && ids.length <= 10 && JSON.stringify(new Tools(corpus.graph, question, corpus.index).run("neighbors", { ids })).length <= firstLookChars) look("neighbors", { ids });
+    messages[1] = { role: "user", content: `${question}\n\nAlready looked up for you:\n${known.join("\n")}` };
+    idle = 0;
+  }
+
   try {
     while (true) {
       const seconds = (performance.now() - started) / 1000;
@@ -206,7 +235,7 @@ export async function investigate(question: string, corpus: Corpus, provider: Ch
       // The last steps are for the answer, so a long search still ends with what was found.
       const mustSubmit = steps >= limits.steps - 4 || used >= limits.toolCalls || idle >= limits.idleCalls;
       if (mustSubmit && !messages.some(({ role, content }) => role === "user" && typeof content === "string" && content.startsWith("Submit now"))) messages.push({ role: "user", content: "Submit now with what you have found. If a number has to be worked out, call calculate first. Say in missing what you could not check." });
-      const reply = await provider.complete({ messages, tools: mustSubmit ? [...toolSpecs.filter((tool) => tool.name === "calculate"), submitSpec] : [...toolSpecs, submitSpec], toolChoice: "required", reasoning: true });
+      const reply = await provider.complete({ messages, cacheKey, tools: mustSubmit ? [...toolSpecs.filter((tool) => tool.name === "calculate"), submitSpec] : [...toolSpecs, submitSpec], toolChoice: "required", reasoning: true });
       steps++;
       usage = addUsage(usage, reply.usage);
       modelMs += reply.ms;
@@ -238,6 +267,8 @@ export async function investigate(question: string, corpus: Corpus, provider: Ch
 const denial = /\b(?:do(?:es)? not|don't|doesn't|did not|never) (?:\w+ )?(?:say|state|specify|mention|name|give|provide|identify|explain|show|contain|record|indicate)|\bno (?:\w+ ){0,2}(?:reason|cause|evidence|information|mention|explanation)\b|\bnot (?:stated|specified|mentioned|given|named|known|recorded)\b|לא (?:כתוב|נכתב|מציינ|צוינ|מוזכר|נאמר|מפרט|אומר|ידוע)|אין (?:מידע|אזכור|סיבה|פירוט)/iu;
 const asksForAmount = /\bhow (?:much|many|long)\b|\b(?:total|sum|remainder|difference|average)\b|כמה|סך הכ|סה"כ|הפרש|ממוצע/i;
 const asksForCount = /\bhow many\b|\bnumber of\b|כמה|מספר ה/i;
+/** What would follow is never written in a message, so saying that is no reason for no_answer. */
+const asksWhatIf = /\b(?:what )?if\b|\bwould\b|(?:^|\s)(?:אם|לו|אילו)\s/i;
 const asksWhen = /\bwhen\b|\b(?:what|which) (?:day|date)\b|מתי|באיזה (?:יום|תאריך)/i;
 /** The reader knows the emails, not how the answer was found. */
 const insideTalk = /\b(?:knowledge graph|the graph|event records?|calculat(?:ion|or) tools?|the tools?|(?:text|message|email|original-message) search(?:es)?|result ids?)\b|הגרף|כלי החישוב|הכלים/i;

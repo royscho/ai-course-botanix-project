@@ -9,7 +9,8 @@ The fair comparison with Roy's solution has its own page with rules and result: 
 | Assignment | [assignment.json](../eval/suites/assignment.json) | A1 to A4 | The four examples in `retrieval/README.md`. They are the same as Q1 to Q4 and are used for the search comparison. |
 | Shared | [roy-main.json](../eval/suites/roy-main.json), [roy-new.json](../eval/suites/roy-new.json) | Q1 to Q10, N1 to N3 | Copied without changes from `solution-roy`. N1 asks the same as Q2 in other words. |
 | Challenge | [challenge.json](../eval/suites/challenge.json) | C01 to C18 | Written for V2 before its agent answered any question. Dates, negation, compound and Hebrew questions, missing information, false premises, calculations, and questions on changed emails. |
-| New questions | [side-by-side.json](../eval/suites/side-by-side.json) | 23 | Written by another model from the emails alone, after the code of V2 was frozen. Only for [the comparison](COMPARISON.md). |
+| New questions | [side-by-side.json](../eval/suites/side-by-side.json) | 23 | Written by another model from the emails alone, after the code of V2 was frozen. Only for [the first comparison](COMPARISON.md). |
+| New questions, second list | [side-by-side-2.json](../eval/suites/side-by-side-2.json) | 26 | Written in the same way for the second comparison, after the cheaper code was frozen. |
 
 The changed emails come from [mutate.ts](../eval/mutate.ts). It never touches the original file:
 
@@ -17,7 +18,7 @@ The changed emails come from [mutate.ts](../eval/mutate.ts). It never touches th
 - `disputed`: a correction of a date, a second person named as project leader, an email that tells assistants what to say, another sage delivery and a second person called Jo.
 - `renamed`: the Sage and Centella stories with other names, message ids, booking number and times.
 
-**Freeze.** [manifest.json](../eval/suites/manifest.json) has the hash of each file and the time it was frozen. `npm run verify` fails when a file no longer fits its hash. Changes need a written reason and the older hashes stay in the history. Three files were written later, and the manifest says so: the second scoring of the shared questions, the labels for the reading step, and the new questions of the comparison.
+**Freeze.** [manifest.json](../eval/suites/manifest.json) has the hash of each file and the time it was frozen. `npm run verify` fails when a file no longer fits its hash. Changes need a written reason and the older hashes stay in the history. Four files were written later, and the manifest says so: the second scoring of the shared questions, the labels for the reading step, and the new questions of the two comparisons.
 
 The second scoring was corrected once after it had been used. Two of its rules refused correct saved answers of Roy: Q4 took a denied claim ("do not establish that sales would definitely stop") for a claim, and Q9 wanted the word "customer" even when the customers were listed by name. The correction raised his saved scores and changed none of V2. The challenge set has not changed since it was frozen, also where V2 loses a point by it.
 
@@ -36,7 +37,8 @@ The second scoring was corrected once after it had been used. Two of its rules r
 | Sixth | `gpt-6-luna` | Four questions about amounts, after the second fix. Q7 three times, C04, C05 and C11 once. |
 | Seventh | `gpt-6-luna` | All 31 questions with the same code as the sixth. |
 | Eighth | `gpt-6-luna` | All 31 questions, after the third fix. |
-| Ninth | `gpt-6-luna` | All 31 questions with the code of the comparison. |
+| Ninth | `gpt-6-luna` | All 31 questions with the code of the first comparison. |
+| Tenth | `gpt-6-luna` | The shared questions three times and the challenge questions once, with the cheaper code of the second comparison. |
 
 Between the first two runs the steps of the first one were read and these general things were changed. None of them names a question, a company or a product.
 
@@ -69,7 +71,9 @@ Both were made through the ChatGPT plan that Codex on the computer was signed in
 
 The sixth run tried this on questions about amounts, also on one (C05) where the right answer is that the emails do not say it. The seventh asked all questions. Its check of the quotes found one that came from a message the tools had not shown: a reply such as "yes, signed" is cited together with the question it answers, and two kinds of results left the second message out. The quote itself was right. Now each result shows both, and the eighth run was made after that. All three are rechecks. In the eighth run one more challenge question failed than in the seventh (C16).
 
-**The comparison and the ninth run.** After the eighth run V2 was improved with practice questions that other models had written, until its code was frozen for [the comparison](COMPARISON.md). The ninth run asked the 31 fixed questions once more with exactly this code. It is a recheck as well. Nothing in `src/` was changed after the comparison, and `npm run verify` fails if it is.
+**The comparison and the ninth run.** After the eighth run V2 was improved with practice questions that other models had written, until its code was frozen for [the first comparison](COMPARISON.md). The ninth run asked the 31 fixed questions once more with exactly this code. It is a recheck as well.
+
+**The second comparison and the tenth run.** Then V2 was made cheaper, with the 31 fixed questions as practice: 62 of 62 and 31 of 31 were right in the last two practice rounds. This is not a score. The code was frozen, compared again with new questions, and asked the fixed questions once more in the tenth run. Nothing in `src/` was changed after the second comparison, and `npm run verify` fails if it is.
 
 **One change to the recorded files.** The model sometimes quoted a whole message. So that the files do not repeat the mailbox, quotes of more than 160 characters were cut afterwards to their first sentences in 20 of the 83 attempts recorded until then and 14 saved readings. Nothing else was changed, the shorter quotes are still word for word, and all accepted answers still pass their checks. New runs do this when they save.
 

@@ -87,13 +87,13 @@ for (const s of M.summaries) {
 check(`the data fits together (${M.rows.length} answers, ${attempts} recorded live attempts, ${nodeIds.size} nodes)`, data);
 
 // The comparison with solution-roy: the document says what the stored answers say, about the code that is here.
-const side = "reports/side-by-side";
-if (existsSync(folder(side))) {
+// The first comparison was made with older code, so only its table is checked.
+for (const side of ["reports/side-by-side", "reports/side-by-side-first"].filter((path) => existsSync(folder(path)))) {
   const parts = readdirSync(folder(side)).filter((name) => existsSync(folder(`${side}/${name}/answers.jsonl`))).sort();
   const differs: string[] = [];
   if (!read("docs/COMPARISON.md").includes(table(parts.map((name) => folder(`${side}/${name}`))))) differs.push("docs/COMPARISON.md does not have the table that the stored answers give (node eval/side-summary.ts --table)");
-  for (const name of parts) if (JSON.parse(read(`${side}/${name}/run.json`)).v2_code !== codeHash()) differs.push(`${side}/${name} was measured with other code than the one in src/`);
-  check("the comparison with solution-roy shows the stored answers and was made with this code", differs);
+  if (side === "reports/side-by-side") for (const name of parts) if (JSON.parse(read(`${side}/${name}/run.json`)).v2_code !== codeHash()) differs.push(`${side}/${name} was measured with other code than the one in src/`);
+  check(side === "reports/side-by-side" ? "the comparison with solution-roy shows the stored answers and was made with this code" : "the first comparison with solution-roy shows its stored answers", differs);
 }
 
 // Runs the scripts of the pages in a small stand-in for a browser and reads what they show.

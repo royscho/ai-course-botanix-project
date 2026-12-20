@@ -8,5 +8,6 @@
  "20261219-1832-gpt-6-luna-all": { "role": "recheck", "title": "Sixth run, calculation questions after a second fix" },
  "20261219-1833-gpt-6-luna-all": { "role": "recheck", "title": "Seventh run, recheck of all questions after the second fix" },
  "20261219-1841-gpt-6-luna-all": { "role": "recheck", "title": "Eighth run, recheck of all questions after the third fix" },
- "20261220-0254-gpt-6-luna-all": { "role": "recheck", "title": "Ninth run, recheck of all questions with the code of the comparison" }
+ "20261220-0254-gpt-6-luna-all": { "role": "recheck", "title": "Ninth run, recheck of all questions with the code of the first comparison" },
+ "20261220-0715-gpt-6-luna-all": { "role": "recheck", "title": "Tenth run, recheck with the cheaper code of the second comparison" }
 }

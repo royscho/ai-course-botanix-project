@@ -125,6 +125,22 @@
    "ok": true
   },
   {
+   "name": "the names of a question are looked up before the model is asked, and each message is sent once",
+   "ok": true
+  },
+  {
+   "name": "a limit that is too high is lowered, and a step can be named with calc- in front",
+   "ok": true
+  },
+  {
+   "name": "a why answer is asked once about a time of the same matter that it leaves out",
+   "ok": true
+  },
+  {
+   "name": "giving up on a what-if question with findings is asked about once",
+   "ok": true
+  },
+  {
    "name": "the judge sees both solutions in the same form, and nothing that tells them apart",
    "ok": true
   },

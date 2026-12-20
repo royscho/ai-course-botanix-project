@@ -4,13 +4,15 @@ Measured on 19 and 20 December 2026 with the 56 emails of `retrieval/data/emails
 
 ## In short
 
-- **After more work V2 is better than Roy's solution by rules that were written first, but the lead is small.** Both were asked on the same day with the same model, every question three times. On the shared questions V2 had 39 of 39 right and his solution 36. On 23 new questions it was 69 against 66 of 69, or 64 against 57 before the wrong answers were read again. [The comparison and its limits](COMPARISON.md).
+- **The V2 of today is about as good as Roy's solution, and not better by the rules that were written first.** Both were asked on the same day with the same model, every question three times. V2 had 39 of 39 shared questions right and his solution 38, but on 26 new questions it was 75 against 76 of 78. [The comparison and its limits](COMPARISON.md).
+- **What it costs is mixed.** In the median V2 reads 9,399 input tokens for a question and Roy's solution 8,897. Of these, 1,015 and 2,582 are not from the cache. A few hard questions take V2 many steps, so its mean is higher: 19,164 against 12,079. It is faster, 9.7 against 14.6 seconds.
+- **An earlier V2 won narrowly, but was expensive.** In the first comparison it had 69 against 66 of 69 new questions right, with about twice the input tokens. After that it was made cheaper.
 - **The first V2 was not better.** With the same model it had 11 of 13 shared questions right the first time, and 10, 12 and 12 after fixes. His saved runs have 28 to 30 of 30, and 9 of 9.
 - **With a small model there is no clear winner.** V2 had 13 of 19 questions right and Roy's solution 10 of 19, but on the 13 shared ones his was ahead, 8 to 7.
 - **A stronger model helps V2 most on the challenge questions**: 15 of 18 the first time and 18, 18, 17 and 15 after fixes, against 14 with the small model. In one answer that counts as right the reader found a wrong plant that the scoring rule does not look for.
 - **Amounts that nobody wrote down are now worked out.** The question how much lemon balm is left was wrong in both runs before the change and right all six times after it.
-- **The answers vary.** 22 of the 31 questions were right in all five full runs with `gpt-6-luna`. The other nine were counted as wrong at least once.
-- **No false quote got through.** All 1,993 quotes in the recorded answers are in the messages, word for word. One of them, cited twice in the seventh run, came from a message that the code had added without showing it to the model. This is fixed. Twice the checks refused every answer to the same question, Q9, and it ended without a result.
+- **The answers vary.** 22 of the 31 questions were right in all six full runs with `gpt-6-luna`. The other nine were counted as wrong at least once.
+- **No false quote got through.** All 2,675 quotes in the recorded answers are in the messages, word for word. One of them, cited twice in the seventh run, came from a message that the code had added without showing it to the model. This is fixed. Twice the checks refused every answer to the same question, Q9, and it ended without a result.
 - **V2 is clearly better than the first version** on open questions: the rules of V1 had 4 of 13 and 1 of 11 right. V1 was built for another task, choosing one of its rules for a question.
 
 ## Correct answers
@@ -21,7 +23,8 @@ Measured on 19 and 20 December 2026 with the 56 emails of `retrieval/data/emails
 | V2, `gpt-6-luna`, fifth run, after a fix | 10/13 | 18/18 | 97/117 |
 | V2, `gpt-6-luna`, seventh run, after a second fix | 12/13 | 18/18 | 106/117 |
 | V2, `gpt-6-luna`, eighth run, after a third fix | 12/13 | 17/18 | 97/117 |
-| V2, `gpt-6-luna`, ninth run, code of the comparison | 13/13 | 15/18 | 117/117 |
+| V2, `gpt-6-luna`, ninth run, code of the first comparison | 13/13 | 15/18 | 117/117 |
+| V2, `gpt-6-luna`, tenth run, the cheaper code of today | 39/39 | 18/18 | 243/243 |
 | **Roy, saved runs, `gpt-6-luna-fast`** | **28/30, 30/30, 30/30, 29/30, 30/30 and 9/9** | not asked | **824/825** |
 | V2, `gemini-3.1-flash-lite`, second run | 7/13 | 14/18 | 101/117 |
 | Roy, `gemini-3.1-flash-lite` | 8/13 | 2/6 | 64/82 |
@@ -29,11 +32,11 @@ Measured on 19 and 20 December 2026 with the 56 emails of `retrieval/data/emails
 | Nitai V1, rules | 4/13 | 1/11 | 23/98 |
 | Roy, saved run with all emails in the prompt | 25/30 | not asked | 144/159 |
 
-Rows with the same model can be compared with each other, the others cannot. The saved runs ask ten questions three times, and N1 to N3 three times in the run with nine answers.
+Rows with the same model can be compared with each other, the others cannot. The saved runs ask ten questions three times, and N1 to N3 three times in the run with nine answers. The tenth run asks the shared questions three times. V2 had practised all 31 questions before it, so it is a recheck and not a score.
 
 ## The strong model for both, before the comparison
 
-These are the runs of 19 December. The fair comparison came later and is in [COMPARISON.md](COMPARISON.md).
+These are the runs of 19 December. The two fair comparisons came later and are in [COMPARISON.md](COMPARISON.md).
 
 `gpt-6-luna-fast` is `gpt-6-luna` with faster service. On the ten questions of Roy's saved runs V2 had 9 right in the fourth run and 9 in the eighth, and on N1 to N3 two and then three.
 
@@ -77,13 +80,15 @@ Read this with care:
 
 ## Where Roy's solution is better
 
-- **Tokens.** He needs about half the input tokens of V2, and a quarter of those that are not in the cache.
-- **Proven stability.** He asked ten questions three times in each of five runs, and missed at most two of 30 answers. The code of V2 has one such run, the comparison.
+- **Always an answer.** In the second comparison every one of his 117 answers passed his checks. In V2 two did not, both to the question B18.
+- **Even use of the model.** His most expensive question took 48,038 input tokens, the one of V2 236,430. In the mean he needs about a third less.
+- **Proven stability.** He asked ten questions three times in each of five runs, and missed at most two of 30 answers. The V2 of today has asked the shared questions three times in two runs, 78 answers, all right, but after practising them.
 - **A direct answer about Michael's contacts.** "If Michael leaves, which contacts are affected?" Both list the right people now. V2 adds that the emails do not show who depends on him. This is true, but it is less of an answer.
 
 ## Where V2 is better
 
-- **Details.** In the comparison it left out less of what was asked.
+- **Less new text for the model.** In the second comparison it needs 61% fewer tokens that are not in the cache in the median, and 19% fewer in the mean.
+- **Time.** 9.7 against 14.6 seconds in the median.
 - **Conditions and amounts.** It works them out with a calculator that names the source of each number.
 
 ## Where V2 went wrong
@@ -106,7 +111,7 @@ Three things were changed after reading these answers, so **only the fourth run 
 2. **Working out amounts, before the sixth run.** For Q7 the tools had returned the seeds, the yield and the order, and the model still said that the amount is not written. Now an agent that wants to say so, although the question asks for an amount and it has found several, is shown them once and asked whether they lead to the answer. It may say no. Q7 was then right six times out of six and C11 four out of four. C05 asks for a price that no email gives, and it was still answered with "not in the emails" four times out of four.
 3. **Showing every source, before the eighth run.** Some short replies can only be understood with the message they answer, and the code cites both. Some results did not show the second one. Now every result does, and a test goes through the whole graph to make sure.
 
-Much more was changed before the comparison and the ninth run, after practice questions had shown weak points. [ARCHITECTURE.md](ARCHITECTURE.md) describes the code of today. In the ninth run three challenge questions did not pass:
+Much more was changed before the first comparison and the ninth run, after practice questions had shown weak points, and before the second comparison and the tenth run to make V2 cheaper. [ARCHITECTURE.md](ARCHITECTURE.md) describes the code of today. In the ninth run three challenge questions did not pass:
 
 | Question | What happened |
 | --- | --- |
@@ -114,7 +119,7 @@ Much more was changed before the comparison and the ninth run, after practice qu
 | C09 Plants with both problems, in Hebrew | All five plants are right, but the rule does not know this Hebrew spelling of holy basil. It also gives a wrong day for the lemon balm, which the rule does not see. |
 | C15 Sage again, with misleading emails | The right reason, but with the status `partial`, because the emails do not say what happened after the van had left. |
 
-The rules were not changed, so all three count as wrong.
+The rules were not changed, so all three count as wrong. In the tenth run nothing was counted as wrong.
 
 ### With `gemini-3.1-flash-lite`
 
@@ -139,7 +144,7 @@ In the first run, C04 was counted as wrong. The answer (50 seeds, or 0.5 kg, lef
 
 ## Claims without support
 
-Every accepted live answer was read next to the emails: 221 of V2 and 14 of Roy's solution with the small model. The reader was the assistant that wrote V2, so this is not an independent review. [All notes](../eval/reviews.json). The answers of the comparison are not in these numbers. Another model looked for such claims in them.
+Every accepted live answer of the first nine runs was read next to the emails: 221 of V2 and 14 of Roy's solution with the small model. The reader was the assistant that wrote V2, so this is not an independent review. [All notes](../eval/reviews.json). The answers of the tenth run were not read in this way. Those of the comparisons are not in these numbers either. Another model looked for such claims in them.
 
 V2 had 22 such claims in 221 answers, four of them in the 31 answers of the ninth run. Most are side remarks, such as calling somebody "the manager" when no email says so, or "not packed until 1:30" where the email says "by 1:30". One changes the answer: the plant too many in C09 in the fifth run. The automatic checks of these runs could not find them, because the sentence has a real quote next to it. Since then one kind is refused: a time that is made stronger than in the email.
 
@@ -164,7 +169,7 @@ The graph wins where the answer is spread over several threads or has to be coun
 | What was kept | 19 claims and 48 events. One item was refused because it did not fit its quote. |
 | Facts labelled by hand that were found | 57 of 59. Missing: that Selssen supplies Botanix in MSG-002, and an offer to help in MSG-064. The labels were also used to improve the reading. |
 | Scripted investigations | 9 of 9 |
-| Recorded live answers checked again with the code of today | 203 of 221 pass. The other 18 say "until 1:30" or "only by 1:30" where the email says "by 1:30". A check refuses that now, and none of them fails for another reason. |
+| Recorded live answers checked again with the code of today | 260 of 278 pass. The other 18 say "until 1:30" or "only by 1:30" where the email says "by 1:30". A check refuses that now, and none of them fails for another reason. |
 
 Reading all emails took 66,438 input and 35,076 output tokens and two minutes, once. It is saved, so questions do not pay for it again.
 
@@ -184,9 +189,9 @@ The quote is real and the answer is still wrong, because a later message correct
 
 ## What is not known
 
-- Whether the lead in the comparison would hold with other emails. Most of its new questions are about facts that V2 had practised.
-- How an independent person would judge the answers. Two other models wrote and judged the questions, but the author of V2 ran the comparison.
-- How much the answers vary. The comparison has three answers to each question, the challenge questions were asked once in each run.
+- How both would do with other emails. There are only 56, so new questions can be about facts that V2 had practised.
+- How an independent person would judge the answers. Two other models wrote and judged the questions, but the author of V2 ran the comparisons.
+- How much the answers vary. The comparisons have three answers to each question, the challenge questions were asked once in each run.
 - How Roy's solution does on C07 to C18, and on any challenge question with the strong model.
 - How any of it behaves with thousands of emails, or with emails written by real people.
 
@@ -194,7 +199,7 @@ The quote is real and the answer is still wrong, because a later message correct
 
 1. Let a person who knows neither solution write questions and judge the answers.
 2. Ask both about another mailbox, so that no fact is known.
-3. Send less text to the model for each question.
+3. Stop earlier when the checks refuse an answer again and again, as in B18. This needs new questions afterwards, because these have been read.
 
 ## The commands that made these numbers
 
@@ -210,7 +215,7 @@ node eval/run.ts --mode live --suite all --repeats 1
 node eval/run.ts --mode live --suite all --repeats 1 --only Q2,Q3,Q7,Q9,Q10,N3,C10,C12,C15,C16
 ```
 
-They need `RETRIEVAL_LIVE=1` and a model. The first used the default model. The second made the second run with `RETRIEVAL_MODEL=gemini-3.1-flash-lite`, and the fourth, fifth, seventh, eighth and ninth with `RETRIEVAL_LOGIN=codex` and `RETRIEVAL_MODEL=gpt-6-luna`. The sixth used `--repeats 3 --only Q7,C11,C04,C05` with the same settings; only Q7 is repeated, because challenge questions are asked once. The third command made the third run and was continued with `--resume` for the remaining questions. Everything else needs no model:
+They need `RETRIEVAL_LIVE=1` and a model. The first used the default model. The second made the second run with `RETRIEVAL_MODEL=gemini-3.1-flash-lite`, and the fourth, fifth, seventh, eighth and ninth with `RETRIEVAL_LOGIN=codex` and `RETRIEVAL_MODEL=gpt-6-luna`. The tenth used the first command with these settings. The sixth used `--repeats 3 --only Q7,C11,C04,C05` with the same settings; only Q7 is repeated, because challenge questions are asked once. The third command made the third run and was continued with `--resume` for the remaining questions. Everything else needs no model:
 
 ```bash
 npm run eval:offline

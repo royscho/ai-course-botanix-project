@@ -481,15 +481,15 @@
       "evidence": [
        {
         "message_id": "MSG-061",
-        "quote": "He's running the Centella project for Shannel",
+        "quote": "I'll check with Steph. He's running the Centella project for Shannel and has the latest bed schedule.\n\nAdam\nSecretary to Ginna | Botanix",
         "field": "body",
-        "start": 23
+        "start": 0
        },
        {
         "message_id": "MSG-060",
-        "quote": "Centella",
+        "quote": "Adam, before my call with Shannel, can you find out when their Centella will be ready? They'd ideally like 5 kg for the trial. Thanks,\nGinna\nCEO, Botanix",
         "field": "body",
-        "start": 63
+        "start": 0
        }
       ],
       "results": []
@@ -514,6 +514,44 @@
      "review": []
     },
     "trace": [
+     {
+      "step": 0,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "Centella project for Shannel"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "Centella project for Shannel: project:centellaprojectforshannel, organization:shannel, product:centella",
+      "ms": 0
+     },
+     {
+      "step": 0,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "project:centellaprojectforshannel"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 6,
+      "truncated": false,
+      "messages": [
+       "MSG-060",
+       "MSG-061",
+       "MSG-065"
+      ],
+      "preview": "2 project_for, 2 target_quantity, 1 leads, 1 ready_on",
+      "ms": 0
+     },
      {
       "step": 1,
       "tool": "resolve",
@@ -543,16 +581,12 @@
        ]
       },
       "ok": true,
-      "repeated": false,
-      "note": "",
-      "total": 6,
+      "repeated": true,
+      "note": "same call as in step 0",
+      "total": null,
       "truncated": false,
-      "messages": [
-       "MSG-060",
-       "MSG-061",
-       "MSG-065"
-      ],
-      "preview": "2 project_for, 2 target_quantity, 1 leads, 1 ready_on",
+      "messages": [],
+      "preview": "",
       "ms": 0
      },
      {
@@ -570,11 +604,11 @@
          "evidence": [
           {
            "message_id": "MSG-061",
-           "quote": "He's running the Centella project for Shannel"
+           "quote": "I'll check with Steph. He's running the Centella project for Shannel and has the latest bed schedule.\n\nAdam\nSecretary to Ginna | Botanix"
           },
           {
            "message_id": "MSG-060",
-           "quote": "Centella"
+           "quote": "Adam, before my call with Shannel, can you find out when their Centella will be ready? They'd ideally like 5 kg for the trial. Thanks,\nGinna\nCEO, Botanix"
           }
          ],
          "result_ids": []
@@ -596,7 +630,7 @@
      "model": "none (scripted)",
      "mode": "scripted",
      "steps": 3,
-     "tool_calls": 2,
+     "tool_calls": 4,
      "usage": {
       "input": 0,
       "cached": 0,
@@ -626,9 +660,9 @@
       "evidence": [
        {
         "message_id": "MSG-066",
-        "quote": "confirming we'll deliver the sage to Alder House tomorrow, Tuesday.",
+        "quote": "Hi Jo, confirming we'll deliver the sage to Alder House tomorrow, Tuesday. You can leave the usual space for it in the fridge.",
         "field": "body",
-        "start": 7
+        "start": 0
        }
       ],
       "results": []
@@ -639,9 +673,9 @@
       "evidence": [
        {
         "message_id": "MSG-067",
-        "quote": "The courier booking is PU-317. They’re expecting it that afternoon.",
+        "quote": "Diego, could you get the Alder House sage ready for Tuesday pickup? The courier booking is PU-317. They’re expecting it that afternoon.",
         "field": "body",
-        "start": 68
+        "start": 0
        }
       ],
       "results": []
@@ -652,21 +686,15 @@
       "evidence": [
        {
         "message_id": "MSG-068",
-        "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual.",
+        "quote": "Hi Michael, can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual.",
         "field": "body",
-        "start": 12
+        "start": 0
        },
        {
         "message_id": "MSG-069",
         "quote": "Yes, noon works for Tuesday pickup. Thanks for letting me know.",
         "field": "body",
         "start": 0
-       },
-       {
-        "message_id": "MSG-068",
-        "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week?",
-        "field": "body",
-        "start": 12
        }
       ],
       "results": []
@@ -677,9 +705,9 @@
       "evidence": [
        {
         "message_id": "MSG-070",
-        "quote": "our van left Botanix at noon today.",
+        "quote": "Michael, our van left Botanix at noon today. We'll be back on Wednesday morning if there's anything else to collect.",
         "field": "body",
-        "start": 9
+        "start": 0
        }
       ],
       "results": []
@@ -690,15 +718,9 @@
       "evidence": [
        {
         "message_id": "MSG-071",
-        "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon.",
+        "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon. Our board said the courier was coming at 3. The Alder House box is still here.",
         "field": "body",
         "start": 0
-       },
-       {
-        "message_id": "MSG-071",
-        "quote": "Our board said the courier was coming at 3.",
-        "field": "body",
-        "start": 71
        }
       ],
       "results": []
@@ -709,9 +731,9 @@
       "evidence": [
        {
         "message_id": "MSG-072",
-        "quote": "the sage just arrived here at Alder House. What happened yesterday?",
+        "quote": "Morning Anna, the sage just arrived here at Alder House. What happened yesterday?",
         "field": "body",
-        "start": 14
+        "start": 0
        }
       ],
       "results": []
@@ -722,21 +744,15 @@
       "evidence": [
        {
         "message_id": "MSG-070",
-        "quote": "our van left Botanix at noon today.",
-        "field": "body",
-        "start": 9
-       },
-       {
-        "message_id": "MSG-071",
-        "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon.",
+        "quote": "Michael, our van left Botanix at noon today. We'll be back on Wednesday morning if there's anything else to collect.",
         "field": "body",
         "start": 0
        },
        {
         "message_id": "MSG-071",
-        "quote": "Our board said the courier was coming at 3.",
+        "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon. Our board said the courier was coming at 3. The Alder House box is still here.",
         "field": "body",
-        "start": 71
+        "start": 0
        }
       ],
       "results": []
@@ -794,7 +810,7 @@
     "coverage": {
      "messages": 56,
      "messages_read_by_graph": 56,
-     "messages_seen": 7,
+     "messages_seen": 8,
      "text_searches": 0,
      "cut_results": [],
      "threads_not_in_graph": []
@@ -809,7 +825,7 @@
     },
     "trace": [
      {
-      "step": 1,
+      "step": 0,
       "tool": "resolve",
       "input": {
        "names": [
@@ -823,6 +839,49 @@
       "truncated": false,
       "messages": [],
       "preview": "sage: product:sage, product:common sage, project:alderhousesageprojectforalderhouse",
+      "ms": 0
+     },
+     {
+      "step": 0,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "product:sage"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 6,
+      "truncated": false,
+      "messages": [
+       "MSG-019",
+       "MSG-066",
+       "MSG-067",
+       "MSG-068",
+       "MSG-069",
+       "MSG-070",
+       "MSG-071",
+       "MSG-072"
+      ],
+      "preview": "1 project_product, 4 event, 1 may_be_kind_of",
+      "ms": 0
+     },
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "sage"
+       ]
+      },
+      "ok": true,
+      "repeated": true,
+      "note": "same call as in step 0",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
       "ms": 0
      },
      {
@@ -892,7 +951,7 @@
          "evidence": [
           {
            "message_id": "MSG-066",
-           "quote": "confirming we'll deliver the sage to Alder House tomorrow, Tuesday."
+           "quote": "Hi Jo, confirming we'll deliver the sage to Alder House tomorrow, Tuesday. You can leave the usual space for it in the fridge."
           }
          ],
          "result_ids": []
@@ -903,7 +962,7 @@
          "evidence": [
           {
            "message_id": "MSG-067",
-           "quote": "The courier booking is PU-317. They’re expecting it that afternoon."
+           "quote": "Diego, could you get the Alder House sage ready for Tuesday pickup? The courier booking is PU-317. They’re expecting it that afternoon."
           }
          ],
          "result_ids": []
@@ -914,7 +973,7 @@
          "evidence": [
           {
            "message_id": "MSG-068",
-           "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual."
+           "quote": "Hi Michael, can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual."
           },
           {
            "message_id": "MSG-069",
@@ -922,7 +981,7 @@
           },
           {
            "message_id": "MSG-068",
-           "quote": "can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week?"
+           "quote": "Hi Michael, can we move Tuesday pickup at Botanix (booking PU-317) from 3 pm to noon this week? I need the van back at the depot earlier than usual."
           }
          ],
          "result_ids": []
@@ -933,7 +992,7 @@
          "evidence": [
           {
            "message_id": "MSG-070",
-           "quote": "our van left Botanix at noon today."
+           "quote": "Michael, our van left Botanix at noon today. We'll be back on Wednesday morning if there's anything else to collect."
           }
          ],
          "result_ids": []
@@ -944,11 +1003,11 @@
          "evidence": [
           {
            "message_id": "MSG-071",
-           "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon."
+           "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon. Our board said the courier was coming at 3. The Alder House box is still here."
           },
           {
            "message_id": "MSG-071",
-           "quote": "Our board said the courier was coming at 3."
+           "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon. Our board said the courier was coming at 3. The Alder House box is still here."
           }
          ],
          "result_ids": []
@@ -959,7 +1018,7 @@
          "evidence": [
           {
            "message_id": "MSG-072",
-           "quote": "the sage just arrived here at Alder House. What happened yesterday?"
+           "quote": "Morning Anna, the sage just arrived here at Alder House. What happened yesterday?"
           }
          ],
          "result_ids": []
@@ -970,15 +1029,15 @@
          "evidence": [
           {
            "message_id": "MSG-070",
-           "quote": "our van left Botanix at noon today."
+           "quote": "Michael, our van left Botanix at noon today. We'll be back on Wednesday morning if there's anything else to collect."
           },
           {
            "message_id": "MSG-071",
-           "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon."
+           "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon. Our board said the courier was coming at 3. The Alder House box is still here."
           },
           {
            "message_id": "MSG-071",
-           "quote": "Our board said the courier was coming at 3."
+           "quote": "I had the sage packed and on the loading bench by 1:30 this afternoon. Our board said the courier was coming at 3. The Alder House box is still here."
           }
          ],
          "result_ids": []
@@ -1000,7 +1059,7 @@
      "model": "none (scripted)",
      "mode": "scripted",
      "steps": 4,
-     "tool_calls": 3,
+     "tool_calls": 5,
      "usage": {
       "input": 0,
       "cached": 0,
@@ -1505,9 +1564,9 @@
       "evidence": [
        {
         "message_id": "MSG-002",
-        "quote": "Selssen is our only supplier for these seeds",
+        "quote": "Liv, we're renewing the monthly call-off for lemon balm.",
         "field": "body",
-        "start": 57
+        "start": 0
        }
       ],
       "results": []
@@ -1557,9 +1616,9 @@
       "evidence": [
        {
         "message_id": "MSG-002",
-        "quote": "Selssen is our only supplier for these seeds",
+        "quote": "Liv, we're renewing the monthly call-off for lemon balm.",
         "field": "body",
-        "start": 57
+        "start": 0
        },
        {
         "message_id": "MSG-002",
@@ -1693,7 +1752,7 @@
     },
     "trace": [
      {
-      "step": 1,
+      "step": 0,
       "tool": "resolve",
       "input": {
        "names": [
@@ -1708,6 +1767,24 @@
       "truncated": false,
       "messages": [],
       "preview": "Selssen: organization:selssen; Buyfon: organization:buyfon",
+      "ms": 0
+     },
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "Selssen",
+        "Buyfon"
+       ]
+      },
+      "ok": true,
+      "repeated": true,
+      "note": "same call as in step 0",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
       "ms": 0
      },
      {
@@ -1822,7 +1899,7 @@
          "evidence": [
           {
            "message_id": "MSG-002",
-           "quote": "Selssen is our only supplier for these seeds"
+           "quote": "Liv, we're renewing the monthly call-off for lemon balm."
           }
          ],
          "result_ids": []
@@ -1841,7 +1918,7 @@
          "evidence": [
           {
            "message_id": "MSG-002",
-           "quote": "Selssen is our only supplier for these seeds"
+           "quote": "Liv, we're renewing the monthly call-off for lemon balm."
           }
          ],
          "result_ids": [
@@ -1865,7 +1942,7 @@
      "model": "none (scripted)",
      "mode": "scripted",
      "steps": 5,
-     "tool_calls": 4,
+     "tool_calls": 5,
      "usage": {
       "input": 0,
       "cached": 0,
@@ -2023,6 +2100,24 @@
     },
     "trace": [
      {
+      "step": 0,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "Buyfon",
+        "lemon balm"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "Buyfon: organization:buyfon; lemon balm: product:lemon balm, product:lemon balm [fresh], product:lemon balm [seeds]",
+      "ms": 0
+     },
+     {
       "step": 1,
       "tool": "resolve",
       "input": {
@@ -2141,7 +2236,7 @@
      "model": "none (scripted)",
      "mode": "scripted",
      "steps": 4,
-     "tool_calls": 3,
+     "tool_calls": 4,
      "usage": {
       "input": 0,
       "cached": 0,
@@ -2291,6 +2386,24 @@
     },
     "trace": [
      {
+      "step": 0,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "Buyfon",
+        "lemon balm"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "Buyfon: organization:buyfon; lemon balm: product:lemon balm, product:lemon balm [fresh], product:lemon balm [seeds]",
+      "ms": 0
+     },
+     {
       "step": 1,
       "tool": "resolve",
       "input": {
@@ -2407,7 +2520,7 @@
      "model": "none (scripted)",
      "mode": "scripted",
      "steps": 4,
-     "tool_calls": 3,
+     "tool_calls": 4,
      "usage": {
       "input": 0,
       "cached": 0,
@@ -2556,6 +2669,25 @@
     },
     "trace": [
      {
+      "step": 0,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "Selssen",
+        "Buyfon",
+        "lemon balm (seeds)"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "Selssen: organization:selssen; Buyfon: organization:buyfon; lemon balm (seeds): product:lemon balm [seeds], product:lemon balm, product:lemon balm [fresh]",
+      "ms": 0
+     },
+     {
       "step": 1,
       "tool": "resolve",
       "input": {
@@ -2674,7 +2806,7 @@
      "model": "none (scripted)",
      "mode": "scripted",
      "steps": 4,
-     "tool_calls": 3,
+     "tool_calls": 4,
      "usage": {
       "input": 0,
       "cached": 0,
@@ -2704,9 +2836,9 @@
       "evidence": [
        {
         "message_id": "MSG-766",
-        "quote": "confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday.",
+        "quote": "Hi Jo, confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday. You can leave the usual space for it in the fridge.",
         "field": "body",
-        "start": 7
+        "start": 0
        }
       ],
       "results": []
@@ -2717,13 +2849,13 @@
       "evidence": [
        {
         "message_id": "MSG-768",
-        "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?",
+        "quote": "Hi Tomas, can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week? I need the van back at the depot earlier than usual.",
         "field": "body",
-        "start": 10
+        "start": 0
        },
        {
         "message_id": "MSG-769",
-        "quote": "Yes, 10 am works for Tuesday pickup.",
+        "quote": "Yes, 10 am works for Tuesday pickup. Thanks for letting me know.",
         "field": "body",
         "start": 0
        }
@@ -2736,9 +2868,9 @@
       "evidence": [
        {
         "message_id": "MSG-770",
-        "quote": "our van left Botanix at 10 am today.",
+        "quote": "Tomas, our van left Botanix at 10 am today. We'll be back on Wednesday morning if there's anything else to collect.",
         "field": "body",
-        "start": 7
+        "start": 0
        }
       ],
       "results": []
@@ -2749,21 +2881,15 @@
       "evidence": [
        {
         "message_id": "MSG-771",
-        "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon.",
+        "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon. Our board said the courier was coming at 4. The Juniper Hall box is still here.",
         "field": "body",
         "start": 0
        },
        {
         "message_id": "MSG-767",
-        "quote": "Juniper Hall thyme",
+        "quote": "Wanda, could you get the Juniper Hall thyme ready for Tuesday pickup? The courier booking is PU-842. They’re expecting it that afternoon.",
         "field": "body",
-        "start": 25
-       },
-       {
-        "message_id": "MSG-771",
-        "quote": "Our board said the courier was coming at 4.",
-        "field": "body",
-        "start": 72
+        "start": 0
        }
       ],
       "results": []
@@ -2774,9 +2900,9 @@
       "evidence": [
        {
         "message_id": "MSG-772",
-        "quote": "the thyme just arrived here at Juniper Hall.",
+        "quote": "Morning Anna, the thyme just arrived here at Juniper Hall. What happened yesterday?",
         "field": "body",
-        "start": 14
+        "start": 0
        }
       ],
       "results": []
@@ -2787,27 +2913,21 @@
       "evidence": [
        {
         "message_id": "MSG-770",
-        "quote": "our van left Botanix at 10 am today.",
+        "quote": "Tomas, our van left Botanix at 10 am today. We'll be back on Wednesday morning if there's anything else to collect.",
         "field": "body",
-        "start": 7
+        "start": 0
        },
        {
         "message_id": "MSG-771",
-        "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon.",
+        "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon. Our board said the courier was coming at 4. The Juniper Hall box is still here.",
         "field": "body",
         "start": 0
        },
        {
         "message_id": "MSG-767",
-        "quote": "Juniper Hall thyme",
+        "quote": "Wanda, could you get the Juniper Hall thyme ready for Tuesday pickup? The courier booking is PU-842. They’re expecting it that afternoon.",
         "field": "body",
-        "start": 25
-       },
-       {
-        "message_id": "MSG-771",
-        "quote": "Our board said the courier was coming at 4.",
-        "field": "body",
-        "start": 72
+        "start": 0
        }
       ],
       "results": []
@@ -2880,7 +3000,7 @@
     },
     "trace": [
      {
-      "step": 1,
+      "step": 0,
       "tool": "resolve",
       "input": {
        "names": [
@@ -2894,6 +3014,48 @@
       "truncated": false,
       "messages": [],
       "preview": "thyme: product:thyme, project:juniperhallthymeprojectforjuniperhall",
+      "ms": 0
+     },
+     {
+      "step": 0,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "product:thyme"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 6,
+      "truncated": false,
+      "messages": [
+       "MSG-766",
+       "MSG-767",
+       "MSG-768",
+       "MSG-769",
+       "MSG-770",
+       "MSG-771",
+       "MSG-772"
+      ],
+      "preview": "1 supplies, 1 project_product, 4 event",
+      "ms": 0
+     },
+     {
+      "step": 1,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "thyme"
+       ]
+      },
+      "ok": true,
+      "repeated": true,
+      "note": "same call as in step 0",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "",
       "ms": 0
      },
      {
@@ -2964,7 +3126,7 @@
          "evidence": [
           {
            "message_id": "MSG-766",
-           "quote": "confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday."
+           "quote": "Hi Jo, confirming we'll deliver the thyme to Juniper Hall tomorrow, Tuesday. You can leave the usual space for it in the fridge."
           }
          ],
          "result_ids": []
@@ -2975,15 +3137,15 @@
          "evidence": [
           {
            "message_id": "MSG-768",
-           "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?"
+           "quote": "Hi Tomas, can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week? I need the van back at the depot earlier than usual."
           },
           {
            "message_id": "MSG-769",
-           "quote": "Yes, 10 am works for Tuesday pickup."
+           "quote": "Yes, 10 am works for Tuesday pickup. Thanks for letting me know."
           },
           {
            "message_id": "MSG-768",
-           "quote": "can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week?"
+           "quote": "Hi Tomas, can we move Tuesday pickup at Botanix (booking PU-842) from 4 pm to 10 am this week? I need the van back at the depot earlier than usual."
           }
          ],
          "result_ids": []
@@ -2994,7 +3156,7 @@
          "evidence": [
           {
            "message_id": "MSG-770",
-           "quote": "our van left Botanix at 10 am today."
+           "quote": "Tomas, our van left Botanix at 10 am today. We'll be back on Wednesday morning if there's anything else to collect."
           }
          ],
          "result_ids": []
@@ -3005,15 +3167,15 @@
          "evidence": [
           {
            "message_id": "MSG-771",
-           "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon."
+           "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon. Our board said the courier was coming at 4. The Juniper Hall box is still here."
           },
           {
            "message_id": "MSG-767",
-           "quote": "Juniper Hall thyme"
+           "quote": "Wanda, could you get the Juniper Hall thyme ready for Tuesday pickup? The courier booking is PU-842. They’re expecting it that afternoon."
           },
           {
            "message_id": "MSG-771",
-           "quote": "Our board said the courier was coming at 4."
+           "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon. Our board said the courier was coming at 4. The Juniper Hall box is still here."
           }
          ],
          "result_ids": []
@@ -3024,7 +3186,7 @@
          "evidence": [
           {
            "message_id": "MSG-772",
-           "quote": "the thyme just arrived here at Juniper Hall."
+           "quote": "Morning Anna, the thyme just arrived here at Juniper Hall. What happened yesterday?"
           }
          ],
          "result_ids": []
@@ -3035,19 +3197,19 @@
          "evidence": [
           {
            "message_id": "MSG-770",
-           "quote": "our van left Botanix at 10 am today."
+           "quote": "Tomas, our van left Botanix at 10 am today. We'll be back on Wednesday morning if there's anything else to collect."
           },
           {
            "message_id": "MSG-771",
-           "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon."
+           "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon. Our board said the courier was coming at 4. The Juniper Hall box is still here."
           },
           {
            "message_id": "MSG-767",
-           "quote": "Juniper Hall thyme"
+           "quote": "Wanda, could you get the Juniper Hall thyme ready for Tuesday pickup? The courier booking is PU-842. They’re expecting it that afternoon."
           },
           {
            "message_id": "MSG-771",
-           "quote": "Our board said the courier was coming at 4."
+           "quote": "I had the thyme packed and on the loading bench by 2:15 this afternoon. Our board said the courier was coming at 4. The Juniper Hall box is still here."
           }
          ],
          "result_ids": []
@@ -3069,7 +3231,7 @@
      "model": "none (scripted)",
      "mode": "scripted",
      "steps": 4,
-     "tool_calls": 3,
+     "tool_calls": 5,
      "usage": {
       "input": 0,
       "cached": 0,
@@ -3112,7 +3274,23 @@
      "Any explanation of the delay."
     ],
     "calculations": [],
-    "counts": [],
+    "counts": [
+     {
+      "id": "mail-1",
+      "metric": "messages",
+      "group_by": "contact",
+      "total": 1,
+      "groups": [
+       {
+        "name": "Anna (botanix)",
+        "value": 1,
+        "messages": [
+         "MSG-001"
+        ]
+       }
+      ]
+     }
+    ],
     "coverage": {
      "messages": 56,
      "messages_read_by_graph": 56,
@@ -3128,6 +3306,48 @@
      "review": []
     },
     "trace": [
+     {
+      "step": 0,
+      "tool": "resolve",
+      "input": {
+       "names": [
+        "Brindleworks",
+        "peppermint"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": null,
+      "truncated": false,
+      "messages": [],
+      "preview": "Brindleworks: organization:brindleworks; peppermint: product:peppermint",
+      "ms": 0
+     },
+     {
+      "step": 0,
+      "tool": "neighbors",
+      "input": {
+       "ids": [
+        "organization:brindleworks",
+        "product:peppermint"
+       ]
+      },
+      "ok": true,
+      "repeated": false,
+      "note": "",
+      "total": 6,
+      "truncated": false,
+      "messages": [
+       "MSG-001",
+       "MSG-016",
+       "MSG-040",
+       "MSG-049",
+       "MSG-056"
+      ],
+      "preview": "5 event, 1 works_for, 1 contacts",
+      "ms": 0
+     },
      {
       "step": 1,
       "tool": "events",
@@ -3209,7 +3429,7 @@
      "model": "none (scripted)",
      "mode": "scripted",
      "steps": 3,
-     "tool_calls": 2,
+     "tool_calls": 4,
      "usage": {
       "input": 0,
       "cached": 0,
@@ -3225,8 +3445,8 @@
   }
  ],
  "replay": {
-  "checked": 221,
-  "accepted": 203,
+  "checked": 278,
+  "accepted": 260,
   "differences": [
    {
     "run": "20261219-1423-gemini-3.5-flash-lite-all",

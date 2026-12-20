@@ -91,7 +91,7 @@ Set `RETRIEVAL_EMAILS` to a file in the same format and `RETRIEVAL_CACHE` to an 
 
 - Built and measured on 56 synthetic emails. It is not known how it behaves with thousands of messages.
 - Code proves that sources, quotes, numbers, dates and names are real. Whether a sentence means what its quote says still needs a reader. Each answer lists what to look at.
-- The answers depend on the model and change from run to run: of 13 shared questions, 10 to 12 were right with `gpt-6-luna` in four runs, 13 with `gemini-3.5-flash-lite` and 7 with `gemini-3.1-flash-lite`. Roy's solution does better on these questions with `gpt-6-luna`. Any service with an OpenAI-compatible API can be set, but others were not measured. [Results](docs/RESULTS.md).
+- The answers depend on the model and change from run to run: of 13 shared questions, 10 to 13 were right with `gpt-6-luna` in one run, and 7 with `gemini-3.1-flash-lite`. In a fair comparison with `gpt-6-luna` V2 is about as good as Roy's solution, not better. Any service with an OpenAI-compatible API can be set, but others were not measured. [Results](docs/RESULTS.md).
 - The graph knows the kinds of facts in [schema.ts](src/schema.ts). Other facts are only found by text search.
 - It answers questions. It does not send, change or delete anything.
 

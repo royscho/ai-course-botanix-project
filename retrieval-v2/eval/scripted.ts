@@ -1,5 +1,6 @@
 import type { Draft } from "../src/answer.ts";
 import { emptyUsage, type ChatProvider, type Message } from "../src/provider.ts";
+import { shortQuote } from "../src/text.ts";
 
 /**
  * Investigations with a fixed order of tool calls, for demonstrations and checks without a model.
@@ -15,7 +16,9 @@ export function scripted({ turns }: Script): ChatProvider {
   return {
     model: "none (scripted)", mode: "scripted",
     async complete({ messages }) {
-      const all = messages.filter((m): m is Extract<Message, { role: "tool" }> => m.role === "tool").map(({ content, tool_call_id }) => ({ tool: tool_call_id.split("/")[1], ...JSON.parse(content) }));
+      // What the agent loop looked up by itself stands below the question, one result in each line.
+      const given = messages.filter(({ role }) => role === "user").flatMap(({ content }) => [...String(content).matchAll(/^(resolve|neighbors) \{.*?\}: (\{.*\})$/gm)].map(([, tool, result]) => ({ tool, ...JSON.parse(result!) })));
+      const all = withQuotes([...given, ...messages.filter((m): m is Extract<Message, { role: "tool" }> => m.role === "tool").map(({ content, tool_call_id }) => ({ tool: tool_call_id.split("/")[1], ...JSON.parse(content) }))].filter(({ repeated }) => !repeated));
       const next = turns[turn];
       if (!next) throw new Error(`The script has no step ${turn + 1}. The last result was ${JSON.stringify(all.at(-1)).slice(0, 600)}`);
       const calls = next({ all, last: (tool) => all.findLast((result) => result.tool === tool) });
@@ -25,6 +28,12 @@ export function scripted({ turns }: Script): ChatProvider {
   };
 }
 
+/** A result has either the quote or, once for each message, the whole text. A script quotes the text then, cut like the saved live answers, so that the files do not repeat the mailbox. */
+function withQuotes(results: any[]): any[] {
+  const texts = new Map<string, string>();
+  JSON.stringify(results, (_, part) => (typeof part?.id === "string" && typeof part.text === "string" && texts.set(part.id, part.text), part));
+  return JSON.parse(JSON.stringify(results, (_, part) => (typeof part?.message === "string" && part.quote === undefined ? { ...part, quote: shortQuote(texts.get(part.message) ?? "") } : part)));
+}
 const quote = (line: any) => (line.evidence as { message: string; quote: string }[]).map(({ message, quote: words }) => ({ message_id: message, quote: words }));
 const submit = (draft: Partial<Draft> & Pick<Draft, "conclusion" | "findings">): Call[] => [["submitAnswer", { status: "answered", conflicts: [], missing: [], ...draft }]];
 const fact = (statement: string, evidence: Draft["findings"][number]["evidence"], result_ids: string[] = []) => ({ statement, kind: "fact" as const, evidence, result_ids });
@@ -94,7 +103,7 @@ export const scripts: Script[] = [
     id: "lead", question: "Who is in charge of the Centella project for Shannel?",
     turns: [
       () => [["resolve", { names: ["Centella project", "Shannel"] }]],
-      (r) => [["neighbors", { ids: [r.last("resolve").results[0].candidates.find((c: any) => c.kind === "project").id] }]],
+      (r) => [["neighbors", { ids: [r.last("resolve").results[0].candidates.find((c: any) => c.id.startsWith("project:")).id] }]],
       (r) => {
         const [line] = of(r, "leads");
         const name = line.from.name.split(" (")[0];

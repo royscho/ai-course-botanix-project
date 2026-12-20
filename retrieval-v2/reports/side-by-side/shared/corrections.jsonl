@@ -1,2 +1,3 @@
-{"key": "roy-shared-Q1-2", "id": "Q1", "correct": true, "missing_or_wrong": [], "unsupported": [], "reason": "Reread: the address is the sender of MSG-017 and MSG-063. The judge was shown names instead of addresses, so it could not see that."}
-{"key": "roy-shared-Q1-3", "id": "Q1", "correct": true, "missing_or_wrong": [], "unsupported": [], "reason": "Reread: the address is the sender of MSG-017 and MSG-063. The judge was shown names instead of addresses, so it could not see that."}
+{"key": "roy-shared-Q1-2", "id": "Q1", "correct": true, "missing_or_wrong": [], "unsupported": [], "reason": "Reread: the address is in the data of the emails. The judge was shown names instead of addresses."}
+{"key": "roy-shared-Q1-3", "id": "Q1", "correct": true, "missing_or_wrong": [], "unsupported": [], "reason": "Reread: the address is in the data of the emails. The judge was shown names instead of addresses."}
+{"key": "roy-shared-Q1-1", "id": "Q1", "correct": true, "missing_or_wrong": [], "unsupported": [], "reason": "Reread: the address is in the data of the emails. The judge was shown names instead of addresses."}

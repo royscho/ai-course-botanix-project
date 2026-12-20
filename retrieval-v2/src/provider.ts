@@ -14,6 +14,8 @@ export type Request = {
   jsonSchema?: { name: string; schema: object };
   /** Let the model think first, as much as RETRIEVAL_REASONING says. */
   reasoning?: boolean;
+  /** The same for all requests that begin with the same text, so that the service finds what it has already read. */
+  cacheKey?: string;
   signal?: AbortSignal;
 };
 /** `ms` is the time of the answered request alone, without waiting for a free slot or failed attempts. */
@@ -99,7 +101,7 @@ export function openAiCompatible(config: ModelConfig, { access = async (): Promi
     if (at > now) await wait(at - now);
   };
 
-  async function attempt(body: string, renew: boolean, signal?: AbortSignal) {
+  async function attempt(body: string, renew: boolean, cacheKey?: string, signal?: AbortSignal) {
     if (++requests > config.maxRequests) throw new ProviderError("budget", `The limit of ${config.maxRequests} requests was reached (RETRIEVAL_MAX_REQUESTS).`);
     await pace();
     const entry = await access(renew);
@@ -109,7 +111,7 @@ export function openAiCompatible(config: ModelConfig, { access = async (): Promi
     try {
       response = await send(`${config.baseUrl}${path}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", ...entry },
+        headers: { "Content-Type": "application/json", ...entry, ...(config.login && cacheKey && { session_id: cacheKey }) },
         body, signal: signal ? AbortSignal.any([signal, timeout]) : timeout,
       });
       const text = await response.text();
@@ -130,7 +132,7 @@ export function openAiCompatible(config: ModelConfig, { access = async (): Promi
         let failure: ProviderError;
         let delay = Math.min(2000 * 2 ** retries, 30_000);
         try {
-          const { response, text, ms } = await attempt(body, renew, signal);
+          const { response, text, ms } = await attempt(body, renew, request.cacheKey, signal);
           if (response.ok) return { ...read(/^(event|data):/.test(text) ? readStream(text) : parseJson(text)), retries, ms };
           const reason = errorText(text);
           if (response.status === 401 && config.login && !renew) {
@@ -221,9 +223,10 @@ function readChat(parsed: any): Omit<Completion, "retries" | "ms"> {
 }
 
 /** Nothing is stored at the service. What the model thought comes back encrypted and is sent along again, so it can go on from there. */
-function writeResponses({ messages, tools, toolChoice, jsonSchema, reasoning }: Request, config: ModelConfig) {
+function writeResponses({ messages, tools, toolChoice, jsonSchema, reasoning, cacheKey }: Request, config: ModelConfig) {
   return {
     store: false,
+    ...(cacheKey && { prompt_cache_key: cacheKey }),
     // A ChatGPT plan only answers as a stream.
     ...(config.login && { stream: true }),
     include: ["reasoning.encrypted_content"],
@@ -246,6 +249,8 @@ function writeResponses({ messages, tools, toolChoice, jsonSchema, reasoning }: 
 function readResponses(parsed: any): Omit<Completion, "retries" | "ms"> {
   const { output, status, error, incomplete_details: cut, usage } = parsed ?? {};
   if (status === "failed") throw new ProviderError("unavailable", `The model failed: ${String(error?.message ?? "no reason given").slice(0, 200)}`);
+  // The service sometimes ends a reply early for a reason of its own. Asking again helps then.
+  if (status === "incomplete" && !/content_filter|max_output_tokens/.test(String(cut?.reason))) throw new ProviderError("unavailable", `The model's reply was cut off: ${String(cut?.reason ?? "no reason given").slice(0, 200)}`);
   if (status === "incomplete") throw new ProviderError("malformed", `The model's reply was cut off: ${String(cut?.reason ?? "no reason given").slice(0, 200)}`);
   if (!Array.isArray(output) || output.length === 0) throw new ProviderError("malformed", "The model's reply has no message.");
   const calls: ToolCall[] = output.filter(({ type }) => type === "function_call").map(({ call_id, name, arguments: text }) => ({ id: call_id, type: "function", function: { name, arguments: text } }));

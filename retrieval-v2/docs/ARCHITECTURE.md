@@ -67,6 +67,12 @@ sequenceDiagram
 
 The agent is also told the first and the last day of the emails, so that "in January" gets the right year. A search outside of that time says so.
 
+**The first look.** Before the model is asked, code runs `resolve` for the names in the question, and `neighbors` for the things that were found without doubt. The results are added under the question, so the model does not need steps for this. They are left out when they are too long.
+
+**Whole messages with the results.** A result that rests on a few short messages brings their full text, each message once for each question. The model can then quote them without a separate `readEmails`. Everything else the graph has from such a message is listed with it.
+
+**The cache.** Instructions and tools are the same for every question, and each request names the same cache key. A service that supports this does not read that part again.
+
 There is no list of question types and no fixed route. The model sees a result and picks the next tool.
 
 | Tool | What it does |
@@ -93,6 +99,8 @@ The tools can only read the emails and the graph. There is no shell, file, netwo
 - The question is about something that was late, and the conclusion does not say when it came. Does a message tell it?
 - The answer speaks of "the graph" or "the tool", which the reader does not know. What do the messages say?
 - The answer says "three hours", but no message says it, nothing was calculated and the sentence does not name both times. Between which two moments is it?
+- The question asks why, and the answer leaves out a time of day that the messages of the same conversation give for what happened. Does it belong in the answer?
+- The question asks "what if", findings were made, and the answer is still that the emails do not say. What follows from the findings?
 - The status is `answered`, but the conclusion says that the emails do not say something. Is that the thing that was asked?
 
 **Filters that would hide something.** "Your 4 kg arrived" can be about the fresh plant without saying so. A filter for the fresh form keeps such events and marks them. An event about a delivery or a pickup says when its message does not name the goods.

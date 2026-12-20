@@ -1,6 +1,78 @@
 # V2 and Roy's solution, side by side
 
-## The rules
+Both solutions were compared twice, on two versions of V2 and with two lists of new questions. The second comparison is about the code of today.
+
+| | First comparison | Second comparison, the code of today |
+| --- | --- | --- |
+| V2 | `3572086b1533a89d` | `4d4f707ee1c82820` |
+| What had to hold | More right than Roy's solution | As good as Roy's solution, and not more expensive |
+| Result | V2 was better by the rules, with a small lead and twice the tokens | **V2 is not better by the rules.** Quality is about equal. It needs fewer tokens that are not in the cache and less time, but not fewer tokens in all. |
+
+## The second comparison: quality and cost
+
+The first comparison left V2 with twice the input tokens of Roy's solution. Then V2 was made cheaper: code looks up the names in the question before the model is asked, whole messages come with the results, the instructions are shorter, and every request names the same cache. [How it works](ARCHITECTURE.md).
+
+### The rules
+
+Written on 20 December 2026, after the code of V2 was frozen and before any question of this comparison was written. Everything is done as in the first comparison: the same day, plan and models, each question three times, both solutions mixed, the same scoring and the same kind of judge. V2 is better on both quality and cost only if all of these hold:
+
+- On the shared questions V2 has at least as many right as Roy's solution.
+- On the new questions V2 has at least as many right.
+- V2 does not have more answers with a claim that the emails do not support.
+- The median of the input tokens for one question is not higher than that of Roy's solution.
+- The same holds for input tokens that are not from the cache.
+
+Means, steps and time are reported whatever they say. The prices inside the plan are not known, so nothing is said in money.
+
+### The result
+
+The questions are in [side-by-side-2.json](../eval/suites/side-by-side-2.json). All [answers, verdicts and corrections](../reports/side-by-side) are stored, without email addresses.
+
+| | V2 | Roy |
+| --- | --- | --- |
+| Shared questions, right | 39 of 39 | 38 of 39 |
+| New questions, right | 75 of 78 | 76 of 78 |
+| The same by the judge alone | 75 of 78 | 76 of 78 |
+| Answers with an unsupported claim | 6 of 117 | 6 of 117 |
+| The same by the judge alone | 6 of 117 | 11 of 117 |
+| No answer that passed its own checks | 2 | 0 |
+| Time for one question, median | 9.7 s | 14.6 s |
+| Input tokens for one question, median | 9,399 | 8,897 |
+| Of these not from the cache | 1,015 | 2,582 |
+| Input tokens for one question, mean | 19,164 | 12,079 |
+| Of these not from the cache | 2,300 | 2,849 |
+
+| Condition | Holds | By the judge alone |
+| --- | --- | --- |
+| Shared questions: V2 has at least as many right | yes | yes |
+| New questions: V2 has at least as many right | no | no |
+| V2 does not have more answers with an unsupported claim | yes | yes |
+| Median input tokens: V2 does not need more | no | no |
+| Median input tokens that are not from the cache: V2 does not need more | yes | yes |
+
+**V2 is not better by these rules.**
+
+### How to read it
+
+- **Quality is about equal.** V2 has one more right on the shared questions and one less on the new ones. Differences of this size can be chance.
+- **All three wrong answers of V2 are about two questions.** B18 asks how many more seeds are needed when an order grows by 75%. Twice no answer passed V2's own checks, and the third try was right. B16 once says that two deliveries are not documented, although they are. Roy's solution missed B15 twice, and N1 once.
+- **The typical question is cheap, some are not.** Half of the questions need two steps or fewer in V2. When an answer is refused again and again, V2 goes on until its limit: one try at B18 took 236,430 input tokens. This is why its mean is higher than Roy's, although the medians are close.
+- **V2 uses the cache better.** Of the tokens that are not in the cache it needs 61% less in the median and 19% less in the mean. How much this saves depends on the price of cached tokens.
+- **V2 is faster:** 9.7 against 14.6 seconds in the median. It is set to medium reasoning and the normal service, Roy's solution to high reasoning and the fast service.
+- **Compared with the first V2**, the median went from 19,822 to 9,399 input tokens, and from 11,193 to 1,015 that are not in the cache. The questions are not the same, so this is not an exact comparison.
+- **The author of V2 ran this comparison too,** and V2 was improved on 31 practice questions about the same 56 emails. Roy's solution was not.
+
+### What rereading changed
+
+The judge is shown names instead of email addresses. In five answers of Roy's solution the only thing it called unsupported was such an address, and all of them are in the emails. These five do not count any more, as in the first comparison. Nothing else was changed, and no verdict about right or wrong.
+
+### What happened on the way
+
+- Another model wrote 28 questions. The reviewer did not call two of them good (B22 and B26), and they were taken out before the first answer.
+- A first version of the cheaper code was frozen and then changed, because a check of old answers showed that a message could be shown without the ids of everything it says. No question had been written for it yet.
+- V2 was not changed after its answers were read. The weak point in B18 is still there.
+
+## The first comparison: the rules
 
 Written on 19 December 2026, before the changes to V2 that this comparison tests and before any answer in it. They are not changed afterwards.
 
@@ -31,9 +103,9 @@ All of these have to hold:
 
 Time and tokens are reported, but they do not decide. If one of the three does not hold, V2 is not better, whatever the other numbers say.
 
-## The result
+## The first comparison: the result
 
-Measured on 20 December 2026. The code of V2 is `3572086b1533a89d`, the hash of the files in `src/`. The questions are in [side-by-side.json](../eval/suites/side-by-side.json). All [answers, verdicts and corrections](../reports/side-by-side) are stored, without the email address that two answers had in them.
+Measured on 20 December 2026. The code of V2 was `3572086b1533a89d`, the hash of the files in `src/` of commit `c098023`. It is not the code of today. The questions are in [side-by-side.json](../eval/suites/side-by-side.json). All [answers, verdicts and corrections](../reports/side-by-side-first) are stored, without the email address that two answers had in them.
 
 | | V2 | Roy |
 | --- | --- | --- |
@@ -46,6 +118,8 @@ Measured on 20 December 2026. The code of V2 is `3572086b1533a89d`, the hash of 
 | Time for one question, median | 13.2 s | 14.7 s |
 | Input tokens for one question, median | 19,822 | 9,288 |
 | Of these not from the cache | 11,193 | 2,730 |
+| Input tokens for one question, mean | 22,422 | 11,291 |
+| Of these not from the cache | 14,167 | 2,875 |
 
 | Condition | Holds | By the judge alone |
 | --- | --- | --- |
